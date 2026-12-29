@@ -255,18 +255,23 @@ function match(b){
   return out;
 }
 const simplified=items=>match(balances(items));
-// Dividas originais, compensando ida e volta e circulos que se anulam.
+// Dividas diretas, na ordem em que aconteceram. Um gasto so mexe entre quem participou dele.
+// Um pagamento abate a divida direta; se veio do acerto simplificado, abate a corrente (eu devo A, A deve B).
 function original(items){
-  const e={},add=(f,t,v)=>{e[f]??={};e[t]??={};const back=e[t][f]||0,c=Math.min(back,v);if(c){e[t][f]-=c;if(!e[t][f])delete e[t][f]}if(v-c)e[f][t]=(e[f][t]||0)+v-c};
-  for(const i of items)for(const d of match(net(i)))add(d.from,d.to,d.cents);
-  const cycle=()=>{
-    const st={},path=[];
-    const go=n=>{st[n]=1;path.push(n);for(const m in e[n]||{}){if(st[m]===1)return path.slice(path.indexOf(m));if(!st[m]){const r=go(m);if(r)return r}}st[n]=2;path.pop()};
-    for(const n in e)if(!st[n]){const r=go(n);if(r)return r}
-  };
-  for(let c;c=cycle();){
-    const v=Math.min(...c.map((n,i)=>e[n][c[(i+1)%c.length]]));
-    c.forEach((n,i)=>{const m=c[(i+1)%c.length];e[n][m]-=v;if(!e[n][m])delete e[n][m]});
+  const e={},get=(f,t)=>e[f]?.[t]||0,set=(f,t,v)=>{e[f]??={};if(v)e[f][t]=v;else delete e[f][t]};
+  const add=(f,t,v)=>{const c=Math.min(get(t,f),v);if(c)set(t,f,get(t,f)-c);if(v>c)set(f,t,get(f,t)+v-c)};
+  const path=(f,t)=>{const from={[f]:null},q=[f];for(const n of q)for(const m in e[n]||{})if(!(m in from)){from[m]=n;if(m===t){const l=[t];while(from[l[0]]!==null)l.unshift(from[l[0]]);return l}q.push(m)}};
+  // Quando um pedaco da turma zera, o que sobra ali so da voltas: apaga na hora, para nao reaparecer depois.
+  const b={},clean=()=>{const ids=new Set(Object.keys(e).flatMap(f=>[f,...Object.keys(e[f])])),seen=new Set();
+    for(const s0 of ids)if(!seen.has(s0)){const g=[s0];seen.add(s0);for(const n of g)for(const m of ids)if(!seen.has(m)&&(get(n,m)||get(m,n))){seen.add(m);g.push(m)}if(g.every(n=>!b[n]))for(const n of g)delete e[n]}};
+  for(const i of [...items].sort((a,b)=>(a.ts||0)-(b.ts||0)||(a.id<b.id?-1:1))){
+    const nt=net(i);for(const k in nt)b[k]=(b[k]||0)+nt[k];
+    if(i.type!=='payment'){for(const d of match(nt))add(d.from,d.to,d.cents);clean();continue}
+    // No pagamento quem pagou aparece como credor no saldo.
+    for(const d of match(nt)){let v=d.cents;const f=d.to,t=d.from;
+      for(let l;v&&(l=path(f,t));){const c=Math.min(v,...l.slice(1).map((m,k)=>get(l[k],m)));l.slice(1).forEach((m,k)=>set(l[k],m,get(l[k],m)-c));v-=c}
+      if(v)add(t,f,v)}
+    clean();
   }
   return Object.keys(e).flatMap(f=>Object.keys(e[f]).map(t=>({from:f,to:t,cents:e[f][t]})));
 }
