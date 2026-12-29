@@ -73,10 +73,9 @@ svg{overflow:visible}.av svg{overflow:hidden}
 .rx{display:flex;margin-top:4px}.rx .av{width:34px;height:34px;margin-right:-5px;box-shadow:0 0 0 2px var(--bg);animation:pop .5s}
 .moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}.moods button{padding:8px 0;font-size:14px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}.moods svg{width:52px;height:60px}.moods [aria-pressed=true]{background:var(--c);color:var(--i)}
 .bar{height:14px;border-radius:7px;background:#00000030;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--yel);border-radius:7px}
-.mine{display:flex;justify-content:space-between;overflow:hidden;border-radius:28px;background:var(--vio);color:#fff;padding:16px 0 0 20px;min-height:112px}.mine b{display:block;font-size:34px;line-height:1.1}.mine .zoo{display:flex;flex:none;margin:0 10px -30px 6px}.mine .zoo svg{width:92px;height:107px}.mine .zoo svg+svg{margin-left:-26px}.pos2{background:#17805a}.neg2{background:var(--pink)}.owe+.mine{margin-top:14px}
-.owe{display:flex;align-items:center;gap:10px;width:100%;background:none;text-align:left;padding:8px 4px;margin-top:4px;font-weight:500;border-radius:18px}.pill{background:var(--card);border-radius:18px;padding:7px 14px;font-size:15px;font-weight:600}
+.owes{margin-top:16px;padding:10px 14px}.owes>.small{padding:4px 2px}.owe{display:flex;align-items:center;gap:12px;padding:6px 0;line-height:1.25}.owe .grow b{display:block;font-size:21px}.owe .grow b.pos{color:var(--pos)}.owe button{padding:8px 16px;min-height:44px}
 summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:30px;flex-wrap:wrap}summary::-webkit-details-marker{display:none}summary .small{text-decoration:underline;text-underline-offset:3px}
-.cz{font-size:14px;font-weight:500}.mine b{white-space:nowrap}.mine.pair b{font-size:30px}.mine.pair .zoo svg{width:72px;height:84px}.mine.pair .zoo svg+svg{margin-left:-22px}
+.cz{font-size:14px;font-weight:500}
 #toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--vio);color:#fff;padding:12px 18px;border-radius:20px;z-index:9;width:max-content;max-width:90%}#toast:empty{display:none}
 .log{border-top:2px solid var(--line);padding:10px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -432,14 +431,16 @@ function pendCard(i){
   :`<div class="card"><b>${esc(who(f))} ${cp(f)?'pagaram':'pagou'} ${brl(i.cents)} ${esc(to(t))}</b><p class="small dim">Esperando ${esc(nm(t))} confirmar que recebeu.</p><button class="link" data-a="negar" data-v="${i.id}">Cancelar</button></div>`;
 }
 const myPend=()=>S.items.filter(i=>i.pending&&!i.deleted&&isMe(Object.keys(i.split)[0]));
-// A situacao de quem esta olhando, em uma frase, e uma linha por pessoa para acertar.
+// A situacao de quem esta olhando: uma linha por pessoa, dizendo quem deve para quem.
 function myCard(){
-  const d=debts().filter(x=>isMe(x.from)!==isMe(x.to)),me=mine();
-  const inn=d.filter(x=>isMe(x.to)),out=d.filter(x=>isMe(x.from)),t=l=>l.reduce((a,x)=>a+x.cents,0);
-  // Fala pelos dois so quando todas as linhas sao da conta do casal.
-  const box=(cls,l,k,one,two)=>{const acc=[...new Set(l.map(x=>x[k]))],pair=acc.length===1&&cp(acc[0])?acc[0]:null;
-    return`<div class="mine ${cls} ${pair?'pair':''}"><span class="grow"><span>${esc(pair?who(pair):'Tu')}${pair?tagC(pair):''} ${pair?two:one}</span><b>${brl(t(l))}</b></span><span class="zoo">${(pair?[cp(pair).a,cp(pair).b]:[me]).map(x=>pal(mem1(x),k==='to')).join('')}</span></div>${l.map(x=>{const o=k==='to'?x.from:x.to,wait=S.items.some(i=>same(i,x));return`<button class="owe" data-a="acertar" data-v="${x.from}|${x.to}|${x.cents}">${av(o)}<span class="grow">${esc(nm(o))}${tagC(o)}${!pair&&cp(x[k])?`<br><small class="cz">com o casal</small>`:''}</span><span class="val">${brl(x.cents)}</span><span class="pill">${wait?'Aguardando':'Acertar'}</span></button>`}).join('')}`};
-  return`<section style="margin-top:18px">${inn.length?box('pos2',inn,'to','tem a receber','têm a receber'):''}${out.length?box('neg2',out,'from','precisa pagar','precisam pagar'):''}${d.length?'':`<div class="mine"><span class="grow"><span>Tu está</span><b>em dia</b></span><span class="zoo">${pal(mem1(me))}</span></div>`}</section>`;
+  const d=debts().filter(x=>isMe(x.from)!==isMe(x.to)),me=mine(),t=l=>brl(l.reduce((a,x)=>a+x.cents,0));
+  if(!d.length)return`<div class="card owes"><div class="owe">${av(me)}<b class="grow">Tu está em dia</b></div></div>`;
+  const inn=d.filter(x=>isMe(x.to)),out=d.filter(x=>isMe(x.from));
+  const row=x=>{const got=isMe(x.to),o=got?x.from:x.to,my=got?x.to:x.from,wait=S.items.some(i=>same(i,x)),n=esc(nm(o));
+    const txt=got?`${n} ${cp(o)?'devem':'deve'} para ${cp(my)?'vocês':'ti'}`:`${cp(my)?'Vocês devem':'Tu deve'} para ${n}`;
+    return`<div class="owe">${av(o)}<span class="grow"><span>${txt}</span><b class="${got?'pos':'neg'}">${brl(x.cents)}${cp(my)||cp(o)?' <small class="cz dim">(casal)</small>':''}</b></span><button data-a="acertar" data-v="${x.from}|${x.to}|${x.cents}">${wait?'Aguardando':got?'Cobrar':'Pagar'}</button></div>`};
+  const sums=[inn.length>1?`<span class="pos">${t(inn)} a receber</span>`:'',out.length>1?`<span class="neg">${t(out)} a pagar</span>`:''].filter(Boolean).join(' e ');
+  return`<div class="card owes">${sums?`<div class="small">No total: <b>${sums}</b></div>`:''}${[...out,...inn].map(row).join('')}</div>`;
 }
 function tGastos(){
   const ex=live().filter(i=>i.type==='expense'),tot={},T=ex.reduce((a,i)=>a+i.cents,0),by={};
