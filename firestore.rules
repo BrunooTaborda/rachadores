@@ -18,7 +18,7 @@ service cloud.firestore {
           return d.name is string && d.name.size() <= 60
             && d.items is map && d.items.size() >= 1 && d.items.size() <= 100
             && d.takes is map
-            && d.service is number && d.service >= 0 && d.service <= 100
+            && d['service'] is number && d['service'] >= 0 && d['service'] <= 100
             && d.status in ['open', 'closed', 'cancelled'];
         }
         allow read: if gid.size() >= 20;
