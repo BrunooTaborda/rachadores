@@ -1,12 +1,12 @@
 // Avisos do Rachadores: Web Push com criptografia da RFC 8291 e VAPID (RFC 8292), so com Web Crypto.
 // O texto nasce do que esta gravado no grupo, entao ninguem manda aviso inventado por aqui.
-const SITE = 'https://brunootaborda.github.io', APP = SITE + '/rachadores/';
+const SITE = 'https://rachadores-app.pages.dev', APP = SITE + '/';
 const DB = 'https://firestore.googleapis.com/v1/projects/rachadores-d1db8/databases/(default)/documents/groups/';
 const HOSTS = /^(fcm\.googleapis\.com|[a-z0-9.-]+\.push\.apple\.com|[a-z0-9.-]+\.notify\.windows\.com|updates\.push\.services\.mozilla\.com)$/;
 const val = v => 'mapValue' in v ? obj(v.mapValue.fields) : 'arrayValue' in v ? (v.arrayValue.values || []).map(val) : 'integerValue' in v ? +v.integerValue : 'nullValue' in v ? null : Object.values(v)[0];
 const obj = f => Object.fromEntries(Object.entries(f || {}).map(([k, v]) => [k, val(v)]));
 const read = async p => { const r = await fetch(DB + p); return r.ok ? obj((await r.json()).fields) : null };
-const brl = c => 'R$ ' + (Math.floor(c / 100) + '').replace(/\B(?=(\d{3})+$)/g, '.') + ',' + String(c % 100).padStart(2, '0');
+const brl = c => 'R$\u00a0' + (Math.floor(c / 100) + '').replace(/\B(?=(\d{3})+$)/g, '.') + ',' + String(c % 100).padStart(2, '0');
 const MIN = 6e4, seen = new Map();
 let KEY;
 // O par de chaves nasce aqui dentro na primeira vez e fica so no KV.
