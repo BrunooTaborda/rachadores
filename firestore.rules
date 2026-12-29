@@ -11,6 +11,23 @@ service cloud.firestore {
         && request.resource.data.members is map
         && request.resource.data.members.size() <= 50;
 
+      // Comanda por item: todos marcam enquanto esta aberta; fechada, ninguem mexe.
+      match /bills/{id} {
+        function okBill() {
+          let d = request.resource.data;
+          return d.name is string && d.name.size() <= 60
+            && d.items is map && d.items.size() >= 1 && d.items.size() <= 100
+            && d.takes is map
+            && d.service is number && d.service >= 0 && d.service <= 100
+            && d.status in ['open', 'closed', 'cancelled'];
+        }
+        allow read: if gid.size() >= 20;
+        allow delete: if false;
+        allow create: if exists(/databases/$(database)/documents/groups/$(gid))
+          && okBill() && request.resource.data.status == 'open';
+        allow update: if okBill() && resource.data.status == 'open';
+      }
+
       match /items/{id} {
         function valid() {
           let d = request.resource.data;
