@@ -77,6 +77,8 @@ svg{overflow:visible}.av svg{overflow:hidden}
 .owes.red,.owes.green{padding-top:0;overflow:hidden}.owes>.top{background:var(--oc);margin:0 -14px 8px;padding:9px 16px}.owes>.top b,.owes>.top b.pos,.owes>.top b.neg{color:#fff}.owes .owe .grow b.pos,.owes .owe .grow b.neg{color:var(--ot)}.owes.red .owe button,.owes.green .owe button{background:var(--oc);color:#fff}.owes .owe button.hold{background:none!important;color:var(--ot)!important;box-shadow:inset 0 0 0 2px var(--oc)}
 [hidden]{display:none!important}.filt{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:20px}.off{background:var(--card);border-radius:18px;padding:8px 14px;margin:0 0 12px;font-size:15px}
 .code{background:var(--bg);border-radius:16px;padding:12px;font:14px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;max-height:86px;overflow:auto;margin:8px 0}.pix{background:var(--card);border-radius:22px;padding:14px 16px;margin-top:12px}.pix button.main{width:100%}
+.addl{display:flex;gap:8px}.addl button{padding:0 18px}.li{display:flex;align-items:center;border-bottom:2px solid var(--line)}.li .row{padding:10px 0}.ck{width:30px;height:30px;border-radius:50%;border:3px solid var(--dim);flex:none;display:grid;place-items:center;color:#0000}.ck svg{width:18px;height:18px}[aria-pressed=true] .ck{background:var(--pos);border-color:var(--pos);color:var(--bg)}.buy{margin-top:14px;position:sticky;bottom:calc(128px + env(safe-area-inset-bottom));box-shadow:0 0 0 3px var(--vio)}.feito s{font-weight:600;color:var(--dim);text-decoration-thickness:2px}
+.owes>.top .av{width:38px;height:38px;box-shadow:0 0 0 2px #fff}
 .avs{display:grid;gap:8px}.avs button{text-align:left}.avs [aria-pressed=true]{background:var(--vio);color:#fff}
 .wait{background:none!important;text-align:left;padding:6px 2px;min-height:44px;font-weight:400;color:var(--dim);width:100%;border-radius:12px}
 .owes{margin-top:16px;padding:10px 14px}.owes>.small{padding:4px 2px}.owe{display:flex;align-items:center;gap:12px;padding:6px 0;line-height:1.25}.owe .grow b{display:block;font-size:21px}.owe .grow b.pos{color:var(--pos)}.owe button{padding:8px 16px;min-height:44px}
@@ -184,21 +186,22 @@ function pal(p,awake=true){
   const o=typeof p==='object'?p:{face:p},i=mod(o.face,CREW.length),hat=mod(o.hat,HATS.length),eye=mod(o.eye,EYES.length),body=mod(o.body,BODY.length),fem=o.sexo==='f';
   const [,,,C,L]=CREW[i],[d,y,r,m,w]=LOOK[i],wh=i===3||i===6,cx=i===1?57.5:60,bird=[1,4,9,14].includes(i);
   const lineC=wh?'#fff':K,cow=x=>i===12&&x>60?'#fff':lineC;
-  const md=o.mood,wt='#fff',F0={ri:(x,q)=>`<path d="M${x-q} ${y+3}q${q} ${-q*1.5} ${2*q} 0" fill="none" stroke="${cow(x)}" stroke-width="4" stroke-linecap="round"/><path d="M${x+(x<cx?-q-5:q+5)} ${y+2}q-5 9 0 10t0-10Z" fill="#7fd0ff"/>`,
+  const md=o.mood==='suor'?'':o.mood,sw=o.mood==='suor',wt='#fff',F0={feliz:(x,q)=>`<path d="M${x-q} ${y+3}q${q} ${-q*1.7} ${2*q} 0" fill="none" stroke="${cow(x)}" stroke-width="4.500" stroke-linecap="round"/>`,ri:(x,q)=>`<path d="M${x-q} ${y+3}q${q} ${-q*1.5} ${2*q} 0" fill="none" stroke="${cow(x)}" stroke-width="4" stroke-linecap="round"/><path d="M${x+(x<cx?-q-5:q+5)} ${y+2}q-5 9 0 10t0-10Z" fill="#7fd0ff"/>`,
     chora:(x,q)=>`<path d="M${x-q+1} ${y+3}V${y+27}q0 5 ${q-1} 5t${q-1} -5V${y+3}Z" fill="#7fd0ff"/><path d="M${x-q} ${y}q${q} ${q*1.1} ${2*q} 0" fill="none" stroke="${cow(x)}" stroke-width="4" stroke-linecap="round"/>`,
     susto:(x,q)=>`<circle cx="${x}" cy="${y}" r="${q+3}" fill="${wt}" stroke="${K}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="3" fill="${K}"/>`,
     amor:(x,q)=>`<path transform="translate(${x} ${y-3}) scale(${(q+3)/11})" d="M0 13C-20 1-13-13-5-12q4 0 5 5 1-5 5-5c8-1 15 13-5 25Z" fill="#ff3d84" stroke="#fff" stroke-width="2"/>`,
     raiva:(x,q)=>`<circle cx="${x}" cy="${y+2}" r="${q-1}" fill="${cow(x)}"/><path d="M${x-q-1} ${x<cx?y-10:y-3}L${x+q+1} ${x<cx?y-3:y-10}" stroke="${cow(x)}" stroke-width="5" stroke-linecap="round"/>`}[md];
   const ey=x=>{if(F0)return F0(x,Math.min(8,Math.max(r,6)+1));const s=x<cx?-1:1,lash=fem?`<path d="M${x+s*(r-1)} ${awake?y-r*.6:y+1}l${s*5} ${awake?-4:4}M${x+s*r} ${awake?y:y+3}l${s*6} ${awake?-1:5}" stroke="${cow(x)}" stroke-width="2.600" stroke-linecap="round"/>`:'';
     return(awake?`<circle cx="${x}" cy="${y}" r="${r}" fill="${cow(x)}"/>${cow(x)==='#fff'?`<circle cx="${x}" cy="${y+.5}" r="${r*.68}" fill="${K}"/>`:''}<circle cx="${x+r*.3}" cy="${y-r*.35}" r="${r*.32}" fill="#fff"/>`:`<path d="M${x-r-1} ${y}q${r+1} ${r+1} ${2*r+2} 0" fill="none" stroke="${cow(x)}" stroke-width="3.500" stroke-linecap="round"/>`)+lash};
-  const mouth=!m?'':md?({ri:`<path d="M${60-w-1} ${m-1}h${2*w+2}q-1 ${w+4} ${-w-1} ${w+4}t${-w-1} ${-w-4}Z" fill="${K}"/>`,susto:`<ellipse cx="60" cy="${m+3}" rx="5" ry="6.500" fill="${K}"/>`,amor:`<path d="M${60-w} ${m}q${w} ${w} ${2*w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`}[md]||`<path d="M${60-w} ${m+5}q${w} ${-w*.9} ${2*w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`):awake?`<path d="M${60-w} ${m}q${w} ${w*.9} ${2*w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`:`<path d="M${60-w*.5} ${m+1}h${w}" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`;
+  const mouth=!m?'':sw?`<path d="M${60-w} ${m+3}q${w/2} -5 ${w} 0t${w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`:md?({feliz:`<path d="M${60-w-1} ${m-1}h${2*w+2}q-1 ${w+4} ${-w-1} ${w+4}t${-w-1} ${-w-4}Z" fill="${K}"/>`,ri:`<path d="M${60-w-1} ${m-1}h${2*w+2}q-1 ${w+4} ${-w-1} ${w+4}t${-w-1} ${-w-4}Z" fill="${K}"/>`,susto:`<ellipse cx="60" cy="${m+3}" rx="5" ry="6.500" fill="${K}"/>`,amor:`<path d="M${60-w} ${m}q${w} ${w} ${2*w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`}[md]||`<path d="M${60-w} ${m+5}q${w} ${-w*.9} ${2*w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`):awake?`<path d="M${60-w} ${m}q${w} ${w*.9} ${2*w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`:`<path d="M${60-w*.5} ${m+1}h${w}" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`;
   const arm=awake?['M34 101Q15 99 11 80','M86 101q19-2 23-21']:['M35 98q-10 8-9 20','M85 98q10 8 9 20'],wing=i===4?'#2f78c8':i===8?'#dd7096':C,B=BODY[body],foot=bird?'#ff9f2e':i===13?'#2b1a2e':i===12?'#2f2a33':C;
   const arms=arm.map(a=>`<path d="${a}" fill="none" stroke="${wing}" stroke-width="15" stroke-linecap="round"/>${B[2]?`<path d="${a}" fill="none" stroke="${B[2]}" stroke-width="17" stroke-dasharray="${B[3]} 99"/>`:''}`).join('');
   const gr=Math.min(d-3,Math.max(r+5,11)),hy=TOP[i],bow=fem&&!hat?`<g transform="translate(${i===7?60:84} ${i===7?30:hy[0]-4}) rotate(${i===7?0:18})"><path d="M0 0-14-8v16ZM0 0l14-8V8Z" fill="#ff3d84" stroke="#ff3d84" stroke-width="4" stroke-linejoin="round"/><circle r="4.500" fill="#c20f58"/></g>`:'';
   let head=HEAD[i];if(hat&&i===0&&hat!==9)head=head.replace(/<circle cx="60" cy="15".*?<path.*?\/>/,'');
-  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" aria-hidden="true">${body===8?'':arms}<rect x="34" y="118" width="23" height="19" rx="9" fill="${foot}"/><rect x="63" y="118" width="23" height="19" rx="9" fill="${foot}"/><rect x="28" y="74" width="64" height="57" rx="28" fill="${C}"/><ellipse cx="60" cy="108" rx="20" ry="18" fill="${L}"/>${B[1]}${body===8?arms:''}${head}${ey(cx-d)}${ey(cx+d)}${mouth}${eye&&!md?`<g transform="translate(${cx} ${y})">${EYES[eye][1](d,gr)}</g>`:''}${hat?`<g transform="translate(60 ${hy[0]}) scale(${hy[1]})">${HATS[hat][1]}</g>`:bow}</svg>`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" aria-hidden="true">${body===8?'':arms}<rect x="34" y="118" width="23" height="19" rx="9" fill="${foot}"/><rect x="63" y="118" width="23" height="19" rx="9" fill="${foot}"/><rect x="28" y="74" width="64" height="57" rx="28" fill="${C}"/><ellipse cx="60" cy="108" rx="20" ry="18" fill="${L}"/>${B[1]}${body===8?arms:''}${head}${ey(cx-d)}${ey(cx+d)}${mouth}${sw?`<g fill="#7fd0ff" stroke="#2f8fd0" stroke-width="1.500"><path d="M97 32q-9 13 0 14t0-14Z"/><path d="M22 42q-8 11 0 12t0-12Z"/><path d="M103 55q-6 9 0 10t0-10Z"/></g>`:''}${eye&&!md?`<g transform="translate(${cx} ${y})">${EYES[eye][1](d,gr)}</g>`:''}${hat?`<g transform="translate(60 ${hy[0]}) scale(${hy[1]})">${HATS[hat][1]}</g>`:bow}</svg>`;
 }
 const mem1=id=>S.group.members[id]||{};
+const avS=(k,h)=>{const c=S.group.couples?.[k];return c?`<span class="av2">${avS(c.a,h)}${avS(c.b,h)}</span>`:avM({...mem1(k),mood:h[k]},col(k)[1])};
 const face=id=>mod(mem1(id).face,CREW.length);
 // Cor da pessoa: fica com ela mesmo quando o bicho muda por causa do casal.
 const col=id=>CREW[mod(mem1(id).cor??mem1(id).face,CREW.length)];
@@ -246,6 +249,25 @@ function net(i){
   return n;
 }
 function balances(items){const b={};for(const i of items){const n=net(i);for(const k in n)b[k]=(b[k]||0)+n[k]}return b}
+// Humor do bicho: em dia fica feliz, devendo ha 5 dias sua, ha 20 dias chora. Com Pix esperando confirmacao, fica normal.
+const day=864e5;
+function humor(id){
+  const c=Object.entries(S.group.couples||{}).find(([,c])=>!c.off&&(c.a===id||c.b===id))?.[0],mine2=k=>k===id||k===c;
+  if(S.items.some(i=>i.pending&&!i.deleted&&Object.keys(i.paid).some(mine2)))return'';
+  let b=0,since=0,n=0;
+  for(const i of live().sort((x,y)=>x.ts-y.ts)){const t=net(i);for(const k in t)if(mine2(k)){b+=t[k];n++}if(b>=0)since=0;else since||=i.ts}
+  if(!n)return'';if(b>=0)return'feliz';
+  const d=(Date.now()-since)/day;return d>=20?'chora':d>=5?'suor':'';
+}
+const palH=id=>pal({...mem1(id),mood:humor(id)}),avH=id=>{const c=S.group.couples?.[id];return c?`<span class="av2">${avH(c.a)}${avH(c.b)}</span>`:avM({...mem1(id),mood:humor(id)},col(id)[1])};
+// Cara na divisao: compara a parte da pessoa com o que seria igual para todos. Pagar 90 de 100 deixa bravo.
+function moodsOf(split){
+  const o={},p=parts(split);for(const k in p){const c=S.group.couples?.[k];if(c)for(const m of[c.a,c.b])o[m]=(o[m]||0)+p[k]/2;else o[k]=(o[k]||0)+p[k]}
+  const ids=Object.keys(o).filter(k=>o[k]>0),T=sum(o),f=1/ids.length,out={};
+  if(ids.length<2)return{};
+  for(const k of ids){const x=o[k]/T,e=(x-f)/(1-f);out[k]=e>=.6?'raiva':e>=.3?'chora':e>=.1?'suor':x<f*.75?'feliz':''}
+  return out;
+}
 const inner=(a,b)=>{const c=S.group.couples||{},h=(x,y)=>c[x]&&(c[x].a===y||c[x].b===y);return h(a,b)||h(b,a)};
 // Casa devedores com credores. Evita mandar o casal pagar um dos dois se houver outro jeito.
 const tied=id=>Object.entries(S.group.couples||{}).some(([k,c])=>k===id||c.a===id||c.b===id);
@@ -332,7 +354,7 @@ function local(){
     put:async(g,i,d)=>edit(g,x=>x.items[i]=d)
   };
 }
-const S={gid:null,group:undefined,items:null,bills:[],pots:[],potM:{},live:false,q:'',fp:'',bill:null,as:null,tab:'gastos',err:''};
+const S={gid:null,group:undefined,items:null,bills:[],pots:[],potM:{},live:false,q:'',fp:'',bill:null,as:null,tab:'gastos',err:'',sel:new Set(),li:'',foc:false};
 let store,stop=()=>{};
 const save=p=>p.catch(fail);
 const CORE=['type','desc','cur','amount','rate','cents','paid','split','mode','input','paidInput','date','deleted','pending','comanda','plan'];
@@ -402,8 +424,8 @@ function render(){
   if(S.bill){const b=S.bills.find(b=>b.id===S.bill&&b.status==='open');if(b){app.innerHTML=banner()+billPage(b);return}S.bill=null}
   app.innerHTML=banner()+`<div class="top">${back}<div class="grow">${heading(S.group.name)}</div>${moon()}<button class="sq" data-a="config" aria-label="Configurações do grupo">${GEAR}</button></div>`
   +(done?`<div class="card hot" style="margin-top:18px"><b>Rolê encerrado</b><p class="small">Os gastos estão travados. Os acertos continuam valendo.</p><div class="acts"><button data-a="resumo">Ver o resumo do rolê</button></div></div>`:'')
-  +({gastos:tGastos,acertos:tAcertos,hist:tHist,vaca:tVaca,grupo:tGrupo})[S.tab]()
-  +`<div class="dock"><div>${done?'':`<div class="two"><button class="main" data-a="novo">Novo gasto</button><button class="cam" data-a="comanda" aria-label="Dividir pela foto da notinha">${CAM}</button></div>`}<nav class="tabs">${[['gastos','Gastos'],['vaca','Vaquinha'],['grupo','Grupo']].map(([k,t])=>`<button ${S.tab===k||k==='gastos'&&['acertos','hist'].includes(S.tab)?'aria-current="page"':''} data-a="tab" data-v="${k}">${t}</button>`).join('')}</nav></div></div>`;
+  +({gastos:tGastos,acertos:tAcertos,hist:tHist,vaca:tVaca,lista:tLista,grupo:tGrupo})[S.tab]()
+  +`<div class="dock"><div>${done?'':`<div class="two"><button class="main" data-a="novo">Novo gasto</button><button class="cam" data-a="comanda" aria-label="Dividir pela foto da notinha">${CAM}</button></div>`}<nav class="tabs">${[['gastos','Gastos'],['lista','Lista'],['vaca','Vaquinha'],['grupo','Grupo']].map(([k,t])=>`<button ${S.tab===k||k==='gastos'&&['acertos','hist'].includes(S.tab)?'aria-current="page"':''} data-a="tab" data-v="${k}">${t}</button>`).join('')}</nav></div></div>`;
   afterRender();
 }
 // Guarda um retrato do grupo neste aparelho para montar a tela inicial.
@@ -411,16 +433,16 @@ function remember(){
   const b=balances(live()),me=mine(),i=ls.get('info',{});let v=b[me]||0;
   for(const c in S.group.couples||{})if(isMe(c))v+=b[c]||0;
   const l=S.items.flatMap(x=>(x.log||[]).map(e=>({x,e}))).sort((p,q)=>q.e.ts-p.e.ts)[0];
-  i[S.gid]={v,me:mini(mem1(me)),zoo:people().slice(0,4).map(mini),last:S.group.closed?'Rolê encerrado':l?`${who(l.e.by)} ${ACT[l.e.act]} ${label(l.x)}`:'Nenhum gasto ainda',ts:Date.now()};ls.set('info',i);
+  i[S.gid]={v,me:mini(mem1(me)),hu:humor(me),zoo:people().slice(0,4).map(mini),last:S.group.closed?'Rolê encerrado':l?`${who(l.e.by)} ${ACT[l.e.act]} ${label(l.x)}`:'Nenhum gasto ainda',ts:Date.now()};ls.set('info',i);
 }
-function afterRender(){if(S.tab==='gastos'&&!S.bill)applyFilter()}
+function afterRender(){if(S.tab==='gastos'&&!S.bill)applyFilter();if(S.tab==='lista'&&S.foc){const e=$('#falta');if(e&&!dlg.open){e.focus();e.setSelectionRange(9999,9999)}}}
 function home(){
   document.title='Rachadores';const g=Object.entries(ls.get('grupos',{})),inf=ls.get('info',{});
   g.sort((a,b)=>(inf[b[0]]?.ts||0)-(inf[a[0]]?.ts||0));
   const T=g.reduce((a,[id])=>a+(inf[id]?.v||0),0),me=g.map(([id])=>inf[id]?.me).find(Boolean);
   const bg=[['#1a74b5','#fff'],['#fbc02d','#3b1a55'],['#17805a','#fff'],['#d9126f','#fff'],['#5cc4c0','#2c1540']];
   app.innerHTML=banner()+`<div class="top"><div class="grow">${heading('Rachadores')}</div>${moon()}</div>
-  ${g.length?`<div class="total"><span>${T>0?'Somando tudo, tu recebe':T<0?'Somando tudo, tu deve':'Somando tudo, tu está'}<b>${T?brl(Math.abs(T)):'em dia'}</b></span>${pal(me||2)}</div>
+  ${g.length?`<div class="total"><span>${T>0?'Somando tudo, tu recebe':T<0?'Somando tudo, tu deve':'Somando tudo, tu está'}<b>${T?brl(Math.abs(T)):'em dia'}</b></span>${pal(me?{...me,mood:T<0?g.map(([id])=>inf[id]).filter(x=>x?.v<0).map(x=>x.hu).sort((a,b)=>['chora','suor',''].indexOf(a||'')-['chora','suor',''].indexOf(b||''))[0]:'feliz'}:2)}</div>
   ${g.map(([id,n],k)=>{const x=inf[id],c=bg[k%5];return`<button class="poster" style="background:${c[0]};color:${c[1]}" data-a="abrir" data-v="${esc(id)}"><span class="top"><span class="grow"><b>${esc(n)}</b><small>${esc(x?.last||'')}</small></span><span>${x?(x.v>0?'+ ':x.v<0?'− ':'')+brl(Math.abs(x.v)):''}</span></span><span class="zoo">${(x?.zoo||[]).map(m=>pal(m)).join('')}</span></button>`}).join('')}`
   :`<p class="dim">Racha os gastos da turma sem limite de lançamentos.</p><div class="parade" style="flex-wrap:wrap;gap:14px 0;margin-top:28px">${CREW.map((c,i)=>i).map((i,n)=>pal(i).replace('<svg',`<svg style="animation-delay:${n*.07}s"`)).join('')}</div>`}
   <div class="dock"><div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px"><button class="main" style="background:var(--pink);color:#fff;margin:0" data-a="criar">Criar grupo</button><button data-a="link" style="padding:0 8px;border-radius:28px">Tenho um link</button></div></div>`;
@@ -454,11 +476,11 @@ function myCard(){
   const d=original(live()).filter(x=>isMe(x.from)!==isMe(x.to)),me=mine(),t=l=>brl(l.reduce((a,x)=>a+x.cents,0));
   const pend=S.items.filter(i=>i.pending&&!i.deleted&&isMe(Object.keys(i.paid)[0]));
   const wait=pend.map(i=>`<button class="wait small" data-a="ver" data-v="${i.id}">Tu marcou ${brl(i.cents)} como pago para ${esc(nm(Object.keys(i.split)[0]))}. Falta confirmar, por isso ainda não descontou. <u>Ver ou cancelar</u></button>`).join('');
-  if(!d.length)return`<div class="card owes"><div class="owe">${av(me)}<b class="grow">Tu está em dia</b></div>${wait}</div>`;
-  const box=(l,h,cls,b)=>l.length?`<div class="card owes ${cls==='neg'?'red':'green'}"><div class="top"><b>${h}</b>${l.length>1?`<b class="${cls}">${t(l)}</b>`:''}</div>${l.sort((x,y)=>y.cents-x.cents).map(x=>{const got=cls==='pos',o=got?x.from:x.to,my=got?x.to:x.from,w=S.items.some(i=>same(i,x));
-    return`<div class="owe">${av(o)}<span class="grow">${esc(nm(o))}${cp(my)||cp(o)?' <small class="cz dim">(casal)</small>':''}<b class="${cls}">${brl(x.cents)}</b></span><button ${w?'class="hold"':''} data-a="acertar" data-v="${x.from}|${x.to}|${x.cents}">${w?'Aguardando':b}</button></div>`}).join('')}${cls==='neg'?wait:''}</div>`:'';
+  if(!d.length)return`<div class="card owes"><div class="owe">${avH(me)}<b class="grow">Tu está em dia</b></div>${wait}</div>`;
   const out=d.filter(x=>isMe(x.from));
-  return box(out,'Tu deve','neg','Pagar')+(out.length?'':wait)+box(d.filter(x=>isMe(x.to)),'Te devem','pos','Cobrar');
+  const box=(l,h,cls,b)=>l.length?`<div class="card owes ${cls==='neg'?'red':'green'}"><div class="top">${cls==='neg'||!out.length?avH(me):''}<b class="grow">${h}</b>${l.length>1?`<b class="${cls}">${t(l)}</b>`:''}</div>${l.sort((x,y)=>y.cents-x.cents).map(x=>{const got=cls==='pos',o=got?x.from:x.to,my=got?x.to:x.from,w=S.items.some(i=>same(i,x));
+    return`<div class="owe">${got?avH(o):av(o)}<span class="grow">${esc(nm(o))}${cp(my)||cp(o)?' <small class="cz dim">(casal)</small>':''}<b class="${cls}">${brl(x.cents)}</b></span><button ${w?'class="hold"':''} data-a="acertar" data-v="${x.from}|${x.to}|${x.cents}">${w?'Aguardando':b}</button></div>`}).join('')}${cls==='neg'?wait:''}</div>`:'';
+    return box(out,'Tu deve','neg','Pagar')+(out.length?'':wait)+box(d.filter(x=>isMe(x.to)),'Te devem','pos','Cobrar');
 }
 function tGastos(){
   const ex=live().filter(i=>i.type==='expense'),tot={},T=ex.reduce((a,i)=>a+i.cents,0),by={};
@@ -489,17 +511,17 @@ function tGrupo(){
   const used=new Set([...S.items.flatMap(i=>[...Object.keys(i.paid),...Object.keys(i.split),...(i.log||[]).map(e=>e.by)]),...Object.values(S.group.couples||{}).flatMap(c=>[c.a,c.b])]);
   const ps=people(),cs=couples(),busy=new Set(cs.flatMap(c=>[c.a,c.b])),free=ps.filter(p=>!busy.has(p.id));
   return`<div class="card" style="margin-top:20px"><b>Chamar os amigos</b><p class="dim small">Quem abrir o link faz o perfil e entra. Manda só para a turma, porque quem tem o link vê e edita tudo.</p><div class="acts"><button data-a="convidar">Mandar no WhatsApp</button><button data-a="copiar">Copiar link</button></div></div>
-  <h2>Pessoas</h2>${cs.map(c=>`<div class="card"><div class="duo2">${[c.a,c.b].map(id=>`<div>${pal(mem1(id))}<br><b>${esc(nm(id))}</b>${id===mine()?' <span class="dim">(tu)</span>':''}<button data-a="boneco" data-v="${id}">Vestir</button><button data-a="renomear" data-v="${id}">Nome</button><button data-a="pix" data-v="${id}">${mem1(id).pix?'Ver Pix':'Chave Pix'}</button></div>`).join('')}</div><div style="text-align:center"><button class="link" data-a="descasar" data-v="${c.id}">Desfazer casal</button></div></div>`).join('')}
-  ${free.map(p=>`<div class="card person"><div class="row" style="padding:0">${av(p.id)}<b class="grow">${esc(p.name)}${p.id===mine()?' <span class="dim">(tu)</span>':''}</b></div><div class="acts">${free.length<2?'':`<button data-a="casar" data-v="${p.id}">Formar casal</button>`}<button data-a="boneco" data-v="${p.id}">Vestir</button><button data-a="renomear" data-v="${p.id}">Nome</button><button data-a="pix" data-v="${p.id}">${p.pix?'Ver Pix':'Chave Pix'}</button>${used.has(p.id)||p.id===mine()?'':`<button data-a="tirar" data-v="${p.id}">Tirar</button>`}</div></div>`).join('')}
+  <h2>Pessoas</h2>${cs.map(c=>`<div class="card"><div class="duo2">${[c.a,c.b].map(id=>`<div>${palH(id)}<br><b>${esc(nm(id))}</b>${id===mine()?' <span class="dim">(tu)</span>':''}<button data-a="boneco" data-v="${id}">Vestir</button><button data-a="renomear" data-v="${id}">Nome</button><button data-a="pix" data-v="${id}">${mem1(id).pix?'Ver Pix':'Chave Pix'}</button></div>`).join('')}</div><div style="text-align:center"><button class="link" data-a="descasar" data-v="${c.id}">Desfazer casal</button></div></div>`).join('')}
+  ${free.map(p=>`<div class="card person"><div class="row" style="padding:0">${avH(p.id)}<b class="grow">${esc(p.name)}${p.id===mine()?' <span class="dim">(tu)</span>':''}</b></div><div class="acts">${free.length<2?'':`<button data-a="casar" data-v="${p.id}">Formar casal</button>`}<button data-a="boneco" data-v="${p.id}">Vestir</button><button data-a="renomear" data-v="${p.id}">Nome</button><button data-a="pix" data-v="${p.id}">${p.pix?'Ver Pix':'Chave Pix'}</button>${used.has(p.id)||p.id===mine()?'':`<button data-a="tirar" data-v="${p.id}">Tirar</button>`}</div></div>`).join('')}
   <div class="acts"><button data-a="incluir">Incluir alguém manualmente</button></div>
   ${S.group.closed?'':`<h2>Acabou o rolê?</h2><p class="dim small">Encerrar trava os gastos e gera a imagem com as medalhas. Dá para reabrir.</p><div class="acts"><button data-a="resumo">Espiar o resumo</button><button class="main" data-a="encerrar">Encerrar o rolê</button></div>`}`;
 }
 function view(id){
-  const i=S.items.find(x=>x.id===id);if(!i)return;const pay=i.type==='payment';
+  const i=S.items.find(x=>x.id===id);if(!i)return;const pay=i.type==='payment',hs=pay?{}:moodsOf(i.split);
   open(`<h1>${esc(pay?'Acerto':i.desc)}</h1><p><b>${brl(i.cents)}</b>${i.cur!=='BRL'?` <span class="dim">(${esc(money(i.amount,i.cur))} a ${esc(String(+i.rate.toPrecision(6)).replace('.',','))})</span>`:''}<br><span class="dim">${dm(i.date)}, ${esc(payer(i))}</span></p>
   ${i.deleted?'<div class="note">Este lançamento foi apagado e não conta nos saldos.</div>':i.pending?'<div class="note">Esperando quem recebe confirmar.</div>':''}
   ${pay||i.deleted?'':`<div class="moods">${MOODS.map(([k,t])=>`<button data-a="reage" data-v="${id}|${k}" aria-pressed="${S.group.reacts?.[id]?.[mine()]===k}" style="--c:${col(mine())[1]};--i:${col(mine())[2]}">${pal({...mem1(mine()),mood:k})}${t}</button>`).join('')}</div>${reacts(id).length?`<p class="small dim">${reacts(id).map(([p,m])=>`${esc(who(p))}: ${MOODS.find(x=>x[0]===m)[1]}`).join(', ')}</p>`:''}`}
-  <h2>${pay?'Quem recebeu':'Parte de cada um'}</h2>${Object.entries(pay?i.split:parts(i.split)).map(([k,v])=>`<div class="row">${av(k)}<b class="grow">${esc(who(k))}${tagC(k)}</b><span class="val">${brl(v)}</span></div>`).join('')}
+  <h2>${pay?'Quem recebeu':'Parte de cada um'}</h2>${Object.entries(pay?i.split:parts(i.split)).map(([k,v])=>`<div class="row">${pay?av(k):avS(k,hs)}<b class="grow">${esc(who(k))}${tagC(k)}</b><span class="val">${brl(v)}</span></div>`).join('')}
   ${Object.keys(i.paid).length>1?`<h2>Quem pagou</h2>${Object.keys(i.paid).map(k=>`<div class="row">${av(k)}<b class="grow">${esc(who(k))}</b><span class="val">${brl(i.paid[k])}</span></div>`).join('')}`:''}
   <div class="acts">${i.pending&&!i.deleted&&isMe(Object.keys(i.split)[0])?`<button class="main" data-a="confirmar" data-v="${id}">Sim, recebi</button>`:''}${i.deleted&&!pay&&S.group.closed?'':i.deleted?`<button class="main" data-a="recuperar" data-v="${id}">Recuperar</button>`:`${pay||S.group.closed?'':`<button class="main" data-a="editar" data-v="${id}">Editar</button>`}${!pay&&S.group.closed?'':`<button data-a="apagar" data-v="${id}">${i.pending?'Cancelar pagamento':pay?'Desfazer acerto':'Apagar'}</button>`}`}<button data-a="fechar">Fechar</button></div>
   <h2>Histórico</h2>${[...(i.log||[])].reverse().map((e,n)=>`<div class="log"><b>${esc(who(e.by))}</b> ${ACT[e.act]||''} <span class="dim small">${when(e.ts)}</span>${e.why?`<br>Motivo: ${esc(e.why)}`:''}${(e.diff||[]).map(d=>`<br><span class="small dim">${esc(d)}</span>`).join('')}${e.act==='mudou'&&e.old&&!i.deleted&&!S.group.closed?`<br><button class="link" style="padding-left:0" data-a="versao" data-v="${id}|${i.log.length-1-n}">Voltar para antes desta mudança</button>`:''}</div>`).join('')}`);
@@ -567,10 +589,13 @@ function splitUI(){
 function wake(id,on,first){
   const e=dlg.querySelector(`[data-u="${id}"]`);if(!e||e.dataset.on===String(on))return;
   e.dataset.on=on;if(e.tagName==='BUTTON')e.setAttribute('aria-pressed',on);else{e.style.background=on?'var(--c)':'';e.style.color=on?'var(--i)':''}
-  const c=cp(id);
-  const box=e.querySelector('.duo');box.className=c?'duo':'duo solo';box.innerHTML=(c?[c.a,c.b]:[id]).map(x=>pal(mem1(x),on)).join('');
-  if(!c)box.firstChild.style.cssText='width:78px;height:88px;margin:0';
+  e.dataset.md='-';face2(e,id,on,{});
   if(on&&!first){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+}
+function face2(e,id,on,h){
+  const c=cp(id),ids=c?[c.a,c.b]:[id],k=on?ids.map(x=>h[x]||'').join():'z';if(e.dataset.md===k)return;e.dataset.md=k;
+  const box=e.querySelector('.duo');box.className=c?'duo':'duo solo';box.innerHTML=ids.map(x=>pal({...mem1(x),mood:on?h[x]:''},on)).join('');
+  if(!c)box.firstChild.style.cssText='width:78px;height:88px;margin:0';
 }
 function calc(first){
   const amount=toCents(fld('val').value),ids=people().map(p=>p.id),foreign=F.cur!=='BRL';
@@ -597,6 +622,7 @@ function calc(first){
     if(ok)paid=share(cents,pw);
   }else paid={[fld('paid').value]:cents};
   for(const e of dlg.querySelectorAll('[data-u]'))wake(e.dataset.u,!!w[e.dataset.u],first);
+  const hs=err?{}:moodsOf(split);for(const e of dlg.querySelectorAll('[data-u]'))face2(e,e.dataset.u,!!w[e.dataset.u],hs);
   const partial=(F.mode==='valor'&&!foreign)||err&&(F.mode==='valor'||F.mode==='pct');
   dlg.querySelectorAll('[data-r]').forEach(e=>e.textContent=!partial&&split[e.dataset.r]?brl(split[e.dataset.r]):'');
   $('#sum').textContent=err||'A conta fecha certinho.';$('#sum').className=err?'neg':'pos';
@@ -790,6 +816,19 @@ function repUI(){
   const v=fld('rep').value;$('#rep').innerHTML=v==='parc'?'<label><span>Em quantas vezes</span><input name="parc" required inputmode="numeric" placeholder="5"></label><p class="small dim">O valor total é dividido, e cada parcela entra no seu mês.</p>':v==='fixa'?'<label><span>O valor muda?</span><select name="var"><option value="0">É sempre igual, lança sozinho</option><option value="1">Muda, pergunta todo mês</option></select></label>':'';
 }
 
+/* ---------- lista de compras ---------- */
+// Fica no grupo. Item comprado aponta para o gasto; se o gasto for apagado, ele volta para a lista.
+const lista=()=>Object.entries(S.group.list||{}).map(([id,x])=>({id,...x,ok:!!x.got&&!(x.got.item&&find(x.got.item)?.deleted)})).sort((a,b)=>a.ts-b.ts);
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
+function tLista(){
+  const l=lista(),fal=l.filter(x=>!x.ok),ja=l.filter(x=>x.ok).sort((a,b)=>b.got.ts-a.got.ts);S.sel=new Set([...S.sel].filter(i=>fal.some(x=>x.id===i)));const n=S.sel.size;
+  return`<h2>O que falta comprar</h2><form data-f="falta" class="addl"><input id="falta" name="i" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="O que falta comprar" placeholder="Arroz, carvão, gelo" value="${esc(S.li)}"><button class="main">Colocar</button></form>
+  ${fal.length?`<p class="dim small">Toca no que tu comprou.</p>`+fal.map(x=>`<div class="li"><button class="row" data-a="marca" data-v="${x.id}" aria-pressed="${S.sel.has(x.id)}"><i class="ck">${CHK}</i><span class="grow"><b>${esc(x.n)}</b><br><span class="dim small">${esc(nm(x.by))} pediu</span></span></button><button class="link" data-a="tiraitem" data-v="${x.id}" aria-label="Tirar ${esc(x.n)}">Tirar</button></div>`).join(''):`<p class="dim">${ja.length?'Tudo comprado.':'A lista está vazia. Qualquer um da turma pode colocar itens, separados por vírgula.'}</p>`}
+  ${n?`<div class="card buy"><b>${n>1?`${n} itens marcados`:'1 item marcado'}</b><div class="acts">${S.group.closed?'':'<button class="main" data-a="comprei">Comprei, dividir a conta</button>'}<button data-a="sorisca">Só riscar, sem gasto</button></div></div>`:''}
+  ${ja.length?`<h2>Já comprado</h2>${ja.slice(0,40).map(x=>{const g=x.got.item&&find(x.got.item);return`<button class="row feito" data-a="${g?'ver':'volta'}" data-v="${g?g.id:x.id}">${av(x.got.by)}<span class="grow"><s>${esc(x.n)}</s><br><span class="dim small">${esc(who(x.got.by))} comprou${g?`, conta de ${brl(g.cents)}`:', sem gasto'}</span></span></button>`}).join('')}<div class="acts"><button data-a="limpalista">Limpar os riscados</button></div>`:''}`;
+}
+const bought=(ids,item)=>{const p={},now=Date.now();for(const i of ids||[])if(S.group.list?.[i])p[`list.${i}.got`]={by:mine(),ts:now,...(item?{item}:{})};S.sel.clear();if(Object.keys(p).length)patch(p)};
+
 /* ---------- vaquinha ---------- */
 // Separada das dividas: e um caixa que alguem guarda. Pagamento so conta depois que essa pessoa confirma.
 const ym=()=>today().slice(0,7);
@@ -896,7 +935,7 @@ const find=id=>S.items.find(i=>i.id===id);
 const patch=p=>save(store.patch(S.gid,p));
 const A={
   tema(){const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('rachadores:tema',t)}catch{}render()},
-  home(){location.hash=''},abrir(v){S.tab='gastos';location.hash='g='+v},tab(v){S.tab=v;render();scrollTo(0,0)},novo(){form()},ver:view,editar(v){form(find(v))},fechar(){dlg.close()},sim(){const f=sure.fn;dlg.close();f()},
+  home(){location.hash=''},abrir(v){S.tab='gastos';location.hash='g='+v},tab(v){S.tab=v;S.foc=false;render();scrollTo(0,0)},novo(){form()},ver:view,editar(v){form(find(v))},fechar(){dlg.close()},sim(){const f=sure.fn;dlg.close();f()},
   saodois(v){patch({[`nodup.${v}`]:true})},
   apagadup(v){write(v,{...find(v),deleted:true},'apagou','Lançado duas vezes')},
   async copiapix(v){const[p,c]=v.split('|'),t=brcode(mem1(p).pix,+c);try{await navigator.clipboard.writeText(t);toast('Código copiado. Cola no app do banco e confere o nome.')}catch{toast('Segura o dedo no código para copiar.')}},
@@ -907,6 +946,12 @@ const A={
     open(`<form data-f="pix"><h1>Tua chave Pix</h1><p class="small dim">Quem tem o link do grupo vê essa chave. A aleatória é a melhor, porque não mostra teu CPF nem telefone.</p>${pixFields(x)}<p class="small dim">Se a chave mudar, a turma recebe um aviso na hora de pagar.</p><div class="acts"><button type="button" data-a="fechar">Cancelar</button><button class="main">Salvar</button></div>${x?'<button type="button" class="link neg" data-a="tirapix">Tirar minha chave</button>':''}</form>`);
   },
   compix(){P.px=true;const b=document.querySelector('[data-a=compix]');b.outerHTML=pixFields({t:P.pt,k:P.pk,n:P.pn,c:P.pc});document.querySelector('[data-f=perfil] [name=k]').focus()},
+  marca(v){S.foc=false;S.sel.has(v)?S.sel.delete(v):S.sel.add(v);const y=scrollY;render();scrollTo(0,y);document.querySelector(`[data-a=marca][data-v="${v}"]`)?.focus({preventScroll:true})},
+  tiraitem(v){S.foc=false;patch({[`list.${v}`]:null})},
+  comprei(){const l=lista().filter(x=>S.sel.has(x.id)),d=l.map(x=>x.n).join(', ');form(null,{desc:d.length>80?`Compras (${l.length} itens)`:d,buy:l.map(x=>x.id)})},
+  sorisca(){bought([...S.sel])},
+  volta(v){const x=S.group.list?.[v];if(x)sure('Voltar para a lista?',`${x.n} volta para o que falta comprar.`,'Voltar',()=>patch({[`list.${v}.got`]:null}))},
+  limpalista(){const l=lista().filter(x=>x.ok);sure('Limpar os riscados?','Eles somem da lista. Os gastos continuam.','Limpar',()=>patch(Object.fromEntries(l.map(x=>[`list.${x.id}`,null]))))},
   meusavisos(){open(avisos(mem1(mine()).aviso||'tudo')+'<div class="acts"><button class="main" data-a="fechar">Pronto</button></div>')},
   aviso(v){if(document.querySelector('[data-f=perfil]'))P.av=v;else patch({[`members.${mine()}.aviso`]:v});document.querySelectorAll('[data-a=aviso]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))},
   tirapix(){dlg.close();patch({[`members.${mine()}.pix`]:null})},
@@ -1028,6 +1073,12 @@ const forms={
     const k=pixOk(d);if(!k)return;
     const o=mem1(mine()).pix;dlg.close();patch({[`members.${mine()}.pix`]:{t:d.t,k,n:d.nome.trim(),c:d.c.trim(),ts:o?.k===k?o.ts:Date.now(),v:o?(o.k===k?o.v:o.v+1):1}});toast('Chave salva. Faz um teste com valor baixo na primeira vez.');
   },
+  falta(d){
+    const have=new Set(lista().filter(x=>!x.ok).map(x=>norm(x.n))),l=[...new Set(d.i.split(/,(?!\d)|\n|;/).map(x=>x.trim().slice(0,60)).filter(Boolean))],nw=l.filter(x=>!have.has(norm(x))&&have.add(norm(x)));
+    if(!l.length)return toast('Escreve o que falta comprar.');if(Object.keys(S.group.list||{}).length+nw.length>300)return toast('A lista está cheia. Limpa os riscados.');
+    S.li='';S.foc=true;if(!nw.length){render();return toast('Já está na lista.')}
+    const now=Date.now();patch(Object.fromEntries(nw.map((n,k)=>[`list.${uid(10)}`,{n:n[0].toUpperCase()+n.slice(1),by:mine(),ts:now+k}])));render();
+  },
   vaca(d){
     const each=toCents(d.each),goal=d.goal?toCents(d.goal):0,on=[...dlg.querySelectorAll('[data-a=navaca][aria-pressed=true]')].map(b=>b.dataset.v);
     if(!(each>0&&each<1e9)||!(goal>=0&&goal<1e10))return toast('Confere os valores.');if(!on.length)return toast('Marca quem participa.');
@@ -1041,9 +1092,9 @@ const forms={
     const r=calc();if(r.err)return $('#sum').scrollIntoView({block:'center'});
     if(F.old&&(find(F.id)?.log.length||0)!==F.logn){toast('Alguém mexeu nesse gasto agora. Fecha e abre de novo para ver.');return}
     const x={type:'expense',desc:d.desc.trim(),cur:F.cur,amount:r.amount,rate:F.cur==='BRL'?1:r.cents/r.amount,cents:r.cents,paid:r.paid,paidInput:r.pi,split:r.split,mode:F.mode,input:F.v[F.mode]||{},date:d.date,deleted:false,pending:false,...(F.old?.plan||F.pre?.plan?{plan:F.old?.plan||F.pre.plan}:{})};
-    const id=F.id,old=F.old;
-    if(d.rep){const n=Math.round(num(d.parc||0));if(d.rep==='parc'&&!(n>=2&&n<=60))return toast('Digita de 2 a 60 parcelas.');dlg.close();return newPlan(x,d.rep,n,d.var==='1')}
-    const go=()=>write(id,x,old?'mudou':'criou',(d.why||'').trim()),tw=old||F.pre?.id?null:live().find(i=>twin(i,{...x,id}));
+    const id=F.id,old=F.old,F0b=F.pre?.buy;
+    if(d.rep){const n=Math.round(num(d.parc||0));if(d.rep==='parc'&&!(n>=2&&n<=60))return toast('Digita de 2 a 60 parcelas.');dlg.close();bought(F0b);return newPlan(x,d.rep,n,d.var==='1')}
+    const go=()=>{write(id,x,old?'mudou':'criou',(d.why||'').trim());if(F0b)bought(F0b,id)},tw=old||F.pre?.id?null:live().find(i=>twin(i,{...x,id}));
     if(!tw){dlg.close();return go()}
     open(`<h1>Esse gasto já foi lançado?</h1><p>${esc(tw.by===mine()?'Tu lançou':nm(tw.by)+' lançou')} <b>${esc(tw.desc)}</b>, ${brl(tw.cents)}, no mesmo dia.</p><div class="wear" style="gap:8px;margin-top:12px"><button class="main" data-a="fechar">É o mesmo, não lançar</button><button data-a="sim">É outro, lançar</button></div>`);sure.fn=go;
   }
@@ -1051,7 +1102,7 @@ const forms={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
 document.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));for(const k of ['g','n','desc','why'])if(k in d&&d[k].trim().length<(k==='why'||(k==='n'&&e.target.querySelector('[minlength]'))?3:1))return toast('Preenche esse campo direitinho.');forms[e.target.dataset.f](d,e.target)});
 document.addEventListener('input',e=>{
-  const t=e.target;if(t.dataset.f2==='q'){S.q=t.value;applyFilter()}if(t.form?.dataset.f==='perfil')P[{n:'n',k:'pk',nome:'pn',c:'pc',t:'pt'}[t.name]]=t.value;if(B&&t.dataset.b){const[k,i]=t.dataset.b.split('|');B.items[+i][k]=t.value;billTot()}if(!F||!dlg.contains(t))return;
+  const t=e.target;if(t.dataset.f2==='q'){S.q=t.value;applyFilter()}if(t.id==='falta'){S.li=t.value;S.foc=true}if(t.form?.dataset.f==='perfil')P[{n:'n',k:'pk',nome:'pn',c:'pc',t:'pt'}[t.name]]=t.value;if(B&&t.dataset.b){const[k,i]=t.dataset.b.split('|');B.items[+i][k]=t.value;billTot()}if(!F||!dlg.contains(t))return;
   if(t.dataset.in)F.v[F.mode][t.dataset.in]=t.value;if(t.dataset.paid)F.paid[t.dataset.paid]=t.value;
   if(t.name==='rate'){F.rate=rateNum(t.value);fromRate()}
   if(t.name==='brl'){F.cents=toCents(t.value);const a=toCents(fld('val').value);F.rate=F.cents/a;fld('rate').value=a>0&&F.cents>0?rtxt(F.rate):''}
@@ -1072,7 +1123,7 @@ document.addEventListener('change',e=>{
 function route(){
   stop();stop=()=>{};if(dlg.open)dlg.close();
   const m=location.hash.match(/^#g=([a-z0-9]{20,})$/);
-  Object.assign(S,{gid:m?.[1]||null,group:undefined,items:null,bills:[],pots:[],potM:{},live:false,q:'',fp:'',bill:null,as:null,err:''});P=P0();render();scrollTo(0,0);
+  Object.assign(S,{gid:m?.[1]||null,group:undefined,items:null,bills:[],pots:[],potM:{},live:false,q:'',fp:'',bill:null,as:null,err:'',sel:new Set(),li:'',foc:false});P=P0();render();scrollTo(0,0);
   if(S.gid)stop=store.watch(S.gid,d=>{
     Object.assign(S,d);const a=document.activeElement;
     if(app.contains(a)&&a.matches('input:not([type=checkbox]),select')&&(a.value||a.matches('select'))&&!a.dataset.f2){a.addEventListener('blur',()=>setTimeout(render,200),{once:true});return}
