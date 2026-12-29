@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /groups/{gid} {
+      // So abre o grupo quem tem o codigo do link. Ninguem consegue listar os grupos.
+      allow get: if true;
+      allow list, delete: if false;
+      allow create, update: if gid.size() >= 20
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.members is map
+        && request.resource.data.members.size() <= 50;
+
+      match /items/{id} {
+        function valid() {
+          let d = request.resource.data;
+          return d.type in ['expense', 'payment']
+            && d.desc is string && d.desc.size() <= 80
+            && d.cents is int && d.cents > 0
+            && d.paid is map && d.paid.size() <= 50
+            && d.split is map && d.split.size() <= 50
+            && d.log is list;
+        }
+        allow read: if gid.size() >= 20;
+        // Nada e apagado de verdade: apagar so marca o gasto, e o historico continua.
+        allow delete: if false;
+        allow create: if exists(/databases/$(database)/documents/groups/$(gid))
+          && valid() && request.resource.data.log.size() == 1;
+        // Toda mudanca acrescenta uma linha com motivo, sem mexer nas anteriores.
+        allow update: if valid()
+          && request.resource.data.log.size() == resource.data.log.size() + 1
+          && request.resource.data.log[0:resource.data.log.size()] == resource.data.log
+          && request.resource.data.log[resource.data.log.size()].why.size() >= 3;
+      }
+    }
+  }
+}
