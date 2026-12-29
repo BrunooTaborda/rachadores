@@ -44,7 +44,7 @@ label{display:block;margin:14px 0}label>span:first-child{display:block;font-size
 .note{background:var(--yel);color:#3b1a55;border-radius:18px;padding:10px 16px;margin:0 0 16px;font-size:15px}
 .dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:10px 18px calc(12px + env(safe-area-inset-bottom))}.dock>div{max-width:564px;margin:auto}
 .dock .main{width:100%;min-height:56px;font-size:19px;border-radius:28px;margin-bottom:8px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tabs button{background:none;color:var(--dim);padding:0;font-size:16px}.tabs [aria-current=page]{background:var(--vio);color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tabs button{background:none;color:var(--dim);padding:0;font-size:16px}.tabs [aria-current=page]{background:var(--vio);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:6px 14px}.chips [aria-pressed=true]{background:var(--vio);color:#fff}
 .sq{width:46px;padding:0;display:grid;place-items:center}.sq svg{width:24px;height:24px}
 dialog{width:min(560px,100%);max-width:100%;max-height:100dvh;margin:auto;background:var(--bg);color:var(--txt);border:0;border-radius:28px;padding:22px 20px}dialog::backdrop{background:#120a1bb3}
@@ -75,6 +75,9 @@ svg{overflow:visible}.av svg{overflow:hidden}
 .card .sett{background:none;padding:10px 0;border-radius:0;font-weight:400}.sett+.sett{border-top:2px solid var(--line)}
 .red{--oc:#d42a3c;--ot:#b01f30}.green{--oc:#17805a;--ot:#13704e}[data-theme=dark] .red{--ot:#ff9aa3}[data-theme=dark] .green{--ot:#7ddcb2}
 .owes.red,.owes.green{padding-top:0;overflow:hidden}.owes>.top{background:var(--oc);margin:0 -14px 8px;padding:9px 16px}.owes>.top b,.owes>.top b.pos,.owes>.top b.neg{color:#fff}.owes .owe .grow b.pos,.owes .owe .grow b.neg{color:var(--ot)}.owes.red .owe button,.owes.green .owe button{background:var(--oc);color:#fff}.owes .owe button.hold{background:none!important;color:var(--ot)!important;box-shadow:inset 0 0 0 2px var(--oc)}
+[hidden]{display:none!important}.filt{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:20px}.off{background:var(--card);border-radius:18px;padding:8px 14px;margin:0 0 12px;font-size:15px}
+.code{background:var(--bg);border-radius:16px;padding:12px;font:14px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;max-height:86px;overflow:auto;margin:8px 0}.pix{background:var(--card);border-radius:22px;padding:14px 16px;margin-top:12px}.pix button.main{width:100%}
+.car{position:relative;margin:58px auto 4px;max-width:330px}.car>svg{display:block;width:100%;position:relative;z-index:1}.seats{position:absolute;left:21%;right:17%;top:-44px;display:flex;justify-content:center;z-index:0}.seats svg{width:74px;height:87px;margin:0 -9px;flex:none}
 .wait{background:none!important;text-align:left;padding:6px 2px;min-height:44px;font-weight:400;color:var(--dim);width:100%;border-radius:12px}
 .owes{margin-top:16px;padding:10px 14px}.owes>.small{padding:4px 2px}.owe{display:flex;align-items:center;gap:12px;padding:6px 0;line-height:1.25}.owe .grow b{display:block;font-size:21px}.owe .grow b.pos{color:var(--pos)}.owe button{padding:8px 16px;min-height:44px}
 summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:30px;flex-wrap:wrap}summary::-webkit-details-marker{display:none}summary .small{text-decoration:underline;text-underline-offset:3px}
@@ -299,7 +302,7 @@ async function cloud(){
   return{
     watch(g,cb){
       const u1=f.onSnapshot(G(g),s=>{if(s.exists()||!s.metadata.fromCache)cb({group:s.exists()?s.data():null})},fail);
-      const u2=f.onSnapshot(f.collection(db,'groups',g,'items'),s=>cb({items:s.docs.map(d=>({id:d.id,...d.data()}))}),fail);
+      const u2=f.onSnapshot(f.collection(db,'groups',g,'items'),{includeMetadataChanges:true},s=>cb({items:s.docs.map(d=>({id:d.id,...d.data(),...(d.metadata.hasPendingWrites?{_wait:true}:{})})),live:!s.metadata.fromCache}),fail);
       const u4=f.onSnapshot(f.collection(db,'groups',g,'pots'),s=>cb({pots:s.docs.map(d=>({id:d.id,...d.data()}))}),fail);
       const u3=f.onSnapshot(f.collection(db,'groups',g,'bills'),s=>cb({bills:s.docs.map(d=>({id:d.id,...d.data()}))}),fail);
       return()=>{u1();u2();u3();u4()};
@@ -316,7 +319,7 @@ async function cloud(){
 function local(){
   let cb=()=>{};
   const read=()=>ls.get('teste',{}),edit=(g,fn)=>{const d=read();d[g]??={items:{}};fn(d[g]);ls.set('teste',d);emit(g)};
-  const emit=g=>{const x=read()[g];cb({group:x?.group||null,items:Object.entries(x?.items||{}).map(([id,v])=>({id,...v})),bills:Object.entries(x?.bills||{}).map(([id,v])=>({id,...v})),pots:Object.entries(x?.pots||{}).map(([id,v])=>({id,...v}))})};
+  const emit=g=>{const x=read()[g];cb({group:x?.group||null,items:Object.entries(x?.items||{}).map(([id,v])=>({id,...v})),live:true,bills:Object.entries(x?.bills||{}).map(([id,v])=>({id,...v})),pots:Object.entries(x?.pots||{}).map(([id,v])=>({id,...v}))})};
   const dot=(o0,p)=>{for(const k in p){const a=k.split('.'),l=a.pop();let o=o0;for(const s of a)o=o[s]??={};p[k]===null?delete o[l]:o[l]=p[k]}};
   return{
     watch(g,f){cb=f;emit(g);return()=>{cb=()=>{}}},
@@ -329,10 +332,10 @@ function local(){
     put:async(g,i,d)=>edit(g,x=>x.items[i]=d)
   };
 }
-const S={gid:null,group:undefined,items:null,bills:[],pots:[],potM:{},bill:null,as:null,tab:'gastos',err:''};
+const S={gid:null,group:undefined,items:null,bills:[],pots:[],potM:{},live:false,q:'',fp:'',dir:{},bill:null,as:null,tab:'gastos',err:''};
 let store,stop=()=>{};
 const save=p=>p.catch(fail);
-const CORE=['type','desc','cur','amount','rate','cents','paid','split','mode','input','paidInput','date','deleted','pending','comanda'];
+const CORE=['type','desc','cur','amount','rate','cents','paid','split','mode','input','paidInput','date','deleted','pending','comanda','plan'];
 const core=i=>Object.fromEntries(CORE.filter(k=>i[k]!==undefined).map(k=>[k,i[k]]));
 // Toda gravacao passa aqui: guarda quem, quando, por que e como estava antes.
 function write(id,next,act,why){
@@ -381,7 +384,8 @@ const MOON=svg('M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z'),
 const GEAR=svg('M4 7h9M19 7h1M4 17h1M11 17h9M16 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M8 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5'),BACK=svg('M15 5l-7 7 7 7'),NEXT=svg('M9 5l7 7-7 7'),CAM=svg('M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7');
 const isDark=()=>document.documentElement.dataset.theme==='dark';
 const moon=()=>`<button class="sq" data-a="tema" aria-label="${isDark()?'Usar tema claro':'Usar tema escuro'}">${isDark()?SUN:MOON}</button>`;
-const banner=()=>(online?'':'<div class="note">Modo teste: os dados ficam só neste aparelho.</div>')+(S.err?`<div class="note" role="alert">${esc(S.err)}</div>`:'');
+const offBar=()=>{const w=S.items?.filter(i=>i._wait).length||0;return navigator.onLine&&!w?'':`<div class="off" role="status">${navigator.onLine?'Enviando':'Sem internet. Pode usar normal'}${w?`: ${w} ${w>1?'lançamentos esperando':'lançamento esperando'} para enviar`:''}.</div>`};
+const banner=()=>offBar()+(online?'':'<div class="note">Modo teste: os dados ficam só neste aparelho.</div>')+(S.err?`<div class="note" role="alert">${esc(S.err)}</div>`:'');
 
 /* ---------- telas ---------- */
 function render(){
@@ -392,13 +396,15 @@ function render(){
   const saved=ls.get('grupos',{});if(saved[S.gid]!==S.group.name){saved[S.gid]=S.group.name;ls.set('grupos',saved)}
   document.title=S.group.name+' · Rachadores';
   if(!mine())return pick();
+  runPlans();
   remember();
   const back=`<button class="sq" data-a="home" aria-label="Voltar para os grupos">${BACK}</button>`,done=S.group.closed;
   if(S.bill){const b=S.bills.find(b=>b.id===S.bill&&b.status==='open');if(b){app.innerHTML=banner()+billPage(b);return}S.bill=null}
   app.innerHTML=banner()+`<div class="top">${back}<div class="grow">${heading(S.group.name)}</div>${moon()}<button class="sq" data-a="config" aria-label="Configurações do grupo">${GEAR}</button></div>`
   +(done?`<div class="card hot" style="margin-top:18px"><b>Rolê encerrado</b><p class="small">Os gastos estão travados. Os acertos continuam valendo.</p><div class="acts"><button data-a="resumo">Ver o resumo do rolê</button></div></div>`:'')
-  +({gastos:tGastos,acertos:tAcertos,hist:tHist,vaca:tVaca,grupo:tGrupo})[S.tab]()
-  +`<div class="dock"><div>${done?'':`<div class="two"><button class="main" data-a="novo">Novo gasto</button><button class="cam" data-a="comanda" aria-label="Dividir pela foto da notinha">${CAM}</button></div>`}<nav class="tabs">${[['gastos','Gastos'],['vaca','Vaquinha'],['grupo','Grupo']].map(([k,t])=>`<button ${S.tab===k||k==='gastos'&&['acertos','hist'].includes(S.tab)?'aria-current="page"':''} data-a="tab" data-v="${k}">${t}</button>`).join('')}</nav></div></div>`;
+  +({gastos:tGastos,acertos:tAcertos,hist:tHist,vaca:tVaca,carro:tCarro,grupo:tGrupo})[S.tab]()
+  +`<div class="dock"><div>${done?'':`<div class="two"><button class="main" data-a="novo">Novo gasto</button><button class="cam" data-a="comanda" aria-label="Dividir pela foto da notinha">${CAM}</button></div>`}<nav class="tabs">${[['gastos','Gastos'],['vaca','Vaquinha'],['carro','Caronas'],['grupo','Grupo']].map(([k,t])=>`<button ${S.tab===k||k==='gastos'&&['acertos','hist'].includes(S.tab)?'aria-current="page"':''} data-a="tab" data-v="${k}">${t}</button>`).join('')}</nav></div></div>`;
+  afterRender();
 }
 // Guarda um retrato do grupo neste aparelho para montar a tela inicial.
 function remember(){
@@ -407,6 +413,7 @@ function remember(){
   const l=S.items.flatMap(x=>(x.log||[]).map(e=>({x,e}))).sort((p,q)=>q.e.ts-p.e.ts)[0];
   i[S.gid]={v,me:mini(mem1(me)),zoo:people().slice(0,4).map(mini),last:S.group.closed?'Rolê encerrado':l?`${who(l.e.by)} ${ACT[l.e.act]} ${label(l.x)}`:'Nenhum gasto ainda',ts:Date.now()};ls.set('info',i);
 }
+function afterRender(){if(S.tab==='gastos'&&!S.bill)applyFilter()}
 function home(){
   document.title='Rachadores';const g=Object.entries(ls.get('grupos',{})),inf=ls.get('info',{});
   g.sort((a,b)=>(inf[b[0]]?.ts||0)-(inf[a[0]]?.ts||0));
@@ -455,14 +462,14 @@ function tGastos(){
   for(const i of ex)for(const p in i.paid)tot[p]=(tot[p]||0)+i.paid[p];
   for(const i of S.items.filter(i=>!i.deleted&&!i.pending).sort((x,y)=>y.date.localeCompare(x.date)||y.ts-x.ts))(by[i.date.slice(0,7)]??=[]).push(i);
   return (people().length===1?`<div class="card hot" style="margin-top:20px"><b>Agora chama a turma</b><p>Quem abrir o link faz o perfil e já aparece aqui.</p><div class="acts"><button data-a="convidar">Mandar no WhatsApp</button><button data-a="copiar">Copiar link</button></div></div>`:'')+myCard()+(debts().length?'<div class="acts"><button data-a="tab" data-v="acertos">Acertar a turma toda</button></div>':'')
-  +S.bills.filter(x=>x.status==='open').map(x=>`<button class="card hot top" style="width:100%;text-align:left;margin-top:12px" data-a="abrecomanda" data-v="${x.id}"><span class="grow"><b>${esc(x.name)}</b><br><span style="font-weight:500">Toca aqui e marca o que tu consumiu</span></span>${CAM.replace('<svg','<svg width="30"')}</button>`).join('')+S.pots.filter(p=>p.status==='open'&&potDue(p,mine()).length).map(p=>`<button class="card top" style="width:100%;text-align:left;margin-top:12px" data-a="tab" data-v="vaca"><span class="grow"><b>Vaquinha ${esc(p.name)}</b><br><span class="small" style="font-weight:500">Falta a tua parte: ${brl(potDue(p,mine()).length*p.each)}</span></span>${avM(mem1(mine()),col(mine())[1])}</button>`).join('')+myPend().map(pendCard).join('')+(T?`<details class="card" style="margin-top:12px"><summary><span class="grow">A turma já gastou <b>${brl(T)}</b></span><span class="small dim">Ver quem pagou</span></summary>${people().filter(p=>tot[p.id]).sort((a,b)=>tot[b.id]-tot[a.id]).map(p=>`<div class="row">${av(p.id)}<span class="grow">${esc(who(p.id))}<span class="bar" style="display:block;margin-top:4px;background:var(--line)"><i style="width:${tot[p.id]/T*100}%;background:${col(p.id)[1]}"></i></span></span><span class="val">${brl(tot[p.id])}</span></div>`).join('')}</details>`:'')
-  +(Object.keys(by).length?Object.values(by).map(l=>`<h2>${esc(month(l[0].date))}</h2>${l.map(line).join('')}`).join('')+'<div class="acts" style="margin-top:20px"><button data-a="verhist">Ver o histórico</button></div>':'<p class="dim" style="text-align:center;margin-top:24px">Nenhum gasto ainda. Lança o primeiro no botão amarelo.</p>');
+  +S.bills.filter(x=>x.status==='open').map(x=>`<button class="card hot top" style="width:100%;text-align:left;margin-top:12px" data-a="abrecomanda" data-v="${x.id}"><span class="grow"><b>${esc(x.name)}</b><br><span style="font-weight:500">Toca aqui e marca o que tu consumiu</span></span>${CAM.replace('<svg','<svg width="30"')}</button>`).join('')+S.pots.filter(p=>p.status==='open'&&potDue(p,mine()).length).map(p=>`<button class="card top" style="width:100%;text-align:left;margin-top:12px" data-a="tab" data-v="vaca"><span class="grow"><b>Vaquinha ${esc(p.name)}</b><br><span class="small" style="font-weight:500">Falta a tua parte: ${brl(potDue(p,mine()).length*p.each)}</span></span>${avM(mem1(mine()),col(mine())[1])}</button>`).join('')+dupCard()+askCards()+myPend().map(pendCard).join('')+(T?`<details class="card" style="margin-top:12px"><summary><span class="grow">A turma já gastou <b>${brl(T)}</b></span><span class="small dim">Ver quem pagou</span></summary>${people().filter(p=>tot[p.id]).sort((a,b)=>tot[b.id]-tot[a.id]).map(p=>`<div class="row">${av(p.id)}<span class="grow">${esc(who(p.id))}<span class="bar" style="display:block;margin-top:4px;background:var(--line)"><i style="width:${tot[p.id]/T*100}%;background:${col(p.id)[1]}"></i></span></span><span class="val">${brl(tot[p.id])}</span></div>`).join('')}</details>`:'')
+  +plansCard()+(Object.keys(by).length?filterBar()+Object.values(by).map(l=>`<section data-m><h2>${esc(month(l[0].date))}</h2>${l.map(line).join('')}</section>`).join('')+'<div class="acts" style="margin-top:20px"><button data-a="verhist">Ver o histórico</button></div>':'<p class="dim" style="text-align:center;margin-top:24px">Nenhum gasto ainda. Lança o primeiro no botão amarelo.</p>');
 }
 function line(i){
   const f=Object.keys(i.paid)[0],t=Object.keys(i.split)[0];
-  if(i.type==='payment')return`<button class="row" data-a="ver" data-v="${i.id}">${av(f)}<span class="grow"><b>${esc(who(f))} ${cp(f)?'pagaram':'pagou'} ${esc(to(t))}</b><br><span class="dim small">${dm(i.date)}, acerto</span></span><span class="val">${brl(i.cents)}</span></button>`;
+  if(i.type==='payment')return`<button class="row" ${tagQ(i)} data-a="ver" data-v="${i.id}">${av(f)}<span class="grow"><b>${esc(who(f))} ${cp(f)?'pagaram':'pagou'} ${esc(to(t))}</b><br><span class="dim small">${dm(i.date)}, acerto</span></span><span class="val">${brl(i.cents)}</span></button>`;
   const c=col(f);
-  return`<button class="row" data-a="ver" data-v="${i.id}"><span class="ic" style="background:${c[1]};color:${c[2]}">${icon(i.desc)}</span><span class="grow"><b>${esc(i.desc)}</b><br><span class="dim small">${dm(i.date)}, ${esc(payer(i))}</span>${reactRow(i.id)}</span><span class="val">${brl(i.cents)}${i.cur!=='BRL'?`<br><span class="dim small">${esc(money(i.amount,i.cur))}</span>`:''}</span></button>`;
+  return`<button class="row" ${tagQ(i)} data-a="ver" data-v="${i.id}"><span class="ic" style="background:${c[1]};color:${c[2]}">${icon(i.desc)}</span><span class="grow"><b>${esc(i.desc)}</b><br><span class="dim small">${dm(i.date)}, ${esc(payer(i))}</span>${reactRow(i.id)}</span><span class="val">${brl(i.cents)}${i.cur!=='BRL'?`<br><span class="dim small">${esc(money(i.amount,i.cur))}</span>`:''}</span></button>`;
 }
 function tAcertos(){
   const d=debts().sort((a,b)=>(isMe(b.from)||isMe(b.to))-(isMe(a.from)||isMe(a.to))||b.cents-a.cents),pend=S.items.filter(i=>i.pending&&!i.deleted);
@@ -479,8 +486,8 @@ function tGrupo(){
   const used=new Set([...S.items.flatMap(i=>[...Object.keys(i.paid),...Object.keys(i.split),...(i.log||[]).map(e=>e.by)]),...Object.values(S.group.couples||{}).flatMap(c=>[c.a,c.b])]);
   const ps=people(),cs=couples(),busy=new Set(cs.flatMap(c=>[c.a,c.b])),free=ps.filter(p=>!busy.has(p.id));
   return`<div class="card" style="margin-top:20px"><b>Chamar os amigos</b><p class="dim small">Quem abrir o link faz o perfil e entra. Manda só para a turma, porque quem tem o link vê e edita tudo.</p><div class="acts"><button data-a="convidar">Mandar no WhatsApp</button><button data-a="copiar">Copiar link</button></div></div>
-  <h2>Pessoas</h2>${cs.map(c=>`<div class="card"><div class="duo2">${[c.a,c.b].map(id=>`<div>${pal(mem1(id))}<br><b>${esc(nm(id))}</b>${id===mine()?' <span class="dim">(tu)</span>':''}<button data-a="boneco" data-v="${id}">Vestir</button><button data-a="renomear" data-v="${id}">Nome</button></div>`).join('')}</div><div style="text-align:center"><button class="link" data-a="descasar" data-v="${c.id}">Desfazer casal</button></div></div>`).join('')}
-  ${free.map(p=>`<div class="card person"><div class="row" style="padding:0">${av(p.id)}<b class="grow">${esc(p.name)}${p.id===mine()?' <span class="dim">(tu)</span>':''}</b></div><div class="acts">${free.length<2?'':`<button data-a="casar" data-v="${p.id}">Formar casal</button>`}<button data-a="boneco" data-v="${p.id}">Vestir</button><button data-a="renomear" data-v="${p.id}">Nome</button>${used.has(p.id)||p.id===mine()?'':`<button data-a="tirar" data-v="${p.id}">Tirar</button>`}</div></div>`).join('')}
+  <h2>Pessoas</h2>${cs.map(c=>`<div class="card"><div class="duo2">${[c.a,c.b].map(id=>`<div>${pal(mem1(id))}<br><b>${esc(nm(id))}</b>${id===mine()?' <span class="dim">(tu)</span>':''}<button data-a="boneco" data-v="${id}">Vestir</button><button data-a="renomear" data-v="${id}">Nome</button><button data-a="pix" data-v="${id}">${mem1(id).pix?'Ver Pix':'Chave Pix'}</button></div>`).join('')}</div><div style="text-align:center"><button class="link" data-a="descasar" data-v="${c.id}">Desfazer casal</button></div></div>`).join('')}
+  ${free.map(p=>`<div class="card person"><div class="row" style="padding:0">${av(p.id)}<b class="grow">${esc(p.name)}${p.id===mine()?' <span class="dim">(tu)</span>':''}</b></div><div class="acts">${free.length<2?'':`<button data-a="casar" data-v="${p.id}">Formar casal</button>`}<button data-a="boneco" data-v="${p.id}">Vestir</button><button data-a="renomear" data-v="${p.id}">Nome</button><button data-a="pix" data-v="${p.id}">${p.pix?'Ver Pix':'Chave Pix'}</button>${used.has(p.id)||p.id===mine()?'':`<button data-a="tirar" data-v="${p.id}">Tirar</button>`}</div></div>`).join('')}
   <div class="acts"><button data-a="incluir">Incluir alguém manualmente</button></div>
   ${S.group.closed?'':`<h2>Acabou o rolê?</h2><p class="dim small">Encerrar trava os gastos e gera a imagem com as medalhas. Dá para reabrir.</p><div class="acts"><button data-a="resumo">Espiar o resumo</button><button class="main" data-a="encerrar">Encerrar o rolê</button></div>`}`;
 }
@@ -499,26 +506,29 @@ function view(id){
 let F=null;
 const MODES=[['igual','Pessoas'],['casal','Casais'],['cotas','Cotas'],['valor','Valor de cada um'],['pct','Porcentagem']];
 const open=h=>{F=null;W=null;B=null;if(dlg.open)dlg.close();dlg.innerHTML=h;dlg.showModal();dlg.scrollTop=0};
-function form(it){
+function form(it,pre){
   const ps=people();
   // Gasto por casal que ja foi desfeito abre como divisao por pessoa.
   if(it?.mode==='casal'&&Object.keys(it.split).some(k=>cp(k)?.off))it={...it,mode:'igual',split:parts(it.split)};
-  open('');F={id:it?.id||uid(20),old:it,logn:it?.log.length||0,mode:it?.mode||'igual',on:{},u:{},v:{cotas:{},valor:{},pct:{}},paid:{...it?.paidInput},rate:it?.rate||1,cents:it?.cents||0,cur:it?.cur||'BRL'};
+  open('');F={id:it?.id||pre?.id||uid(20),old:it,pre,logn:it?.log.length||0,mode:it?.mode||'igual',on:{},u:{},v:{cotas:{},valor:{},pct:{}},paid:{...it?.paidInput},rate:it?.rate||1,cents:it?.cents||0,cur:it?.cur||'BRL'};
   for(const p of ps)F.on[p.id]=it&&it.mode!=='casal'?!!it.split[p.id]:true;
   const paired=new Set(couples().flatMap(c=>[c.a,c.b]));
   F.units=[...couples().map(c=>c.id),...ps.filter(p=>!paired.has(p.id)).map(p=>p.id)];
   if(it?.mode==='casal')for(const k in it.split)if(!F.units.includes(k))F.units.push(k);
   for(const k of F.units)F.u[k]=it?.mode==='casal'?!!it.split[k]:true;
   if(it&&F.v[it.mode])F.v[it.mode]={...it.input};
-  const one=it?Object.keys(it.paid):[mine()],multi=one.length>1;
+  if(pre?.on)for(const p of ps)F.on[p.id]=pre.on.includes(p.id);
+  if(pre?.mode)F.mode=pre.mode;if(pre?.v)F.v[pre.mode]={...pre.v};
+  const one=it||pre?.paid?Object.keys((it||pre).paid):[mine()],multi=one.length>1;
   dlg.innerHTML=`<form data-f="gasto"><h1>${it?'Editar gasto':'Novo gasto'}</h1>
-  <label><span>O que foi</span><input name="desc" required maxlength="80" value="${esc(it?.desc)}" placeholder="Mercado"></label>
-  <div class="top" style="align-items:end"><label class="grow" style="margin:0"><span>Valor total</span><input name="val" required inputmode="decimal" value="${it?plain(it.amount):''}" placeholder="0,00"></label><label class="grow" style="margin:0"><span>Moeda</span><select name="cur">${Object.entries(CUR).map(([k,t])=>`<option value="${k}" ${k===F.cur?'selected':''}>${t}</option>`).join('')}</select></label></div>
+  <label><span>O que foi</span><input name="desc" required maxlength="80" value="${esc(it?.desc??pre?.desc)}" placeholder="Mercado"></label>
+  <div class="top" style="align-items:end"><label class="grow" style="margin:0"><span>Valor total</span><input name="val" required inputmode="decimal" value="${it?plain(it.amount):pre?.val||''}" placeholder="0,00"></label><label class="grow" style="margin:0"><span>Moeda</span><select name="cur">${Object.entries(CUR).map(([k,t])=>`<option value="${k}" ${k===F.cur?'selected':''}>${t}</option>`).join('')}</select></label></div>
   <div id="fx" class="card" style="margin-top:12px" hidden><div class="top"><label class="grow" style="margin:0"><span>Cotação em reais</span><input name="rate" inputmode="decimal"></label><label class="grow" style="margin:0"><span>Deu em reais</span><input name="brl" inputmode="decimal"></label></div><p class="small dim" id="fxmsg" role="status"></p></div>
   <label><span>Quem pagou</span><select name="paid">${ps.map(p=>`<option value="${p.id}" ${!multi&&p.id===one[0]?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="*" ${multi?'selected':''}>Mais de uma pessoa</option></select></label><div id="multi"></div>
-  <label><span>Data</span><input name="date" type="date" required value="${esc(it?.date||today())}"></label>
+  <label><span>Data</span><input name="date" type="date" required value="${esc(it?.date||pre?.date||today())}"></label>
+  ${it||pre?.id?'':`<label><span>Quando</span><select name="rep"><option value="">Uma vez só</option><option value="parc">Parcelado</option><option value="fixa">Todo mês</option></select></label><div id="rep"></div>`}
   <h2>Quem racha</h2><div class="chips">${MODES.map(([k,t])=>`<button type="button" data-a="modo" data-v="${k}">${t}</button>`).join('')}</div>
-  <p class="dim small" id="hint"></p><div id="sp"></div><p id="sum" role="status"></p>
+  ${it||!cars().length?'':`<div class="chips" style="margin-top:6px">${cars().map(c=>`<button type="button" data-a="usacarro" data-v="${c.id}">${esc(c.name)}</button>`).join('')}</div>`}<p class="dim small" id="hint"></p><div id="sp"></div><p id="sum" role="status"></p>
   ${it?'<label><span>Por que mudou? (obrigatório)</span><input name="why" required minlength="3" maxlength="200" placeholder="Digitei o valor errado"></label>':''}
   <div class="acts"><button type="button" data-a="fechar">Cancelar</button><button class="main">Salvar</button></div></form>`;
   if(F.cur!=='BRL'){$('#fx').hidden=false;fld('rate').value=rtxt(F.rate);fld('brl').value=plain(F.cents);$('#fxmsg').textContent='Se a fatura veio com outro valor, corrige aqui.'}
@@ -694,6 +704,115 @@ function billPage(b){
   <div class="dock"><div><button class="main" data-a="fechacomanda" style="margin:0">Fechar a comanda</button></div></div>`;
 }
 
+/* ---------- busca e repetidos ---------- */
+const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const inside=i=>{const o=new Set();for(const k of [...Object.keys(i.paid),...Object.keys(i.split)]){const c=cp(k);c?(o.add(c.a),o.add(c.b)):o.add(k)}return[...o]};
+const tagQ=i=>`data-q="${esc(norm(`${i.desc} ${i.type==='payment'?'acerto pagou':''} ${plain(i.cents)}`))}" data-p="${inside(i).join(' ')}" data-c="${i.type==='payment'?0:i.cents}"`;
+const filterBar=()=>live().length<4?'':`<div class="filt"><input type="search" data-f2="q" aria-label="Buscar gasto" placeholder="Buscar gasto" value="${esc(S.q)}"><select data-f2="p" aria-label="Filtrar por pessoa"><option value="">Todos</option>${people().map(p=>`<option value="${p.id}" ${S.fp===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div><p class="small dim" id="fres" role="status"></p>`;
+function applyFilter(){
+  if(!$('#fres')){S.q=S.fp='';return}
+  const q=norm(S.q),on=q||S.fp;let n=0,t=0;
+  app.querySelectorAll('[data-m]').forEach(m=>{let any=false;m.querySelectorAll('[data-q]').forEach(e=>{const ok=(!q||e.dataset.q.includes(q))&&(!S.fp||e.dataset.p.split(' ').includes(S.fp));e.hidden=!ok;if(ok){any=true;n++;t+=+e.dataset.c}});m.hidden=!any});
+  $('#fres').textContent=on?(n?`${n} ${n>1?'lançamentos':'lançamento'}, ${brl(t)} em gastos.`:'Nada encontrado.'):'';
+}
+// Mesmo dia, mesmo valor e nome parecido.
+const twin=(a,b)=>{if(a.id===b.id||a.type!=='expense'||b.type!=='expense'||a.date!==b.date||a.cents!==b.cents||a.plan||b.plan)return false;const x=norm(a.desc),y=norm(b.desc);return x===y||x.includes(y)||y.includes(x)||x.split(/\s+/).some(w=>w.length>3&&y.split(/\s+/).includes(w))};
+function dupCard(){
+  if(S.group.closed)return'';
+  const l=live().filter(i=>i.type==='expense').sort((a,b)=>a.ts-b.ts);
+  for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)if(l[i].by!==l[j].by&&twin(l[i],l[j])&&!S.group.nodup?.[l[i].id+'_'+l[j].id]){
+    const[a,b]=[l[i],l[j]];return`<div class="card" style="margin-top:12px"><b>Parece o mesmo gasto duas vezes</b><p class="small">${esc(nm(a.by))} lançou ${esc(a.desc)} e ${esc(nm(b.by))} lançou ${esc(b.desc)}, os dois de ${brl(a.cents)} no dia ${dm(a.date)}.</p><div class="acts"><button data-a="saodois" data-v="${a.id}_${b.id}">São diferentes</button><button class="main" data-a="apagadup" data-v="${b.id}">Apagar o segundo</button></div></div>`}
+  return'';
+}
+
+/* ---------- pix copia e cola ---------- */
+const PT={ale:'Aleatória',cpf:'CPF',cnpj:'CNPJ',cel:'Celular',mail:'E-mail'};
+function pixKey(t,v){
+  v=v.trim();const d=v.replace(/\D/g,'');
+  if(t==='ale'){v=v.toLowerCase();return/^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(v)?v:null}
+  if(t==='cpf'){if(d.length!==11||/^(\d)\1+$/.test(d))return null;const dv=n=>{let s=0;for(let i=0;i<n;i++)s+=d[i]*(n+1-i);return s*10%11%10};return dv(9)==d[9]&&dv(10)==d[10]?d:null}
+  if(t==='cnpj'){const c=v.toUpperCase().replace(/[^0-9A-Z]/g,'');return/^[0-9A-Z]{12}\d{2}$/.test(c)?c:null}
+  if(t==='cel'){const n=d.length>11&&d.startsWith('55')?d.slice(2):d;return/^[1-9]{2}9\d{8}$/.test(n)?'+55'+n:null}
+  v=v.toLowerCase();return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)&&v.length<=77?v:null;
+}
+const ascii=(t,n)=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().toUpperCase().slice(0,n).trim();
+// Codigo Pix estatico no padrao do Banco Central (EMV), com verificacao CRC16.
+function brcode(p,cents){
+  const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+  const t=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',p.k))+f('52','0000')+f('53','986')+f('54',(cents/100).toFixed(2))+f('58','BR')+f('59',ascii(p.n,25)||'RECEBEDOR')+f('60',ascii(p.c,15)||'BRASIL')+f('62',f('05','***'))+'6304';
+  let c=0xFFFF;for(const ch of t){c^=ch.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=c&0x8000?(c<<1^0x1021)&0xFFFF:c<<1&0xFFFF}
+  return t+c.toString(16).toUpperCase().padStart(4,'0');
+}
+const pixOf=id=>(cp(id)?[cp(id).a,cp(id).b]:[id]).filter(p=>mem1(p).pix?.k);
+const hasPix=id=>pixOf(id).length>0;
+function pixBox(id,cents){
+  const l=pixOf(id),seen=ls.get('pix',{}),now=Date.now();
+  if(!l.length)return`<p class="small dim">${esc(nm(id))} ainda não cadastrou a chave Pix. Fica na aba Grupo.</p>`;
+  return l.map(p=>{const x=mem1(p).pix,k=S.gid+p,old=seen[k],chg=old&&old!==x.k||x.v>1&&now-x.ts<7*864e5,code=brcode(x,cents);seen[k]??=x.k;ls.set('pix',seen);
+    return`<div class="pix"><b>Pix para ${esc(nm(p))}</b>${chg?`<div class="note" style="margin:8px 0">Atenção: a chave de ${esc(nm(p))} mudou em ${when(x.ts)}. Confirma com a pessoa antes de pagar.</div>`:''}<div class="code" tabindex="0" aria-label="Código Pix">${esc(code)}</div><button type="button" class="main" data-a="copiapix" data-v="${p}|${cents}">Copiar código de ${brl(cents)}</button><p class="small" style="margin-bottom:0">Cola no app do banco, em Pix copia e cola. <b>Antes de confirmar, vê se o nome que aparece é ${esc(x.n)}.</b></p></div>`}).join('');
+}
+
+/* ---------- parcelas e contas fixas ---------- */
+const plans=()=>Object.entries(S.group.plans||{}).map(([id,p])=>({id,...p}));
+const planDate=(p,k)=>{const m=nextM(p.start.slice(0,7),k),[y,n]=m.split('-').map(Number),last=new Date(y,n,0).getDate();return`${m}-${String(Math.min(+p.start.slice(8),last)).padStart(2,'0')}`};
+const planId=(p,k)=>`pl${p.id}x${k}`;
+const planCents=(p,k)=>p.kind==='parc'?share(p.cents,Object.fromEntries(Array.from({length:p.n},(_,i)=>['k'+String(i).padStart(2,'0'),1])))['k'+String(k).padStart(2,'0')]||0:p.cents;
+function planItem(p,k,cents=planCents(p,k)){
+  const split=share(cents,p.split),input=p.mode==='valor'?Object.fromEntries(Object.entries(split).map(([a,v])=>[a,plain(v)])):p.input;
+  const paid=share(cents,p.paid);
+  return{type:'expense',desc:p.kind==='parc'?`${p.desc} (${k+1}/${p.n})`:p.desc,cur:'BRL',amount:cents,rate:1,cents,paid,paidInput:Object.keys(paid).length>1?Object.fromEntries(Object.entries(paid).map(([a,v])=>[a,plain(v)])):{},split,mode:p.mode,input,date:planDate(p,k),deleted:false,pending:false,plan:p.id};
+}
+const planDue=p=>{const l=[],t=today();for(let k=0;k<(p.kind==='parc'?p.n:600)&&planDate(p,k)<=t;k++)if(!S.items.some(i=>i.id===planId(p,k)))l.push(k);return l};
+// Lanca o que venceu. O codigo de cada mes e fixo, entao dois celulares nunca duplicam.
+const made=new Set();
+function runPlans(){
+  if(S.group.closed||!S.live)return;
+  for(const p of plans())if(!p.off&&!p.ask)for(const k of planDue(p)){const id=planId(p,k),key=S.gid+id;if(made.has(key))continue;made.add(key);const now=Date.now(),x=planItem(p,k);
+    setTimeout(()=>store.put(S.gid,id,{...core(x),plan:p.id,ts:now+k,by:p.by,log:[{ts:now,by:p.by,act:'criou',why:p.kind==='parc'?`Parcela ${k+1} de ${p.n}`:'Conta de todo mês'}]}).catch(e=>{if(e?.code!=='permission-denied')console.error(e)}),0)}
+}
+function newPlan(x,kind,n,ask){
+  const id=uid(8),p={kind,desc:x.desc.slice(0,60),cents:x.cents,n:kind==='parc'?n:0,start:x.date,paid:x.paid,split:x.split,mode:x.mode,input:x.input||{},ask:kind==='fixa'&&ask,by:mine(),ts:Date.now()};
+  if(kind==='parc'&&x.cents<n)return toast('O valor é pequeno demais para parcelar.');
+  if(p.ask){const q={id,...p};write(planId(q,0),{...planItem(q,0),plan:id},'criou','')}
+  patch({[`plans.${id}`]:p});toast(kind==='parc'?`${n} parcelas criadas. Cada uma entra no seu mês.`:'Pronto. Todo mês ela volta.');
+}
+const askCards=()=>S.group.closed||!S.live?'':plans().filter(p=>p.ask&&!p.off).flatMap(p=>planDue(p).slice(0,3).map(k=>`<div class="card" style="margin-top:12px"><b>${esc(p.desc)} de ${esc(month(planDate(p,k)).toLowerCase())}</b><p class="small">Quanto veio este mês?</p><div class="acts"><button class="main" data-a="valormes" data-v="${p.id}|${k}">Colocar o valor</button></div></div>`)).join('');
+function plansCard(){
+  const l=plans().filter(p=>!p.off&&(p.kind==='fixa'||planDate(p,p.n-1)>today()));if(!l.length)return'';
+  return`<details class="card" style="margin-top:12px"><summary><span class="grow">Parcelas e contas fixas</span><span class="small dim">Ver ${l.length}</span></summary>${l.map(p=>{let k=0;while(planDate(p,k)<=today())k++;const left=p.kind==='parc'?Array.from({length:p.n-k},(_,i)=>planCents(p,k+i)).reduce((a,b)=>a+b,0):0;
+    return`<div class="row"><span class="grow"><b>${esc(p.desc)}</b><br><span class="small dim">${p.kind==='parc'?`${k} de ${p.n} lançadas, faltam ${brl(left)}`:p.ask?'todo mês, valor muda':'todo mês, '+brl(p.cents)}. Próxima em ${dm(planDate(p,k))}</span></span>${S.group.closed?'':`<button data-a="paraplano" data-v="${p.id}">Parar</button>`}</div>`}).join('')}</details>`;
+}
+function repUI(){
+  const v=fld('rep').value;$('#rep').innerHTML=v==='parc'?'<label><span>Em quantas vezes</span><input name="parc" required inputmode="numeric" placeholder="5"></label><p class="small dim">O valor total é dividido, e cada parcela entra no seu mês.</p>':v==='fixa'?'<label><span>O valor muda?</span><select name="var"><option value="0">É sempre igual, lança sozinho</option><option value="1">Muda, pergunta todo mês</option></select></label>':'';
+}
+
+/* ---------- caronas ---------- */
+const cars=()=>Object.entries(S.group.cars||{}).filter(([,c])=>!c.off).map(([id,c])=>({id,...c})).sort((a,b)=>a.ts-b.ts);
+const DIR={ida:'Ida',volta:'Volta'};
+const riders=(c,d)=>people().map(p=>p.id).filter(i=>c[d]?.[i]).sort((a,b)=>(b===c.driver)-(a===c.driver));
+const CAR=c=>`<svg viewBox="0 0 330 132" aria-hidden="true"><path d="M70 52 98 12q5-8 15-8h110q9 0 15 7l32 41" fill="none" stroke="${c}" stroke-width="11" stroke-linejoin="round"/><path d="M168 4v50" stroke="${c}" stroke-width="9"/><path d="M8 84q0-26 28-30l38-6h192q44 4 54 24 6 12 2 30-2 8-12 8H20Q8 110 8 98Z" fill="${c}"/><path d="M8 88h26v-14H12Q8 78 8 88Z" fill="#ffd34a"/><path d="M322 82h-18V70h11q6 6 7 12Z" fill="#ff5a5a"/><path d="M150 72h26" stroke="#ffffff88" stroke-width="5" stroke-linecap="round"/><g><circle cx="84" cy="106" r="25" fill="#1c1724"/><circle cx="84" cy="106" r="11" fill="#d9dde3"/><circle cx="252" cy="106" r="25" fill="#1c1724"/><circle cx="252" cy="106" r="11" fill="#d9dde3"/></g></svg>`;
+function tCarro(){
+  const l=cars(),me=mine();
+  return`${l.length?'':`<div class="car" style="margin-top:80px"><div class="seats">${[1,11,2].map(i=>pal(i)).join('')}</div>${CAR('#d9126f')}</div><h2 style="text-align:center">Quem vai em qual carro?</h2><p class="dim" style="text-align:center">Cria o carro, cada um entra no seu, e a gasolina é rachada só entre quem foi nele.</p>`}
+  ${l.map(c=>{const d=S.dir[c.id]||'ida',r=riders(c,d),on=!!c[d]?.[me];
+    return`<section class="card" style="margin-top:16px"><div class="top"><b class="grow" style="font-size:20px">${esc(c.name)}</b><button class="link" data-a="editacarro" data-v="${c.id}">Ajustar</button></div>
+    <div class="seg">${['ida','volta'].map(x=>`<button data-a="dircarro" data-v="${c.id}|${x}" aria-pressed="${x===d}">${DIR[x]} (${riders(c,x).length})</button>`).join('')}</div>
+    <div class="car"><div class="seats">${r.slice(0,5).map(i=>pal(mem1(i))).join('')}</div>${CAR(col(c.driver)[1])}</div>
+    <p class="small" style="text-align:center">${r.length?r.map(i=>esc(who(i))+(i===c.driver?' (motorista)':'')).join(', '):'Ninguém neste carro ainda.'}</p>
+    <div class="acts">${me===c.driver?'':`<button data-a="entracarro" data-v="${c.id}|${d}">${on?'Sair do carro':'Entrar no carro'}</button>`}<button data-a="lotacarro" data-v="${c.id}|${d}">Quem vai</button></div>
+    ${S.group.closed?'':`<div class="acts"><button class="main" data-a="rachacarro" data-v="${c.id}">Rachar gasolina ou pedágio</button></div>`}</section>`}).join('')}
+  <div class="acts" style="margin-top:18px"><button class="${l.length?'':'main'}" data-a="novocarro">Criar carro</button></div>`;
+}
+function carForm(c){
+  open(`<form data-f="carro"><h1>${c?'Ajustar carro':'Novo carro'}</h1><input type="hidden" name="id" value="${c?.id||''}"><label><span>Nome do carro</span><input name="n" required maxlength="40" value="${esc(c?.name??'Carro de '+nm(mine()))}"></label><label><span>Quem dirige</span><select name="driver">${people().map(p=>`<option value="${p.id}" ${p.id===(c?.driver||mine())?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><p class="small dim">O motorista racha igual aos outros.</p><div class="acts"><button type="button" data-a="fechar">Cancelar</button><button class="main">${c?'Salvar':'Criar carro'}</button></div>${c?`<button type="button" class="link neg" data-a="tiracarro" data-v="${c.id}">Tirar este carro</button>`:''}</form>`);
+}
+// Quem foi so em um trecho paga metade de quem foi e voltou.
+function carPre(c,way){
+  if(way!=='tudo')return{mode:'igual',on:riders(c,way)};
+  const w={};for(const p of people()){const n=!!c.ida?.[p.id]+!!c.volta?.[p.id];w[p.id]=String(n)}
+  const v=Object.values(w).filter(x=>x!=='0');return v.every(x=>x===v[0])?{mode:'igual',on:Object.keys(w).filter(k=>w[k]!=='0')}:{mode:'cotas',v:w};
+}
+
 /* ---------- vaquinha ---------- */
 // Separada das dividas: e um caixa que alguem guarda. Pagamento so conta depois que essa pessoa confirma.
 const ym=()=>today().slice(0,7);
@@ -801,13 +920,35 @@ const patch=p=>save(store.patch(S.gid,p));
 const A={
   tema(){const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('rachadores:tema',t)}catch{}render()},
   home(){location.hash=''},abrir(v){S.tab='gastos';location.hash='g='+v},tab(v){S.tab=v;render();scrollTo(0,0)},novo(){form()},ver:view,editar(v){form(find(v))},fechar(){dlg.close()},sim(){const f=sure.fn;dlg.close();f()},
+  saodois(v){patch({[`nodup.${v}`]:true})},
+  apagadup(v){write(v,{...find(v),deleted:true},'apagou','Lançado duas vezes')},
+  async copiapix(v){const[p,c]=v.split('|'),t=brcode(mem1(p).pix,+c);try{await navigator.clipboard.writeText(t);toast('Código copiado. Cola no app do banco e confere o nome.')}catch{toast('Segura o dedo no código para copiar.')}},
+  pix(v){
+    const x=mem1(v).pix,own=v===mine();
+    if(!own&&!x)return toast(`${nm(v)} precisa entrar no perfil e cadastrar a chave.`);
+    if(!own)return open(`<h1>Pix de ${esc(nm(v))}</h1><p>${PT[x.t]}: <b style="overflow-wrap:anywhere">${esc(x.k)}</b><br>Em nome de <b>${esc(x.n)}</b>${x.v>1?`<br><span class="small dim">Trocada em ${when(x.ts)}</span>`:''}</p><p class="small dim">Só ${esc(nm(v))} muda a chave, no próprio perfil.</p><div class="acts"><button data-a="fechar">Fechar</button></div>`);
+    open(`<form data-f="pix"><h1>Tua chave Pix</h1><p class="small dim">Quem tem o link do grupo vê essa chave. A aleatória é a melhor, porque não mostra teu CPF nem telefone.</p><label><span>Tipo</span><select name="t">${Object.entries(PT).map(([k,t])=>`<option value="${k}" ${k===x?.t?'selected':''}>${t}</option>`).join('')}</select></label><label><span>Chave</span><input name="k" required maxlength="77" autocomplete="off" autocapitalize="off" value="${esc(x?.k)}"></label><label><span>Nome que aparece no banco</span><input name="nome" required maxlength="25" value="${esc(x?.n)}"></label><label><span>Cidade</span><input name="c" required maxlength="15" value="${esc(x?.c)}"></label><p class="small dim">Se a chave mudar, a turma recebe um aviso na hora de pagar.</p><div class="acts"><button type="button" data-a="fechar">Cancelar</button><button class="main">Salvar</button></div>${x?'<button type="button" class="link neg" data-a="tirapix">Tirar minha chave</button>':''}</form>`);
+  },
+  tirapix(){dlg.close();patch({[`members.${mine()}.pix`]:null})},
+  valormes(v){const[id,k]=v.split('|'),p={id,...S.group.plans[id]};form(null,{id:planId(p,+k),plan:id,desc:p.desc,date:planDate(p,+k),paid:p.paid,mode:p.mode==='valor'?'igual':p.mode,on:Object.keys(parts(p.split)),v:p.mode==='cotas'||p.mode==='pct'?p.input:null})},
+  paraplano(v){const p=S.group.plans[v];sure('Parar de lançar?',`${p.desc} não entra mais nos próximos meses. O que já foi lançado continua.`,'Parar',()=>patch({[`plans.${v}.off`]:true}))},
+  novocarro(){carForm()},editacarro(v){carForm(cars().find(c=>c.id===v))},
+  tiracarro(v){dlg.close();patch({[`cars.${v}.off`]:true})},
+  dircarro(v){const[c,d]=v.split('|');S.dir[c]=d;render()},
+  entracarro(v){const[id,d]=v.split('|'),me=mine(),c=cars().find(c=>c.id===id),p={};if(c[d]?.[me])p[`cars.${id}.${d}.${me}`]=null;else{for(const o of cars())if(o[d]?.[me]){if(o.driver===me)return toast(`Tu dirige o ${o.name} na ${DIR[d].toLowerCase()}.`);p[`cars.${o.id}.${d}.${me}`]=null}p[`cars.${id}.${d}.${me}`]=true}patch(p)},
+  lotacarro(v){const[id,d]=v.split('|'),c=cars().find(c=>c.id===id);open(`<h1>Quem vai na ${DIR[d].toLowerCase()}?</h1><div class="crew">${people().map(p=>{const on=!!c[d]?.[p.id],o=cars().find(o=>o.id!==id&&o[d]?.[p.id]);return`<button class="pal" data-a="sentar" data-v="${p.id}" aria-pressed="${on}" ${p.id===c.driver||o?.driver===p.id?'disabled':''} style="--c:${col(p.id)[1]};--i:${col(p.id)[2]}">${pal(p,on)}${esc(p.name)}<small>${p.id===c.driver?'motorista':o?esc(o.name):''}</small></button>`}).join('')}</div><div class="acts"><button data-a="fechar">Cancelar</button><button class="main" data-a="salvalota" data-v="${v}">Salvar</button></div>`)},
+  sentar(v){const b=dlg.querySelector(`[data-a=sentar][data-v="${v}"]`),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('svg').outerHTML=pal(mem1(v),on);b.classList.toggle('pop',on)},
+  salvalota(v){const[id,d]=v.split('|'),p={},c=cars().find(c=>c.id===id);dlg.querySelectorAll('[data-a=sentar]').forEach(b=>{const m=b.dataset.v,on=b.getAttribute('aria-pressed')==='true';if(on!==!!c[d]?.[m]){if(on)for(const o of cars())if(o.id!==id&&o[d]?.[m])p[`cars.${o.id}.${d}.${m}`]=null;p[`cars.${id}.${d}.${m}`]=on||null}});dlg.close();if(Object.keys(p).length)patch(p)},
+  rachacarro(v){const c=cars().find(c=>c.id===v);open(`<form data-f="racha2"><h1>${esc(c.name)}</h1><input type="hidden" name="id" value="${v}"><label><span>O que foi</span><select name="what"><option>Gasolina</option><option>Pedágio</option><option>Estacionamento</option></select></label><label><span>Qual trecho</span><select name="way"><option value="tudo">Ida e volta</option><option value="ida">Só a ida</option><option value="volta">Só a volta</option></select></label><label><span>Valor, se tu sabe</span><input name="val" inputmode="decimal" placeholder="0,00"></label><details class="card"><summary><span class="small">Não sei o valor, calcular pelos km</span></summary><label><span>Km rodados no total</span><input name="km" inputmode="decimal" placeholder="220"></label><label><span>Km por litro do carro</span><input name="kml" inputmode="decimal" placeholder="11"></label><label><span>Preço do litro</span><input name="lt" inputmode="decimal" placeholder="6,29"></label></details><div class="acts"><button type="button" data-a="fechar">Cancelar</button><button class="main">Continuar</button></div></form>`)},
+  usacarro(v){const c=cars().find(c=>c.id===v),p=carPre(c,'tudo');F.mode=p.mode;if(p.on)for(const k in F.on)F.on[k]=p.on.includes(k);if(p.v)F.v.cotas={...p.v};splitUI()},
   verhist(){if(dlg.open)dlg.close();S.tab='hist';render();scrollTo(0,0)},
   novavaca(){potForm()},editavaca(v){potForm(S.pots.find(p=>p.id===v))},
   navaca(v){const b=dlg.querySelector(`[data-a=navaca][data-v="${v}"]`),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('svg').outerHTML=pal(mem1(v),on);b.classList.toggle('pop',on)},
   mesvaca(v){const[p,m]=v.split('|');S.potM[p]=m;render()},
   pagavaca(v){
     const[id,m,who1]=v.split('|'),p=S.pots.find(p=>p.id===id),x=p.pays?.[m]?.[who1],keep=p.keeper===mine(),k=`pays.${m}.${who1}`,t=m==='unica'?'':` de ${month(m+'-01').toLowerCase()}`;
-    if(!x){if(!keep&&who1!==mine())return toast(`Só ${nm(who1)} ou ${nm(p.keeper)} pode marcar isso.`);return sure(who1===mine()?'Já pagou a tua parte?':`${nm(who1)} já pagou?`,`${brl(p.each)}${t}${keep?'':`. ${nm(p.keeper)} precisa confirmar que recebeu`}.`,'Sim, pago',()=>potPatch(id,{[k]:{c:p.each,ts:Date.now(),by:mine(),ok:keep}}))}
+    if(!x){if(!keep&&who1!==mine())return toast(`Só ${nm(who1)} ou ${nm(p.keeper)} pode marcar isso.`);
+      if(!keep&&hasPix(p.keeper)){open(`<h1>Tua parte da vaquinha</h1><p>${brl(p.each)}${esc(t)}, para ${esc(nm(p.keeper))}.</p>${pixBox(p.keeper,p.each)}<div class="acts"><button data-a="fechar">Voltar</button><button data-a="sim">Já paguei</button></div>`);sure.fn=()=>potPatch(id,{[k]:{c:p.each,ts:Date.now(),by:mine(),ok:false}});return}return sure(who1===mine()?'Já pagou a tua parte?':`${nm(who1)} já pagou?`,`${brl(p.each)}${t}${keep?'':`. ${nm(p.keeper)} precisa confirmar que recebeu`}.`,'Sim, pago',()=>potPatch(id,{[k]:{c:p.each,ts:Date.now(),by:mine(),ok:keep}}))}
     if(!x.ok&&keep)return sure(`Recebeu de ${nm(who1)}?`,`${brl(x.c)}${t}.`,'Sim, recebi',()=>potPatch(id,{[`${k}.ok`]:true}));
     if(keep||!x.ok&&who1===mine())return sure('Desfazer pagamento?',`${brl(x.c)}${t} volta a ficar em aberto.`,'Desfazer',()=>potPatch(id,{[k]:null}));
     toast(x.ok?`${nm(who1)} já pagou ${brl(x.c)}.`:`Esperando ${nm(p.keeper)} confirmar.`);
@@ -828,7 +969,7 @@ const A={
     ask(got?'Já recebeu?':'Já foi pago?',plain(+c),x=>{const n=toCents(x);if(!(n>0&&n<=+c)){toast(`Digita um valor até ${brl(+c)}.`);return false}
       write(id,{type:'payment',desc:'Acerto',cur:'BRL',amount:n,rate:1,cents:n,paid:{[f]:n},split:{[t]:n},date:today(),pending:!got},'criou')},
     {label:'Valor em reais',dec:true,max:16,btn:got?'Recebi':'Foi pago',txt:`${who(f)} ${cp(f)?'pagaram':'pagou'} ${to(t)}. O app só registra, o dinheiro vai pelo banco.${got?'':` Só vale depois que ${nm(t)} confirmar.`}`})},
-  cobrar(v){const[f,t,c]=v.split('|');wa(`Oi, ${nm(f)}! No grupo ${S.group.name} ficou ${brl(+c)} para ${cp(f)?'vocês pagarem':'tu pagar'} ${isMe(t)?(cp(t)?'para a gente':'para mim'):'direto para '+nm(t)}${cp(t)?', no total, um Pix só para qualquer um dos dois':''}.`+(online?` Dá para conferir aqui: ${link()}`:''))},
+  cobrar(v){const[f,t,c]=v.split('|');wa(`Oi, ${nm(f)}! No grupo ${S.group.name} ficou ${brl(+c)} para ${cp(f)?'vocês pagarem':'tu pagar'} ${isMe(t)?(cp(t)?'para a gente':'para mim'):'direto para '+nm(t)}${cp(t)?', no total, um Pix só para qualquer um dos dois':''}.`+(online?` Dá para conferir aqui: ${link()}`:'')+(isMe(t)&&mem1(mine()).pix?`\n\nPix copia e cola, já com o valor:\n${brcode(mem1(mine()).pix,+c)}`:''))},
   convidar(){if(!online)return toast('No modo teste o link não funciona em outros aparelhos.');wa(`Entra no grupo ${S.group.name} para a gente rachar os gastos: ${link()}`)},
   async copiar(){if(!online)return toast('No modo teste o link não funciona em outros aparelhos.');try{await navigator.clipboard.writeText(link());toast('Link copiado.')}catch{ask('Copia o link',link(),()=>{},{label:'Link',max:500,btn:'Pronto'})}},
   perso(v){
@@ -852,7 +993,7 @@ const A={
   voltaroupa(){closet()},
   vestir(){const p={},c=couples().find(c=>c.a===W.id||c.b===W.id);for(const k of lookKeys)if(W.m[k]!==undefined)p[`members.${W.id}.${k}`]=W.m[k];if(c&&W.m.face!==face(W.id))p[`members.${c.a===W.id?c.b:c.a}.face`]=W.m.face;dlg.close();patch(p)},
   acertar(v){const[f,t,c]=v.split('|'),x={from:f,to:t};if(S.items.some(i=>same(i,x)))return toast('Esse pagamento está esperando confirmação.');
-    open(`<h1>${esc(who(f))}${tagC(f)} ${cp(f)?'devem':'deve'} ${brl(+c)} ${esc(to(t))}${tagC(t)}</h1>${cp(f)||cp(t)?`<p class="dim">É ${brl(+c)} no total, não para cada. ${cp(t)?'Pode mandar o Pix para qualquer um dos dois.':'Qualquer um dos dois pode pagar.'}</p>`:''}<div class="wear" style="gap:8px;margin-top:14px">${isMe(f)?`<button class="main" data-a="pagar" data-v="${v}">Já paguei</button>`:`<button class="main" data-a="cobrar" data-v="${v}">Cobrar no WhatsApp</button><button data-a="pagar" data-v="${v}">${isMe(t)?'Já recebi':'Já foi pago'}</button>`}<button data-a="fechar">Voltar</button></div>`)},
+    open(`<h1>${esc(who(f))}${tagC(f)} ${cp(f)?'devem':'deve'} ${brl(+c)} ${esc(to(t))}${tagC(t)}</h1>${cp(f)||cp(t)?`<p class="dim">É ${brl(+c)} no total, não para cada. ${cp(t)?'Pode mandar o Pix para qualquer um dos dois.':'Qualquer um dos dois pode pagar.'}</p>`:''}<div class="wear" style="gap:8px;margin-top:14px">${isMe(f)?`</div>${pixBox(t,+c)}<div class="wear" style="gap:8px;margin-top:12px"><button class="${hasPix(t)?'':'main'}" data-a="pagar" data-v="${v}">Já paguei</button>`:`<button class="main" data-a="cobrar" data-v="${v}">Cobrar no WhatsApp</button><button data-a="pagar" data-v="${v}">${isMe(t)?'Já recebi':'Já foi pago'}</button>`}<button data-a="fechar">Voltar</button></div>`)},
   encerrar(){sure('Encerrar o rolê?','Trava os gastos de todo mundo. Os acertos continuam, e dá para reabrir nas configurações.','Encerrar',()=>{S.tab='gastos';patch({closed:{ts:Date.now(),by:mine()}});scrollTo(0,0);A.resumo()})},
   reabrir(){dlg.close();patch({closed:null})},
   resumo(){recap()},
@@ -910,6 +1051,18 @@ const forms={
     if(ed){const b=bill(),p={name:d.n.trim()};for(const k in b.items)if(!items[k]){p[`items.${k}`]=null;p[`takes.${k}`]=null}for(const k in items){p[`items.${k}`]=items[k];for(const m in b.takes?.[k]||{})if(b.takes[k][m].q>items[k].q)p[`takes.${k}.${m}.q`]=items[k].q}billPatch(p)}
     else{S.bill=id;S.as=null;S.billPaid=null;save(store.bill(S.gid,id,{name:d.n.trim(),date:today(),by:mine(),items,takes:{},service:tx,status:'open',ts:Date.now()}));scrollTo(0,0)}
   },
+  pix(d){
+    const k=pixKey(d.t,d.k);if(!k)return toast(d.t==='ale'?'A chave aleatória tem 36 caracteres, com traços. Copia ela do app do banco.':'Essa chave não parece certa. Confere o tipo e os números.');
+    const o=mem1(mine()).pix;dlg.close();patch({[`members.${mine()}.pix`]:{t:d.t,k,n:d.nome.trim(),c:d.c.trim(),ts:o?.k===k?o.ts:Date.now(),v:o?(o.k===k?o.v:o.v+1):1}});toast('Chave salva. Faz um teste com valor baixo na primeira vez.');
+  },
+  carro(d){const id=d.id||uid(8),n=d.n.trim(),old=S.group.cars?.[d.id];dlg.close();const p={};for(const o of cars())if(o.id!==id)for(const w of['ida','volta'])if(o[w]?.[d.driver]&&o.driver!==d.driver)p[`cars.${o.id}.${w}.${d.driver}`]=null;
+    if(old){p[`cars.${id}.name`]=n;p[`cars.${id}.driver`]=d.driver;p[`cars.${id}.ida.${d.driver}`]=true;p[`cars.${id}.volta.${d.driver}`]=true}else p[`cars.${id}`]={name:n,driver:d.driver,ida:{[d.driver]:true},volta:{[d.driver]:true},ts:Date.now()};patch(p)},
+  racha2(d){
+    const c=cars().find(c=>c.id===d.id),km=num(d.km),kl=num(d.kml),lt=num(d.lt);let v=d.val.trim();
+    if(!v&&(d.km||d.kml||d.lt)){if(!(km>0&&kl>0&&lt>0))return toast('Preenche os km, o consumo e o preço do litro.');v=plain(Math.round(km/kl*lt*100))}
+    const p=carPre(c,d.way);if(p.on&&!p.on.length)return toast('Ninguém nesse trecho ainda.');
+    form(null,{desc:`${d.what}, ${c.name}`,val:v,paid:{[c.driver]:1},...p});
+  },
   vaca(d){
     const each=toCents(d.each),goal=d.goal?toCents(d.goal):0,on=[...dlg.querySelectorAll('[data-a=navaca][aria-pressed=true]')].map(b=>b.dataset.v);
     if(!(each>0&&each<1e9)||!(goal>=0&&goal<1e10))return toast('Confere os valores.');if(!on.length)return toast('Marca quem participa.');
@@ -922,14 +1075,18 @@ const forms={
   gasto(d){
     const r=calc();if(r.err)return $('#sum').scrollIntoView({block:'center'});
     if(F.old&&(find(F.id)?.log.length||0)!==F.logn){toast('Alguém mexeu nesse gasto agora. Fecha e abre de novo para ver.');return}
-    const x={type:'expense',desc:d.desc.trim(),cur:F.cur,amount:r.amount,rate:F.cur==='BRL'?1:r.cents/r.amount,cents:r.cents,paid:r.paid,paidInput:r.pi,split:r.split,mode:F.mode,input:F.v[F.mode]||{},date:d.date,deleted:false,pending:false};
-    const id=F.id,old=F.old;dlg.close();write(id,x,old?'mudou':'criou',(d.why||'').trim());
+    const x={type:'expense',desc:d.desc.trim(),cur:F.cur,amount:r.amount,rate:F.cur==='BRL'?1:r.cents/r.amount,cents:r.cents,paid:r.paid,paidInput:r.pi,split:r.split,mode:F.mode,input:F.v[F.mode]||{},date:d.date,deleted:false,pending:false,...(F.old?.plan||F.pre?.plan?{plan:F.old?.plan||F.pre.plan}:{})};
+    const id=F.id,old=F.old;
+    if(d.rep){const n=Math.round(num(d.parc||0));if(d.rep==='parc'&&!(n>=2&&n<=60))return toast('Digita de 2 a 60 parcelas.');dlg.close();return newPlan(x,d.rep,n,d.var==='1')}
+    const go=()=>write(id,x,old?'mudou':'criou',(d.why||'').trim()),tw=old||F.pre?.id?null:live().find(i=>twin(i,{...x,id}));
+    if(!tw){dlg.close();return go()}
+    open(`<h1>Esse gasto já foi lançado?</h1><p>${esc(tw.by===mine()?'Tu lançou':nm(tw.by)+' lançou')} <b>${esc(tw.desc)}</b>, ${brl(tw.cents)}, no mesmo dia.</p><div class="wear" style="gap:8px;margin-top:12px"><button class="main" data-a="fechar">É o mesmo, não lançar</button><button data-a="sim">É outro, lançar</button></div>`);sure.fn=go;
   }
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
 document.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));for(const k of ['g','n','desc','why'])if(k in d&&d[k].trim().length<(k==='why'||(k==='n'&&e.target.querySelector('[minlength]'))?3:1))return toast('Preenche esse campo direitinho.');forms[e.target.dataset.f](d,e.target)});
 document.addEventListener('input',e=>{
-  const t=e.target;if(t.form?.dataset.f==='perfil')P.n=t.value;if(B&&t.dataset.b){const[k,i]=t.dataset.b.split('|');B.items[+i][k]=t.value;billTot()}if(!F||!dlg.contains(t))return;
+  const t=e.target;if(t.dataset.f2==='q'){S.q=t.value;applyFilter()}if(t.form?.dataset.f==='perfil')P.n=t.value;if(B&&t.dataset.b){const[k,i]=t.dataset.b.split('|');B.items[+i][k]=t.value;billTot()}if(!F||!dlg.contains(t))return;
   if(t.dataset.in)F.v[F.mode][t.dataset.in]=t.value;if(t.dataset.paid)F.paid[t.dataset.paid]=t.value;
   if(t.name==='rate'){F.rate=rateNum(t.value);fromRate()}
   if(t.name==='brl'){F.cents=toCents(t.value);const a=toCents(fld('val').value);F.rate=F.cents/a;fld('rate').value=a>0&&F.cents>0?rtxt(F.rate):''}
@@ -937,10 +1094,12 @@ document.addEventListener('input',e=>{
   calc();
 });
 document.addEventListener('change',e=>{
-  const t=e.target;if(t.dataset.c==='simp')patch({simplify:t.checked});
+  const t=e.target;if(t.dataset.f2==='p'){S.fp=t.value;applyFilter()}
+  if(t.dataset.c==='simp')patch({simplify:t.checked});
   if(t.dataset.c==='foto'&&t.files[0])photo(t.files[0]);
   if(t.dataset.c==='taxa'){const n=num(t.value);if(n>=0&&n<=100)billPatch({service:n});else render()}
   if(t.dataset.c==='pagou')S.billPaid=t.value;
+  if(F&&t.name==='rep')repUI();
   if(F&&t.name==='paid'){multiUI();calc()}
   if(F&&(t.name==='cur'||t.name==='date'&&F.cur!=='BRL'))fx();
 });
@@ -948,13 +1107,15 @@ document.addEventListener('change',e=>{
 function route(){
   stop();stop=()=>{};if(dlg.open)dlg.close();
   const m=location.hash.match(/^#g=([a-z0-9]{20,})$/);
-  Object.assign(S,{gid:m?.[1]||null,group:undefined,items:null,bills:[],pots:[],potM:{},bill:null,as:null,err:''});P={n:'',face:null,sexo:null};render();scrollTo(0,0);
+  Object.assign(S,{gid:m?.[1]||null,group:undefined,items:null,bills:[],pots:[],potM:{},live:false,q:'',fp:'',dir:{},bill:null,as:null,err:''});P={n:'',face:null,sexo:null};render();scrollTo(0,0);
   if(S.gid)stop=store.watch(S.gid,d=>{
     Object.assign(S,d);const a=document.activeElement;
-    if(app.contains(a)&&a.matches('input:not([type=checkbox]),select')&&(a.value||a.matches('select'))){a.addEventListener('blur',()=>setTimeout(render,200),{once:true});return}
+    if(app.contains(a)&&a.matches('input:not([type=checkbox]),select')&&(a.value||a.matches('select'))&&!a.dataset.f2){a.addEventListener('blur',()=>setTimeout(render,200),{once:true});return}
     render();
   });
 }
+addEventListener('online',()=>render());addEventListener('offline',()=>render());
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{store=online?await cloud():local();addEventListener('hashchange',route);route()}
 catch(e){console.error(e);app.innerHTML='<h1>Não abriu</h1><p>Confira a internet e o conteúdo do config.js, depois recarregue a página.</p>'}
 </script>
