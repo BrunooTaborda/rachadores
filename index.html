@@ -40,8 +40,6 @@ label{display:block;margin:14px 0}label>span:first-child{display:block;font-size
 .val{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
 .ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none}.ic svg{width:24px;height:24px}
 .av{border-radius:50%;flex:none;display:block;width:46px;height:46px;overflow:hidden}.av svg{display:block;width:100%;height:100%;min-width:0}
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:20px 0}.donut{position:relative;width:140px;height:140px;flex:none}.donut>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}
-.leg{flex:1 1 180px;display:grid;gap:8px}.leg .row{padding:0;gap:10px;line-height:1.2}.leg .av{width:42px;height:42px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acts button{flex:1}
 .note{background:var(--yel);color:#3b1a55;border-radius:18px;padding:10px 16px;margin:0 0 16px;font-size:15px}
 .dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:10px 18px calc(12px + env(safe-area-inset-bottom))}.dock>div{max-width:564px;margin:auto}
@@ -58,7 +56,7 @@ dialog{width:min(560px,100%);max-width:100%;max-height:100dvh;margin:auto;backgr
 .pal small{font-weight:500;font-size:14px;min-height:18px}.pal input{background:var(--bg);color:var(--txt);min-height:44px;padding:6px;text-align:center;border-radius:14px;width:calc(100% - 8px)}
 .pal.pop svg{animation:pop .5s}@keyframes pop{30%{transform:translateY(-16px) scale(1.08,1.08)}60%{transform:translateY(0) scale(1.12,.86)}100%{transform:none}}
 .parade{display:flex;justify-content:center;margin:14px 0 4px}.parade svg{width:19%;max-width:84px;animation:pop .6s backwards}
-svg{overflow:visible}.av svg,.donut svg{overflow:hidden}
+svg{overflow:visible}.av svg{overflow:hidden}
 .av2{display:flex;flex:none}.av2 .av+.av{margin-left:-14px}
 .total{background:var(--vio);color:#fff;border-radius:28px;padding:16px 0 0 20px;min-height:118px;display:flex;justify-content:space-between;overflow:hidden;margin:18px 0 12px}.total b{font-size:36px;line-height:1.1;display:block}.total svg{width:104px;height:121px;margin:0 10px -34px 0;flex:none}
 .poster{border-radius:28px;padding:14px 0 0 18px;min-height:146px;width:100%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;text-align:left;margin-bottom:12px}.poster .top{padding-right:18px;align-items:flex-start}.poster b{font-size:23px;font-weight:700;line-height:1.1;display:block}.poster .top>span:last-child{font-size:18px;font-weight:700;white-space:nowrap}.poster .zoo{align-self:flex-end;display:flex;padding-right:10px;margin-bottom:-26px}.poster .zoo svg{width:72px;height:84px;margin-left:-12px}.poster small{font-size:15px;font-weight:500}
@@ -72,6 +70,13 @@ svg{overflow:visible}.av svg,.donut svg{overflow:hidden}
 .sum{width:100%;border-radius:20px;display:block}
 .dock .two .main{margin:0}.it .sq{width:42px;flex:none}.file{position:relative;display:block;text-align:center;background:var(--pink);color:#fff;border-radius:28px;padding:16px;font-weight:600;cursor:pointer}.file input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}.file:focus-within{outline:3px solid var(--t2);outline-offset:2px}
 .dock .two{margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:8px}.dock .cam{min-height:56px;width:64px;padding:0;display:grid;place-items:center;border-radius:28px;background:var(--pink);color:#fff}.dock .cam svg{width:28px;height:28px}
+.rx{display:flex;margin-top:4px}.rx .av{width:34px;height:34px;margin-right:-5px;box-shadow:0 0 0 2px var(--bg);animation:pop .5s}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}.moods button{padding:8px 0;font-size:14px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}.moods svg{width:52px;height:60px}.moods [aria-pressed=true]{background:var(--c);color:var(--i)}
+.bar{height:14px;border-radius:7px;background:#00000030;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--yel);border-radius:7px}
+.mine{display:flex;justify-content:space-between;overflow:hidden;border-radius:28px;background:var(--vio);color:#fff;padding:16px 0 0 20px;min-height:112px}.mine b{display:block;font-size:34px;line-height:1.1}.mine .zoo{display:flex;flex:none;margin:0 10px -30px 6px}.mine .zoo svg{width:92px;height:107px}.mine .zoo svg+svg{margin-left:-26px}.pos2{background:#17805a}.neg2{background:var(--pink)}.owe+.mine{margin-top:14px}
+.owe{display:flex;align-items:center;gap:10px;width:100%;background:none;text-align:left;padding:8px 4px;margin-top:4px;font-weight:500;border-radius:18px}.pill{background:var(--card);border-radius:18px;padding:7px 14px;font-size:15px;font-weight:600}
+summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:30px;flex-wrap:wrap}summary::-webkit-details-marker{display:none}summary .small{text-decoration:underline;text-underline-offset:3px}
+.cz{font-size:14px;font-weight:500}.mine b{white-space:nowrap}.mine.pair b{font-size:30px}.mine.pair .zoo svg{width:72px;height:84px}.mine.pair .zoo svg+svg{margin-left:-22px}
 #toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--vio);color:#fff;padding:12px 18px;border-radius:20px;z-index:9;width:max-content;max-width:90%}#toast:empty{display:none}
 .log{border-top:2px solid var(--line);padding:10px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -174,14 +179,19 @@ function pal(p,awake=true){
   const o=typeof p==='object'?p:{face:p},i=mod(o.face,CREW.length),hat=mod(o.hat,HATS.length),eye=mod(o.eye,EYES.length),body=mod(o.body,BODY.length),fem=o.sexo==='f';
   const [,,,C,L]=CREW[i],[d,y,r,m,w]=LOOK[i],wh=i===3||i===6,cx=i===1?57.5:60,bird=[1,4,9,14].includes(i);
   const lineC=wh?'#fff':K,cow=x=>i===12&&x>60?'#fff':lineC;
-  const ey=x=>{const s=x<cx?-1:1,lash=fem?`<path d="M${x+s*(r-1)} ${awake?y-r*.6:y+1}l${s*5} ${awake?-4:4}M${x+s*r} ${awake?y:y+3}l${s*6} ${awake?-1:5}" stroke="${cow(x)}" stroke-width="2.600" stroke-linecap="round"/>`:'';
+  const md=o.mood,wt='#fff',F0={ri:(x,q)=>`<path d="M${x-q} ${y+3}q${q} ${-q*1.5} ${2*q} 0" fill="none" stroke="${cow(x)}" stroke-width="4" stroke-linecap="round"/><path d="M${x+(x<cx?-q-5:q+5)} ${y+2}q-5 9 0 10t0-10Z" fill="#7fd0ff"/>`,
+    chora:(x,q)=>`<path d="M${x-q+1} ${y+3}V${y+27}q0 5 ${q-1} 5t${q-1} -5V${y+3}Z" fill="#7fd0ff"/><path d="M${x-q} ${y}q${q} ${q*1.1} ${2*q} 0" fill="none" stroke="${cow(x)}" stroke-width="4" stroke-linecap="round"/>`,
+    susto:(x,q)=>`<circle cx="${x}" cy="${y}" r="${q+3}" fill="${wt}" stroke="${K}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="3" fill="${K}"/>`,
+    amor:(x,q)=>`<path transform="translate(${x} ${y-3}) scale(${(q+3)/11})" d="M0 13C-20 1-13-13-5-12q4 0 5 5 1-5 5-5c8-1 15 13-5 25Z" fill="#ff3d84" stroke="#fff" stroke-width="2"/>`,
+    raiva:(x,q)=>`<circle cx="${x}" cy="${y+2}" r="${q-1}" fill="${cow(x)}"/><path d="M${x-q-1} ${x<cx?y-10:y-3}L${x+q+1} ${x<cx?y-3:y-10}" stroke="${cow(x)}" stroke-width="5" stroke-linecap="round"/>`}[md];
+  const ey=x=>{if(F0)return F0(x,Math.min(8,Math.max(r,6)+1));const s=x<cx?-1:1,lash=fem?`<path d="M${x+s*(r-1)} ${awake?y-r*.6:y+1}l${s*5} ${awake?-4:4}M${x+s*r} ${awake?y:y+3}l${s*6} ${awake?-1:5}" stroke="${cow(x)}" stroke-width="2.600" stroke-linecap="round"/>`:'';
     return(awake?`<circle cx="${x}" cy="${y}" r="${r}" fill="${cow(x)}"/>${cow(x)==='#fff'?`<circle cx="${x}" cy="${y+.5}" r="${r*.68}" fill="${K}"/>`:''}<circle cx="${x+r*.3}" cy="${y-r*.35}" r="${r*.32}" fill="#fff"/>`:`<path d="M${x-r-1} ${y}q${r+1} ${r+1} ${2*r+2} 0" fill="none" stroke="${cow(x)}" stroke-width="3.500" stroke-linecap="round"/>`)+lash};
-  const mouth=!m?'':awake?`<path d="M${60-w} ${m}q${w} ${w*.9} ${2*w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`:`<path d="M${60-w*.5} ${m+1}h${w}" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`;
+  const mouth=!m?'':md?({ri:`<path d="M${60-w-1} ${m-1}h${2*w+2}q-1 ${w+4} ${-w-1} ${w+4}t${-w-1} ${-w-4}Z" fill="${K}"/>`,susto:`<ellipse cx="60" cy="${m+3}" rx="5" ry="6.500" fill="${K}"/>`,amor:`<path d="M${60-w} ${m}q${w} ${w} ${2*w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`}[md]||`<path d="M${60-w} ${m+5}q${w} ${-w*.9} ${2*w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`):awake?`<path d="M${60-w} ${m}q${w} ${w*.9} ${2*w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`:`<path d="M${60-w*.5} ${m+1}h${w}" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`;
   const arm=awake?['M34 101Q15 99 11 80','M86 101q19-2 23-21']:['M35 98q-10 8-9 20','M85 98q10 8 9 20'],wing=i===4?'#2f78c8':i===8?'#dd7096':C,B=BODY[body],foot=bird?'#ff9f2e':i===13?'#2b1a2e':i===12?'#2f2a33':C;
   const arms=arm.map(a=>`<path d="${a}" fill="none" stroke="${wing}" stroke-width="15" stroke-linecap="round"/>${B[2]?`<path d="${a}" fill="none" stroke="${B[2]}" stroke-width="17" stroke-dasharray="${B[3]} 99"/>`:''}`).join('');
   const gr=Math.min(d-3,Math.max(r+5,11)),hy=TOP[i],bow=fem&&!hat?`<g transform="translate(${i===7?60:84} ${i===7?30:hy[0]-4}) rotate(${i===7?0:18})"><path d="M0 0-14-8v16ZM0 0l14-8V8Z" fill="#ff3d84" stroke="#ff3d84" stroke-width="4" stroke-linejoin="round"/><circle r="4.500" fill="#c20f58"/></g>`:'';
   let head=HEAD[i];if(hat&&i===0&&hat!==9)head=head.replace(/<circle cx="60" cy="15".*?<path.*?\/>/,'');
-  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" aria-hidden="true">${body===8?'':arms}<rect x="34" y="118" width="23" height="19" rx="9" fill="${foot}"/><rect x="63" y="118" width="23" height="19" rx="9" fill="${foot}"/><rect x="28" y="74" width="64" height="57" rx="28" fill="${C}"/><ellipse cx="60" cy="108" rx="20" ry="18" fill="${L}"/>${B[1]}${body===8?arms:''}${head}${ey(cx-d)}${ey(cx+d)}${mouth}${eye?`<g transform="translate(${cx} ${y})">${EYES[eye][1](d,gr)}</g>`:''}${hat?`<g transform="translate(60 ${hy[0]}) scale(${hy[1]})">${HATS[hat][1]}</g>`:bow}</svg>`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" aria-hidden="true">${body===8?'':arms}<rect x="34" y="118" width="23" height="19" rx="9" fill="${foot}"/><rect x="63" y="118" width="23" height="19" rx="9" fill="${foot}"/><rect x="28" y="74" width="64" height="57" rx="28" fill="${C}"/><ellipse cx="60" cy="108" rx="20" ry="18" fill="${L}"/>${B[1]}${body===8?arms:''}${head}${ey(cx-d)}${ey(cx+d)}${mouth}${eye&&!md?`<g transform="translate(${cx} ${y})">${EYES[eye][1](d,gr)}</g>`:''}${hat?`<g transform="translate(60 ${hy[0]}) scale(${hy[1]})">${HATS[hat][1]}</g>`:bow}</svg>`;
 }
 const mem1=id=>S.group.members[id]||{};
 const face=id=>mod(mem1(id).face,CREW.length);
@@ -191,6 +201,9 @@ const headOf=m=>pal(m).replace('0 0 120 140',mod(m.hat,HATS.length)?'0 -20 120 1
 const avM=(m,c)=>`<span class="av" style="background:${c}">${headOf(m)}</span>`;
 const av=id=>{const c=S.group.couples?.[id];if(c)return`<span class="av2">${av(c.a)}${av(c.b)}</span>`;return avM(mem1(id),col(id)[1])};
 const lookKeys=['face','cor','sexo','hat','eye','body'];
+const MOODS=[['ri','Haha'],['amor','Amei'],['susto','Quê?!'],['chora','Meu bolso'],['raiva','Roubo']];
+const reacts=id=>Object.entries(S.group.reacts?.[id]||{}).filter(([p,m])=>S.group.members[p]&&MOODS.some(x=>x[0]===m));
+const reactRow=id=>{const l=reacts(id);return l.length?`<span class="rx" role="img" aria-label="${esc(l.map(([p,m])=>`${nm(p)}: ${MOODS.find(x=>x[0]===m)[1]}`).join(', '))}">${l.slice(0,8).map(([p,m])=>avM({...mem1(p),mood:m},col(p)[1])).join('')}</span>`:''};
 const mini=m=>Object.fromEntries(lookKeys.filter(k=>m[k]!==undefined).map(k=>[k,m[k]]));
 
 /* ---------- contas ---------- */
@@ -276,12 +289,15 @@ async function cloud(){
     watch(g,cb){
       const u1=f.onSnapshot(G(g),s=>{if(s.exists()||!s.metadata.fromCache)cb({group:s.exists()?s.data():null})},fail);
       const u2=f.onSnapshot(f.collection(db,'groups',g,'items'),s=>cb({items:s.docs.map(d=>({id:d.id,...d.data()}))}),fail);
+      const u4=f.onSnapshot(f.collection(db,'groups',g,'pots'),s=>cb({pots:s.docs.map(d=>({id:d.id,...d.data()}))}),fail);
       const u3=f.onSnapshot(f.collection(db,'groups',g,'bills'),s=>cb({bills:s.docs.map(d=>({id:d.id,...d.data()}))}),fail);
-      return()=>{u1();u2();u3()};
+      return()=>{u1();u2();u3();u4()};
     },
     create:(g,d)=>f.setDoc(G(g),d),
     patch:(g,p)=>f.updateDoc(G(g),Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v===null?f.deleteField():v]))),
     put:(g,i,d)=>f.setDoc(f.doc(db,'groups',g,'items',i),d),
+    pot:(g,i,d)=>f.setDoc(f.doc(db,'groups',g,'pots',i),d),
+    potPatch:(g,i,p)=>f.updateDoc(f.doc(db,'groups',g,'pots',i),Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v===null?f.deleteField():v]))),
     bill:(g,i,d)=>f.setDoc(f.doc(db,'groups',g,'bills',i),d),
     billPatch:(g,i,p)=>f.updateDoc(f.doc(db,'groups',g,'bills',i),Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v===null?f.deleteField():v])))
   };
@@ -289,18 +305,20 @@ async function cloud(){
 function local(){
   let cb=()=>{};
   const read=()=>ls.get('teste',{}),edit=(g,fn)=>{const d=read();d[g]??={items:{}};fn(d[g]);ls.set('teste',d);emit(g)};
-  const emit=g=>{const x=read()[g];cb({group:x?.group||null,items:Object.entries(x?.items||{}).map(([id,v])=>({id,...v})),bills:Object.entries(x?.bills||{}).map(([id,v])=>({id,...v}))})};
+  const emit=g=>{const x=read()[g];cb({group:x?.group||null,items:Object.entries(x?.items||{}).map(([id,v])=>({id,...v})),bills:Object.entries(x?.bills||{}).map(([id,v])=>({id,...v})),pots:Object.entries(x?.pots||{}).map(([id,v])=>({id,...v}))})};
   const dot=(o0,p)=>{for(const k in p){const a=k.split('.'),l=a.pop();let o=o0;for(const s of a)o=o[s]??={};p[k]===null?delete o[l]:o[l]=p[k]}};
   return{
     watch(g,f){cb=f;emit(g);return()=>{cb=()=>{}}},
     create:async(g,d)=>edit(g,x=>x.group=d),
     patch:async(g,p)=>edit(g,x=>dot(x.group,p)),
+    pot:async(g,i,d)=>edit(g,x=>(x.pots??={})[i]=d),
+    potPatch:async(g,i,p)=>edit(g,x=>dot(x.pots[i],p)),
     bill:async(g,i,d)=>edit(g,x=>(x.bills??={})[i]=d),
     billPatch:async(g,i,p)=>edit(g,x=>dot(x.bills[i],p)),
     put:async(g,i,d)=>edit(g,x=>x.items[i]=d)
   };
 }
-const S={gid:null,group:undefined,items:null,bills:[],bill:null,as:null,tab:'gastos',err:''};
+const S={gid:null,group:undefined,items:null,bills:[],pots:[],potM:{},bill:null,as:null,tab:'gastos',err:''};
 let store,stop=()=>{};
 const save=p=>p.catch(fail);
 const CORE=['type','desc','cur','amount','rate','cents','paid','split','mode','input','paidInput','date','deleted','pending','comanda'];
@@ -331,10 +349,13 @@ const who=id=>id===mine()?'Tu':cp(id)&&isMe(id)?`Tu e ${nm(cp(id).a===mine()?cp(
 const pays=id=>who(id)+(cp(id)?' devem':' deve');
 const from=id=>id===mine()?'de ti':'de '+(cp(id)&&isMe(id)?`ti e ${nm(cp(id).a===mine()?cp(id).b:cp(id).a)}`:nm(id));
 // Ex.: "deve R$ 10,00 para Bianca", uma linha por divida.
-const owes=(id,d,short)=>{const l=d.filter(x=>x.from===id||x.to===id);if(short&&l.length>1&&l[0].to===id&&l.every(x=>x.to===id))return`<span class="pos">${cp(id)?'recebem':'recebe'} ${brl(l.reduce((a,x)=>a+x.cents,0))} no total</span>`;return l.length?l.map(x=>x.from===id?`<span class="neg">${cp(id)?'devem':'deve'} ${brl(x.cents)} ${esc(to(x.to))}</span>`:`<span class="pos">${cp(id)?'recebem':'recebe'} ${brl(x.cents)} ${esc(from(x.from))}</span>`).join('<br>'):'<span class="dim">em dia</span>'};
+const owes=(id,d,short)=>{const l=d.filter(x=>x.from===id||x.to===id);if(short&&l.length>1&&l[0].to===id&&l.every(x=>x.to===id))return`<span class="pos">${cp(id)?'recebem':'recebe'} ${brl(l.reduce((a,x)=>a+x.cents,0))} no total</span>`;return l.length?l.map(x=>x.from===id?`<span class="neg">${cp(id)?'devem':'deve'} ${brl(x.cents)} ${esc(to(x.to))}</span>`:`<span class="pos">${cp(id)?'recebem':'recebe'} ${brl(x.cents)} ${esc(from(x.from))}${tagC(x.from)}</span>`).join('<br>'):'<span class="dim">em dia</span>'};
 const to=id=>id===mine()?'para\u00a0ti':'para '+(cp(id)&&isMe(id)?`ti e ${nm(cp(id).a===mine()?cp(id).b:cp(id).a)}`:nm(id));
 const freeFace=()=>{const n=CREW.map(()=>0);for(const k in S.group.members)n[face(k)]++;return n.indexOf(Math.min(...n))};
 const freeCor=w=>{const u=new Set(Object.keys(S.group.members).map(k=>mod(mem1(k).cor??mem1(k).face,CREW.length)));if(!u.has(w))return w;const f=CREW.findIndex((c,i)=>!u.has(i));return f<0?w:f};
+const tagC=id=>cp(id)?' <small class="cz">(casal)</small>':'';
+// Diz como pagar quando um dos lados e casal: valor unico, nao um para cada.
+const once=(f,t)=>cp(t)?'<br><small class="cz">Um Pix só, para qualquer um dos dois</small>':cp(f)?'<br><small class="cz">Um Pix só, qualquer um dos dois paga</small>':'';
 const people=()=>Object.entries(S.group.members).map(([id,m])=>({id,...m})).sort((a,b)=>a.ts-b.ts||a.name.localeCompare(b.name));
 const couples=()=>Object.entries(S.group.couples||{}).filter(([,c])=>!c.off&&S.group.members[c.a]&&S.group.members[c.b]).map(([id,c])=>({id,...c}));
 const payer=i=>{const k=Object.keys(i.paid);return k.length>1?k.map(x=>x===mine()?'tu':nm(x)).join(' e ')+' pagaram':who(k[0])+' pagou'};
@@ -365,8 +386,8 @@ function render(){
   if(S.bill){const b=S.bills.find(b=>b.id===S.bill&&b.status==='open');if(b){app.innerHTML=banner()+billPage(b);return}S.bill=null}
   app.innerHTML=banner()+`<div class="top">${back}<div class="grow">${heading(S.group.name)}</div>${moon()}<button class="sq" data-a="config" aria-label="Configurações do grupo">${GEAR}</button></div>`
   +(done?`<div class="card hot" style="margin-top:18px"><b>Rolê encerrado</b><p class="small">Os gastos estão travados. Os acertos continuam valendo.</p><div class="acts"><button data-a="resumo">Ver o resumo do rolê</button></div></div>`:'')
-  +({gastos:tGastos,acertos:tAcertos,hist:tHist,grupo:tGrupo})[S.tab]()
-  +`<div class="dock"><div>${done?'':`<div class="two"><button class="main" data-a="novo">Novo gasto</button><button class="cam" data-a="comanda" aria-label="Dividir por item, com foto da notinha">${CAM}</button></div>`}<nav class="tabs">${[['gastos','Gastos'],['acertos','Acertos'],['hist','Histórico'],['grupo','Grupo']].map(([k,t])=>`<button ${S.tab===k?'aria-current="page"':''} data-a="tab" data-v="${k}">${t}</button>`).join('')}</nav></div></div>`;
+  +({gastos:tGastos,acertos:tAcertos,hist:tHist,vaca:tVaca,grupo:tGrupo})[S.tab]()
+  +`<div class="dock"><div>${done?'':`<div class="two"><button class="main" data-a="novo">Novo gasto</button><button class="cam" data-a="comanda" aria-label="Dividir por item, com foto da notinha">${CAM}</button></div>`}<nav class="tabs">${[['gastos','Gastos'],['acertos','Acertos'],['vaca','Vaquinha'],['grupo','Grupo']].map(([k,t])=>`<button ${S.tab===k?'aria-current="page"':''} data-a="tab" data-v="${k}">${t}</button>`).join('')}</nav></div></div>`;
 }
 // Guarda um retrato do grupo neste aparelho para montar a tela inicial.
 function remember(){
@@ -406,35 +427,36 @@ function pendCard(i){
   return isMe(t)?`<div class="card hot"><b>${esc(nm(f))} te pagou ${brl(i.cents)}?</b><div class="acts"><button data-a="confirmar" data-v="${i.id}">Sim, recebi</button><button data-a="negar" data-v="${i.id}">Não recebi</button></div></div>`
   :`<div class="card"><b>${esc(who(f))} ${cp(f)?'pagaram':'pagou'} ${brl(i.cents)} ${esc(to(t))}</b><p class="small dim">Esperando ${esc(nm(t))} confirmar que recebeu.</p><button class="link" data-a="negar" data-v="${i.id}">Cancelar</button></div>`;
 }
-function debtCard(x,hot){
-  const wait=S.items.some(i=>same(i,x)),k=`${x.from}|${x.to}|${x.cents}`,own=inner(x.from,x.to);
-  return`<div class="card ${hot?'hot':''}"><b>${esc(pays(x.from))} ${brl(x.cents)} ${esc(to(x.to))}</b>${own?'<p class="small">Acerto dentro do próprio casal.</p>':''}${wait?'<p class="small">Já tem um pagamento esperando confirmação.</p>':`<div class="acts">${isMe(x.from)?'':`<button data-a="cobrar" data-v="${k}">Cobrar no WhatsApp</button>`}<button data-a="pagar" data-v="${k}">${isMe(x.from)?'Já paguei':isMe(x.to)?'Já recebi':'Já foi pago'}</button></div>`}</div>`;
-}
 const myPend=()=>S.items.filter(i=>i.pending&&!i.deleted&&isMe(Object.keys(i.split)[0]));
+// A situacao de quem esta olhando, em uma frase, e uma linha por pessoa para acertar.
+function myCard(){
+  const d=debts().filter(x=>isMe(x.from)!==isMe(x.to)),me=mine();
+  const inn=d.filter(x=>isMe(x.to)),out=d.filter(x=>isMe(x.from)),t=l=>l.reduce((a,x)=>a+x.cents,0);
+  // Fala pelos dois so quando todas as linhas sao da conta do casal.
+  const box=(cls,l,k,one,two)=>{const acc=[...new Set(l.map(x=>x[k]))],pair=acc.length===1&&cp(acc[0])?acc[0]:null;
+    return`<div class="mine ${cls} ${pair?'pair':''}"><span class="grow"><span>${esc(pair?who(pair):'Tu')}${pair?tagC(pair):''} ${pair?two:one}</span><b>${brl(t(l))}</b></span><span class="zoo">${(pair?[cp(pair).a,cp(pair).b]:[me]).map(x=>pal(mem1(x),k==='to')).join('')}</span></div>${l.map(x=>{const o=k==='to'?x.from:x.to,wait=S.items.some(i=>same(i,x));return`<button class="owe" data-a="acertar" data-v="${x.from}|${x.to}|${x.cents}">${av(o)}<span class="grow">${esc(nm(o))}${tagC(o)}${!pair&&cp(x[k])?`<br><small class="cz">com o casal</small>`:''}</span><span class="val">${brl(x.cents)}</span><span class="pill">${wait?'Aguardando':'Acertar'}</span></button>`}).join('')}`};
+  return`<section style="margin-top:18px">${inn.length?box('pos2',inn,'to','tem a receber','têm a receber'):''}${out.length?box('neg2',out,'from','precisa pagar','precisam pagar'):''}${d.length?'':`<div class="mine"><span class="grow"><span>Tu está</span><b>em dia</b></span><span class="zoo">${pal(mem1(me))}</span></div>`}</section>`;
+}
 function tGastos(){
-  const ex=live().filter(i=>i.type==='expense'),b=balances(live()),tot={};
+  const ex=live().filter(i=>i.type==='expense'),tot={},T=ex.reduce((a,i)=>a+i.cents,0),by={};
   for(const i of ex)for(const p in i.paid)tot[p]=(tot[p]||0)+i.paid[p];
-  const T=sum(tot),n=Object.keys(tot).length;let off=25;
-  const ring=T?people().filter(p=>tot[p.id]).map(p=>{const l=tot[p.id]/T*100,g=n>1?Math.min(1.5,l/2):0,r=`<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${col(p.id)[1]}" stroke-width="6.500" stroke-dasharray="${l-g} ${100-l+g}" stroke-dashoffset="${off}"/>`;off-=l;return r}).join(''):'<circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--card)" stroke-width="6.500"/>';
-  const leg=[...people().map(p=>p.id),...Object.keys(S.group.couples||{}).filter(c=>b[c])];
-  const all=debts(),mineD=all.filter(x=>(isMe(x.from)||isMe(x.to))&&!S.items.some(i=>same(i,x))).sort((x,y)=>y.cents-x.cents),by={};
   for(const i of S.items.filter(i=>!i.deleted&&!i.pending).sort((x,y)=>y.date.localeCompare(x.date)||y.ts-x.ts))(by[i.date.slice(0,7)]??=[]).push(i);
-  return (people().length===1?`<div class="card hot" style="margin-top:20px"><b>Agora chama a turma</b><p>Quem abrir o link faz o perfil e já aparece aqui.</p><div class="acts"><button data-a="convidar">Mandar no WhatsApp</button><button data-a="copiar">Copiar link</button></div></div>`:'')+`<div class="hero"><div class="donut"><svg viewBox="0 0 42 42" width="140" height="140" role="img" aria-label="Quanto cada um pagou">${ring}</svg><div><span class="small dim">Total</span><b style="font-size:${brl(T).length>9?15:17}px">${T>=1e5?'R$ '+Math.round(T/100).toLocaleString('pt-BR'):brl(T)}</b></div></div>
-  <div class="leg">${leg.map(id=>`<div class="row">${av(id)}<span class="grow"><b>${esc(who(id))}</b><br><span class="small">${owes(id,all,true)}</span></span></div>`).join('')}</div></div>`
-  +S.bills.filter(x=>x.status==='open').map(x=>`<button class="card hot top" style="width:100%;text-align:left;margin-top:12px" data-a="abrecomanda" data-v="${x.id}"><span class="grow"><b>${esc(x.name)}</b><br><span style="font-weight:500">Toca aqui e marca o que tu consumiu</span></span>${CAM.replace('<svg','<svg width="30"')}</button>`).join('')+myPend().map(pendCard).join('')+(mineD[0]?`<div style="margin-top:12px">${debtCard(mineD[0],true)}</div>`:'')+(mineD.length>1?`<button class="link" data-a="tab" data-v="acertos">Ver mais ${mineD.length-1} ${mineD.length>2?'acertos teus':'acerto teu'}</button>`:'')
-  +(Object.keys(by).length?Object.values(by).map(l=>`<h2>${esc(month(l[0].date))}</h2>${l.map(line).join('')}`).join(''):'<p class="dim" style="text-align:center;margin-top:24px">Nenhum gasto ainda. Lança o primeiro no botão amarelo.</p>');
+  return (people().length===1?`<div class="card hot" style="margin-top:20px"><b>Agora chama a turma</b><p>Quem abrir o link faz o perfil e já aparece aqui.</p><div class="acts"><button data-a="convidar">Mandar no WhatsApp</button><button data-a="copiar">Copiar link</button></div></div>`:'')+myCard()
+  +S.bills.filter(x=>x.status==='open').map(x=>`<button class="card hot top" style="width:100%;text-align:left;margin-top:12px" data-a="abrecomanda" data-v="${x.id}"><span class="grow"><b>${esc(x.name)}</b><br><span style="font-weight:500">Toca aqui e marca o que tu consumiu</span></span>${CAM.replace('<svg','<svg width="30"')}</button>`).join('')+S.pots.filter(p=>p.status==='open'&&potDue(p,mine()).length).map(p=>`<button class="card top" style="width:100%;text-align:left;margin-top:12px" data-a="tab" data-v="vaca"><span class="grow"><b>Vaquinha ${esc(p.name)}</b><br><span class="small" style="font-weight:500">Falta a tua parte: ${brl(potDue(p,mine()).length*p.each)}</span></span>${avM(mem1(mine()),col(mine())[1])}</button>`).join('')+myPend().map(pendCard).join('')+(T?`<details class="card" style="margin-top:12px"><summary><span class="grow">A turma já gastou <b>${brl(T)}</b></span><span class="small dim">Ver quem pagou</span></summary>${people().filter(p=>tot[p.id]).sort((a,b)=>tot[b.id]-tot[a.id]).map(p=>`<div class="row">${av(p.id)}<span class="grow">${esc(who(p.id))}<span class="bar" style="display:block;margin-top:4px;background:var(--line)"><i style="width:${tot[p.id]/T*100}%;background:${col(p.id)[1]}"></i></span></span><span class="val">${brl(tot[p.id])}</span></div>`).join('')}</details>`:'')
+  +(Object.keys(by).length?Object.values(by).map(l=>`<h2>${esc(month(l[0].date))}</h2>${l.map(line).join('')}`).join('')+'<div class="acts" style="margin-top:20px"><button data-a="verhist">Ver o histórico</button></div>':'<p class="dim" style="text-align:center;margin-top:24px">Nenhum gasto ainda. Lança o primeiro no botão amarelo.</p>');
 }
 function line(i){
   const f=Object.keys(i.paid)[0],t=Object.keys(i.split)[0];
   if(i.type==='payment')return`<button class="row" data-a="ver" data-v="${i.id}">${av(f)}<span class="grow"><b>${esc(who(f))} ${cp(f)?'pagaram':'pagou'} ${esc(to(t))}</b><br><span class="dim small">${dm(i.date)}, acerto</span></span><span class="val">${brl(i.cents)}</span></button>`;
   const c=col(f);
-  return`<button class="row" data-a="ver" data-v="${i.id}"><span class="ic" style="background:${c[1]};color:${c[2]}">${icon(i.desc)}</span><span class="grow"><b>${esc(i.desc)}</b><br><span class="dim small">${dm(i.date)}, ${esc(payer(i))}</span></span><span class="val">${brl(i.cents)}${i.cur!=='BRL'?`<br><span class="dim small">${esc(money(i.amount,i.cur))}</span>`:''}</span></button>`;
+  return`<button class="row" data-a="ver" data-v="${i.id}"><span class="ic" style="background:${c[1]};color:${c[2]}">${icon(i.desc)}</span><span class="grow"><b>${esc(i.desc)}</b><br><span class="dim small">${dm(i.date)}, ${esc(payer(i))}</span>${reactRow(i.id)}</span><span class="val">${brl(i.cents)}${i.cur!=='BRL'?`<br><span class="dim small">${esc(money(i.amount,i.cur))}</span>`:''}</span></button>`;
 }
 function tAcertos(){
   const d=debts(),pend=S.items.filter(i=>i.pending&&!i.deleted),me=mine();
   const ids=[...people().map(p=>p.id),...Object.keys(S.group.couples||{}).filter(c=>d.some(x=>x.from===c||x.to===c))];
+  const busy=id=>d.some(x=>x.from===id||x.to===id),calm=people().map(p=>p.id).filter(id=>!busy(id)&&!ids.some(k=>cp(k)&&(cp(k).a===id||cp(k).b===id)));
   const w=id=>id===me?0:isMe(id)?1:d.some(x=>x.from===id||x.to===id)?2:3;ids.sort((a,b)=>w(a)-w(b));
-  return`${pend.length?`<h2>Esperando confirmação</h2>${pend.map(pendCard).join('')}`:''}<h2>Quem deve para quem</h2>${d.length?'':'<p class="dim">Tudo acertado, ninguém deve nada.</p>'}${ids.map(id=>whoCard(id,d)).join('')}`;
+  return`${pend.length?`<h2>Esperando confirmação</h2>${pend.map(pendCard).join('')}`:''}<h2>Quem deve para quem</h2>${d.length?'':'<p class="dim">Tudo acertado, ninguém deve nada.</p>'}${ids.filter(busy).map(id=>whoCard(id,d)).join('')}${calm.length&&d.length?`<h2>Em dia</h2>${calm.map(id=>`<div class="row">${av(id)}<b class="grow">${esc(who(id))}</b></div>`).join('')}`:''}`;
 }
 function whoCard(id,d){
   const c=cp(id),k=col(c?c.a:id),out=d.filter(x=>x.from===id),inn=d.filter(x=>x.to===id),t=l=>l.reduce((a,x)=>a+x.cents,0),pl=!!c;
@@ -442,9 +464,9 @@ function whoCard(id,d){
   const btn=x=>{const v=`${x.from}|${x.to}|${x.cents}`;if(S.items.some(i=>same(i,x)))return'<p class="small">Pagamento esperando confirmação.</p>';
     return`<div class="acts">${isMe(x.from)?'':`<button data-a="cobrar" data-v="${v}">Cobrar</button>`}<button class="${isMe(x.from)?'':'alt'}" data-a="pagar" data-v="${v}">${isMe(x.from)?'Já paguei':isMe(x.to)?'Já recebi':'Já foi pago'}</button></div>`};
   const mineIn=isMe(id)&&inn.length;
-  return`<section class="who ${k[2]==='#fff'?'':'ink'}" style="background:${k[1]};color:${k[2]}"><div class="zoo">${(c?[c.a,c.b]:[id]).map(x=>pal(mem1(x),inn.length>0||!out.length)).join('')}</div><h3>${esc(who(id))}</h3><div class="sub">${sub}</div>
+  return`<section class="who ${k[2]==='#fff'?'':'ink'}" style="background:${k[1]};color:${k[2]}"><div class="zoo">${(c?[c.a,c.b]:[id]).map(x=>pal(mem1(x),inn.length>0||!out.length)).join('')}</div><h3>${esc(who(id))}${tagC(id)}</h3><div class="sub">${sub}</div>
   ${inn.map(x=>`<div class="row">${av(x.from)}<span class="grow">${esc(from(x.from))}</span><span class="val">${brl(x.cents)}</span></div>`).join('')}
-  ${out.map(x=>`<div class="row">${av(x.to)}<span class="grow">${esc(to(x.to))}</span><span class="val">${brl(x.cents)}</span></div>${btn(x)}`).join('')}
+  ${out.map(x=>`<div class="row">${av(x.to)}<span class="grow">${esc(to(x.to))}${tagC(x.to)}${once(x.from,x.to)}</span><span class="val">${brl(x.cents)}</span></div>${btn(x)}`).join('')}
   ${mineIn>1?`<div class="acts"><button data-a="cobrartodos" data-v="${id}">Cobrar ${mineIn>2?'todos':'os dois'}</button></div>`:''}</section>`;
 }
 const ACT={criou:'lançou',mudou:'mudou',apagou:'apagou',voltou:'recuperou',reverteu:'voltou a versão de',confirmou:'confirmou'};
@@ -452,7 +474,7 @@ const when=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',
 const label=i=>i.type==='payment'?`o acerto de ${brl(i.cents)}`:i.desc;
 function tHist(){
   const l=S.items.flatMap(i=>(i.log||[]).map(e=>({i,e}))).sort((a,b)=>b.e.ts-a.e.ts);
-  return`<h2>Tudo que aconteceu no grupo</h2>${l.length?l.slice(0,200).map(({i,e})=>`<button class="row" style="align-items:flex-start" data-a="ver" data-v="${i.id}">${av(e.by)}<span class="grow"><b>${esc(who(e.by))}</b> ${ACT[e.act]||''} <b>${esc(label(i))}</b>${e.why?`<br><span class="small">Motivo: ${esc(e.why)}</span>`:''}<br><span class="dim small">${when(e.ts)}</span></span></button>`).join(''):'<p class="dim">Nada por aqui ainda.</p>'}`;
+  return`<button data-a="tab" data-v="gastos" style="margin-top:18px">Voltar para os gastos</button><h2>Tudo que aconteceu no grupo</h2>${l.length?l.slice(0,200).map(({i,e})=>`<button class="row" style="align-items:flex-start" data-a="ver" data-v="${i.id}">${av(e.by)}<span class="grow"><b>${esc(who(e.by))}</b> ${ACT[e.act]||''} <b>${esc(label(i))}</b>${e.why?`<br><span class="small">Motivo: ${esc(e.why)}</span>`:''}<br><span class="dim small">${when(e.ts)}</span></span></button>`).join(''):'<p class="dim">Nada por aqui ainda.</p>'}`;
 }
 function tGrupo(){
   const used=new Set([...S.items.flatMap(i=>[...Object.keys(i.paid),...Object.keys(i.split),...(i.log||[]).map(e=>e.by)]),...Object.values(S.group.couples||{}).flatMap(c=>[c.a,c.b])]);
@@ -467,6 +489,7 @@ function view(id){
   const i=S.items.find(x=>x.id===id);if(!i)return;const pay=i.type==='payment';
   open(`<h1>${esc(pay?'Acerto':i.desc)}</h1><p><b>${brl(i.cents)}</b>${i.cur!=='BRL'?` <span class="dim">(${esc(money(i.amount,i.cur))} a ${esc(String(+i.rate.toPrecision(6)).replace('.',','))})</span>`:''}<br><span class="dim">${dm(i.date)}, ${esc(payer(i))}</span></p>
   ${i.deleted?'<div class="note">Este lançamento foi apagado e não conta nos saldos.</div>':i.pending?'<div class="note">Esperando quem recebe confirmar.</div>':''}
+  ${pay||i.deleted?'':`<div class="moods">${MOODS.map(([k,t])=>`<button data-a="reage" data-v="${id}|${k}" aria-pressed="${S.group.reacts?.[id]?.[mine()]===k}" style="--c:${col(mine())[1]};--i:${col(mine())[2]}">${pal({...mem1(mine()),mood:k})}${t}</button>`).join('')}</div>${reacts(id).length?`<p class="small dim">${reacts(id).map(([p,m])=>`${esc(who(p))}: ${MOODS.find(x=>x[0]===m)[1]}`).join(', ')}</p>`:''}`}
   <h2>${pay?'Quem recebeu':'Parte de cada um'}</h2>${Object.keys(i.split).map(k=>`<div class="row">${av(k)}<b class="grow">${esc(who(k))}</b><span class="val">${brl(i.split[k])}</span></div>`).join('')}
   ${Object.keys(i.paid).length>1?`<h2>Quem pagou</h2>${Object.keys(i.paid).map(k=>`<div class="row">${av(k)}<b class="grow">${esc(who(k))}</b><span class="val">${brl(i.paid[k])}</span></div>`).join('')}`:''}
   <div class="acts">${i.deleted&&!pay&&S.group.closed?'':i.deleted?`<button class="main" data-a="recuperar" data-v="${id}">Recuperar</button>`:`${pay||S.group.closed?'':`<button class="main" data-a="editar" data-v="${id}">Editar</button>`}${!pay&&S.group.closed?'':`<button data-a="apagar" data-v="${id}">${pay?'Desfazer acerto':'Apagar'}</button>`}`}<button data-a="fechar">Fechar</button></div>
@@ -663,11 +686,53 @@ function billPage(b){
     return`<button class="item" data-a="toma" data-v="${id}" aria-pressed="${!!m}" style="--c:${k[1]};--i:${k[2]}"><span class="grow"><b>${i.q>1?i.q+' ':''}${esc(i.n)}</b>${m&&i.q>1?` <span class="small">(${own?'tu':esc(nm(me))}: ${m.q})</span>`:''}</span><span style="display:flex;padding-left:8px">${ps.map(av).join('')}</span><span class="val">${brl(i.c)}</span>${own&&m&&m.by!==me&&S.group.members[m.by]?`<span class="said">${esc(nm(m.by))} já disse que tu consumiu. Toca para mudar.</span>`:''}</button>`}).join('')}
   <p class="dim small">Item com mais de uma pessoa é dividido só entre elas. Se veio mais de um, toca de novo para somar.</p>
   ${r.free.length?`<div class="card"><b>${r.free.length} ${r.free.length>1?'itens':'item'} sem dono</b><div class="acts"><button data-a="sobra">Rachar isso entre todos</button></div></div>`:''}
-  <div class="card" style="margin-top:12px"><div class="top"><span class="grow">Taxa de serviço (%)</span><input data-c="taxa" inputmode="decimal" aria-label="Taxa de serviço em porcento" style="width:90px;text-align:right" value="${esc(String(b.service).replace('.',','))}"></div>
-  <div class="row"><span class="grow">Itens</span><span class="val">${brl(r.base)}</span></div><div class="row"><span class="grow">Serviço</span><span class="val">${brl(r.tax)}</span></div><div class="row"><b class="grow">Total</b><span class="val" style="font-size:22px">${brl(r.total)}</span></div>
+  <div class="card" style="margin-top:12px"><div class="top"><span class="grow">Taxa de serviço (%)<br><span class="small dim">${b.service?'Veio da nota ou alguém digitou.':'A nota não cobrou. Se cobraram à parte, digita aqui.'}</span></span><input data-c="taxa" inputmode="decimal" aria-label="Taxa de serviço em porcento" style="width:90px;text-align:right" value="${esc(String(+(+b.service).toFixed(2)).replace('.',','))}"></div>
+  ${r.tax?`<div class="row"><span class="grow">Itens</span><span class="val">${brl(r.base)}</span></div><div class="row"><span class="grow">Serviço</span><span class="val">${brl(r.tax)}</span></div>`:''}<div class="row"><b class="grow">Total</b><span class="val" style="font-size:22px">${brl(r.total)}</span></div>
   <label style="margin-bottom:0"><span>Quem pagou a conta</span><select data-c="pagou">${people().map(p=>`<option value="${p.id}" ${p.id===(S.billPaid||mine())?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label></div>
   <div class="acts"><button data-a="editacomanda">Editar itens</button><button data-a="cancelacomanda">Cancelar</button></div>
   <div class="dock"><div><button class="main" data-a="fechacomanda" style="margin:0">Fechar a comanda</button></div></div>`;
+}
+
+/* ---------- vaquinha ---------- */
+// Separada das dividas: e um caixa que alguem guarda. Pagamento so conta depois que essa pessoa confirma.
+const ym=()=>today().slice(0,7);
+const nextM=(m,n)=>{const[a,b]=m.split('-').map(Number),t=a*12+b-1+n;return`${Math.floor(t/12)}-${String(t%12+1).padStart(2,'0')}`};
+const potMonths=p=>{if(p.kind==='unica')return['unica'];const l=[];for(let m=p.start;m<=ym()&&l.length<240;m=nextM(m,1))l.push(m);return l.length?l:[p.start]};
+const potIn=(p,id)=>Object.keys(p.who).includes(id)&&S.group.members[id];
+const potSince=(p,id)=>p.who[id]===true?p.start:p.who[id];
+const potDue=(p,id)=>potIn(p,id)?potMonths(p).filter(m=>(m==='unica'||m>=potSince(p,id)&&m<=ym())&&!p.pays?.[m]?.[id]):[];
+function potSum(p){
+  let got=0,out=0;for(const m in p.pays||{})for(const k in p.pays[m])if(p.pays[m][k].ok)got+=p.pays[m][k].c;
+  for(const k in p.outs||{})if(!p.outs[k].off)out+=p.outs[k].c;return{got,out,left:got-out};
+}
+const potPatch=(id,p)=>save(store.potPatch(S.gid,id,p));
+const mName=m=>m==='unica'?'Parte de cada um':month(m+'-01');
+function tVaca(){
+  const l=S.pots.filter(p=>p.status==='open').sort((a,b)=>a.ts-b.ts);
+  return`${l.length?'':`<div class="parade" style="margin-top:26px">${[12,0,11].map(i=>pal({face:i,hat:i===12?4:0})).join('')}</div><h2 style="text-align:center">Junta grana antes do rolê</h2><p class="dim" style="text-align:center">Todo mundo coloca um valor por mês ou de uma vez só. O app mostra quem já pagou e quanto tem em caixa.</p>`}
+  ${l.map(potCard).join('')}<div class="acts" style="margin-top:18px"><button class="${l.length?'':'main'}" data-a="novavaca">Criar vaquinha</button></div>`;
+}
+function potCard(p){
+  const ms=potMonths(p),m=ms.includes(S.potM[p.id])?S.potM[p.id]:ms.at(-1),k=ms.indexOf(m),t=potSum(p),me=mine(),keep=p.keeper===me,ids=people().map(x=>x.id).filter(i=>potIn(p,i)&&(m==='unica'||potSince(p,i)<=m)),pay=p.pays?.[m]||{},miss=ids.filter(i=>!pay[i]),wait=ids.filter(i=>pay[i]&&!pay[i].ok);
+  const outs=Object.entries(p.outs||{}).sort((a,b)=>b[1].ts-a[1].ts);
+  return`<section style="margin-top:20px"><div class="total" style="min-height:0;padding:18px 20px;display:block;margin:0"><div class="top" style="align-items:flex-start"><span class="grow">${esc(p.name)}<b>${brl(t.left)}</b><span class="small">em caixa, guardado ${keep?'contigo':'com '+esc(nm(p.keeper))}</span></span></div>${p.goal?`<div class="bar" role="img" aria-label="${Math.min(100,Math.round(t.got/p.goal*100))}% da meta"><i style="width:${Math.min(100,t.got/p.goal*100)}%"></i></div><span class="small">${brl(t.got)} juntados de ${brl(p.goal)}</span>`:''}</div>
+  <div class="top" style="margin-top:14px">${ms.length>1?`<button class="sq" data-a="mesvaca" data-v="${p.id}|${ms[k-1]||m}" ${k?'':'disabled style="opacity:.3"'} aria-label="Mês anterior">${BACK}</button>`:''}<b class="grow" style="text-align:center">${esc(mName(m))}: ${brl(p.each)}</b>${ms.length>1?`<button class="sq" data-a="mesvaca" data-v="${p.id}|${ms[k+1]||m}" ${k<ms.length-1?'':'disabled style="opacity:.3"'} aria-label="Próximo mês">${NEXT}</button>`:''}</div>
+  <div class="crew">${ids.map(i=>{const x=pay[i],c=col(i);return`<button class="pal" data-a="pagavaca" data-v="${p.id}|${m}|${i}" aria-pressed="${!!x?.ok}" style="--c:${c[1]};--i:${c[2]}">${pal(x&&!x.ok?{...mem1(i),mood:'susto'}:mem1(i),!!x)}${i===me?'Tu':esc(nm(i))}<small>${x?(x.ok?'pagou':'a confirmar'):'falta'}</small></button>`}).join('')}</div>
+  ${keep&&wait.length?`<div class="card hot" style="margin-top:12px"><b>${wait.length>1?`${wait.length} pessoas dizem que pagaram`:`${esc(nm(wait[0]))} diz que pagou`}</b><p class="small">Toca em cada bicho para confirmar o que caiu na tua conta.</p></div>`:''}
+  <div class="acts">${!pay[me]&&ids.includes(me)?`<button class="main" data-a="pagavaca" data-v="${p.id}|${m}|${me}">Já paguei a minha</button>`:''}${miss.some(i=>i!==me)?`<button data-a="cobravaca" data-v="${p.id}|${m}">Cobrar quem falta</button>`:''}<button data-a="gastavaca" data-v="${p.id}">Usar o dinheiro</button></div>
+  ${outs.length?`<h2>O que saiu do caixa</h2>${outs.map(([id,o])=>`<button class="row" data-a="tiravaca" data-v="${p.id}|${id}" ${o.off?'disabled':''}><span class="ic" style="background:var(--card)">${icon(o.desc)}</span><span class="grow"><b style="${o.off?'text-decoration:line-through':''}">${esc(o.desc)}</b><br><span class="dim small">${dm(o.date)}, ${esc(who(o.by))} lançou${o.off?`. Cancelado: ${esc(o.off)}`:''}</span></span><span class="val">${brl(o.c)}</span></button>`).join('')}`:''}
+  <button class="link" data-a="editavaca" data-v="${p.id}">Ajustar a vaquinha</button></section>`;
+}
+function potForm(p){
+  open(`<form data-f="vaca"><h1>${p?'Ajustar vaquinha':'Nova vaquinha'}</h1><input type="hidden" name="id" value="${p?.id||''}">
+  <label><span>Para quê</span><input name="n" required maxlength="40" value="${esc(p?.name)}" placeholder="Praia de fevereiro"></label>
+  ${p?'':`<label><span>Como junta</span><select name="kind"><option value="mes">Todo mês</option><option value="unica">Uma vez só</option></select></label>`}
+  <label><span>Quanto cada um coloca</span><input name="each" required inputmode="decimal" placeholder="50,00" value="${p?plain(p.each):''}"></label>
+  <label><span>Meta, se tiver</span><input name="goal" inputmode="decimal" placeholder="2.000,00" value="${p?.goal?plain(p.goal):''}"></label>
+  <label><span>Quem guarda o dinheiro</span><select name="keeper">${people().map(x=>`<option value="${x.id}" ${x.id===(p?.keeper||mine())?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+  <h2>Quem participa</h2><div class="crew">${people().map(x=>{const on=p?!!potIn(p,x.id):true;return`<button type="button" class="pal" data-a="navaca" data-v="${x.id}" aria-pressed="${on}" style="--c:${col(x.id)[1]};--i:${col(x.id)[2]}">${pal(x,on)}${esc(x.name)}</button>`}).join('')}</div>
+  <p class="small dim">O app só anota. O dinheiro vai por Pix para quem guarda, que confirma cada pagamento.</p>
+  <div class="acts"><button type="button" data-a="fechar">Cancelar</button><button class="main">${p?'Salvar':'Criar vaquinha'}</button></div>${p?`<button type="button" class="link neg" data-a="fimvaca" data-v="${p.id}">Encerrar esta vaquinha</button>`:''}</form>`);
 }
 
 /* ---------- resumo do role ---------- */
@@ -735,18 +800,34 @@ const patch=p=>save(store.patch(S.gid,p));
 const A={
   tema(){const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('rachadores:tema',t)}catch{}render()},
   home(){location.hash=''},abrir(v){S.tab='gastos';location.hash='g='+v},tab(v){S.tab=v;render();scrollTo(0,0)},novo(){form()},ver:view,editar(v){form(find(v))},fechar(){dlg.close()},sim(){const f=sure.fn;dlg.close();f()},
+  verhist(){if(dlg.open)dlg.close();S.tab='hist';render();scrollTo(0,0)},
+  novavaca(){potForm()},editavaca(v){potForm(S.pots.find(p=>p.id===v))},
+  navaca(v){const b=dlg.querySelector(`[data-a=navaca][data-v="${v}"]`),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('svg').outerHTML=pal(mem1(v),on);b.classList.toggle('pop',on)},
+  mesvaca(v){const[p,m]=v.split('|');S.potM[p]=m;render()},
+  pagavaca(v){
+    const[id,m,who1]=v.split('|'),p=S.pots.find(p=>p.id===id),x=p.pays?.[m]?.[who1],keep=p.keeper===mine(),k=`pays.${m}.${who1}`,t=m==='unica'?'':` de ${month(m+'-01').toLowerCase()}`;
+    if(!x){if(!keep&&who1!==mine())return toast(`Só ${nm(who1)} ou ${nm(p.keeper)} pode marcar isso.`);return sure(who1===mine()?'Já pagou a tua parte?':`${nm(who1)} já pagou?`,`${brl(p.each)}${t}${keep?'':`. ${nm(p.keeper)} precisa confirmar que recebeu`}.`,'Sim, pago',()=>potPatch(id,{[k]:{c:p.each,ts:Date.now(),by:mine(),ok:keep}}))}
+    if(!x.ok&&keep)return sure(`Recebeu de ${nm(who1)}?`,`${brl(x.c)}${t}.`,'Sim, recebi',()=>potPatch(id,{[`${k}.ok`]:true}));
+    if(keep||!x.ok&&who1===mine())return sure('Desfazer pagamento?',`${brl(x.c)}${t} volta a ficar em aberto.`,'Desfazer',()=>potPatch(id,{[k]:null}));
+    toast(x.ok?`${nm(who1)} já pagou ${brl(x.c)}.`:`Esperando ${nm(p.keeper)} confirmar.`);
+  },
+  cobravaca(v){const[id,m]=v.split('|'),p=S.pots.find(p=>p.id===id),l=people().filter(x=>potIn(p,x.id)&&(m==='unica'||potSince(p,x.id)<=m)&&!p.pays?.[m]?.[x.id]&&x.id!==mine());wa(`Oi, turma! Na vaquinha ${p.name}${m==='unica'?'':` de ${month(m+'-01').toLowerCase()}`} falta ${brl(p.each)} de ${l.map(x=>x.name).join(', ')}. É só mandar o Pix para ${p.keeper===mine()?'mim':nm(p.keeper)}.`+(online?` Marca aqui quando pagar: ${link()}`:''))},
+  gastavaca(v){const p=S.pots.find(p=>p.id===v);open(`<form data-f="saida"><h1>Usar o dinheiro</h1><p>Tem ${brl(potSum(p).left)} em caixa.</p><input type="hidden" name="id" value="${v}"><label><span>Com o quê</span><input name="n" required maxlength="60" placeholder="Reserva da casa"></label><label><span>Valor</span><input name="val" required inputmode="decimal" placeholder="0,00"></label><div class="acts"><button type="button" data-a="fechar">Cancelar</button><button class="main">Tirar do caixa</button></div></form>`)},
+  tiravaca(v){const[p,o]=v.split('|');reason('Cancelar esta saída','O valor volta para o caixa.','Cancelar saída',w=>potPatch(p,{[`outs.${o}.off`]:w}))},
+  fimvaca(v){const p=S.pots.find(p=>p.id===v),t=potSum(p);sure('Encerrar a vaquinha?',t.left>0?`Ainda tem ${brl(t.left)} em caixa com ${nm(p.keeper)}. Combinem o que fazer com ele antes.`:'Ela sai da lista de todo mundo.','Encerrar',()=>potPatch(v,{status:'closed'}))},
   sou(v){setMe(v);render()},trocar(){dlg.close();setMe();render();scrollTo(0,0)},modo(v){F.mode=v;splitUI()},
   racha(v){const o=F.mode==='casal'?F.u:F.on;o[v]=!o[v];calc()},
   apagar(v){const i=find(v);reason(i.type==='payment'?'Desfazer acerto':'Apagar gasto','Sai dos saldos, mas fica no histórico e dá para recuperar.',i.type==='payment'?'Desfazer':'Apagar',w=>write(v,{...find(v),deleted:true},'apagou',w))},
   recuperar(v){reason('Recuperar','Volta a contar nos saldos.','Recuperar',w=>write(v,{...find(v),deleted:false},'voltou',w))},
   versao(v){const[id,n]=v.split('|'),o=JSON.parse(find(id).log[n].old);reason('Voltar versão',`Volta para ${o.desc}, ${brl(o.cents)}.`,'Voltar',w=>write(id,o,'reverteu',w))},
   negar(v){reason('Cancelar pagamento','A dívida continua aberta.','Cancelar pagamento',w=>write(v,{...find(v),deleted:true},'apagou',w))},
+  reage(v){const[i,m]=v.split('|'),me=mine();patch({[`reacts.${i}.${me}`]:S.group.reacts?.[i]?.[me]===m?null:m});if(dlg.open)dlg.close()},
   confirmar(v){write(v,{...find(v),pending:false},'confirmou','Recebimento confirmado')},
   pagar(v){const[f,t,c]=v.split('|'),id=uid(20),got=isMe(t);
     ask(got?'Já recebeu?':'Já foi pago?',plain(+c),x=>{const n=toCents(x);if(!(n>0&&n<=+c)){toast(`Digita um valor até ${brl(+c)}.`);return false}
       write(id,{type:'payment',desc:'Acerto',cur:'BRL',amount:n,rate:1,cents:n,paid:{[f]:n},split:{[t]:n},date:today(),pending:!got},'criou')},
     {label:'Valor em reais',dec:true,max:16,btn:got?'Recebi':'Foi pago',txt:`${who(f)} ${cp(f)?'pagaram':'pagou'} ${to(t)}. O app só registra, o dinheiro vai pelo banco.${got?'':` Só vale depois que ${nm(t)} confirmar.`}`})},
-  cobrar(v){const[f,t,c]=v.split('|');wa(`Oi, ${nm(f)}! No grupo ${S.group.name} ficou ${brl(+c)} para ${cp(f)?'vocês pagarem':'tu pagar'} ${isMe(t)?(cp(t)?'para a gente':'para mim'):'direto para '+nm(t)}.`+(online?` Dá para conferir aqui: ${link()}`:''))},
+  cobrar(v){const[f,t,c]=v.split('|');wa(`Oi, ${nm(f)}! No grupo ${S.group.name} ficou ${brl(+c)} para ${cp(f)?'vocês pagarem':'tu pagar'} ${isMe(t)?(cp(t)?'para a gente':'para mim'):'direto para '+nm(t)}${cp(t)?', no total, um Pix só para qualquer um dos dois':''}.`+(online?` Dá para conferir aqui: ${link()}`:''))},
   convidar(){if(!online)return toast('No modo teste o link não funciona em outros aparelhos.');wa(`Entra no grupo ${S.group.name} para a gente rachar os gastos: ${link()}`)},
   async copiar(){if(!online)return toast('No modo teste o link não funciona em outros aparelhos.');try{await navigator.clipboard.writeText(link());toast('Link copiado.')}catch{ask('Copia o link',link(),()=>{},{label:'Link',max:500,btn:'Pronto'})}},
   perso(v){
@@ -756,7 +837,7 @@ const A={
   criar(){open(`<form data-f="criar"><h1>Criar grupo</h1><p class="dim small">Depois é só mandar o link. Cada um faz o próprio perfil.</p><label><span>Nome do grupo</span><input name="g" required maxlength="60" placeholder="Praia"></label><div class="acts"><button type="button" data-a="fechar">Cancelar</button><button class="main">Criar</button></div></form>`)},
   link(){open(`<form data-f="entrar"><h1>Entrar num grupo</h1><label><span>Cola o link que te mandaram</span><input name="l" required></label><div class="acts"><button type="button" data-a="fechar">Cancelar</button><button class="main">Entrar</button></div></form>`)},
   config(){open(`<h1>Configurações</h1><label class="card top"><span class="grow" style="margin:0;color:var(--txt);font-size:17px"><b>Simplificar dívidas</b><br><span class="dim small">Se tu deve ao Herick e ele deve à Bianca, tu paga direto a Bianca. Vale para o grupo todo.</span></span><input type="checkbox" data-c="simp" ${S.group.simplify!==false?'checked':''}></label>
-    <div class="wear" style="gap:8px;margin-top:12px"><button data-a="nomegrupo">Mudar nome do grupo</button><button data-a="csv">Baixar planilha</button><button data-a="trocar">Não sou ${esc(nm(mine()))}, trocar perfil</button>${S.group.closed?'<button data-a="reabrir">Reabrir o rolê</button>':'<button data-a="encerrar">Encerrar o rolê</button>'}</div><div class="acts"><button class="main" data-a="fechar">Pronto</button></div>`)},
+    <div class="wear" style="gap:8px;margin-top:12px"><button data-a="verhist">Ver o histórico</button><button data-a="nomegrupo">Mudar nome do grupo</button><button data-a="csv">Baixar planilha</button><button data-a="trocar">Não sou ${esc(nm(mine()))}, trocar perfil</button>${S.group.closed?'<button data-a="reabrir">Reabrir o rolê</button>':'<button data-a="encerrar">Encerrar o rolê</button>'}</div><div class="acts"><button class="main" data-a="fechar">Pronto</button></div>`)},
   sexo(v){P.sexo=v;const f=document.querySelector('[data-f=perfil]');f.querySelectorAll('[data-a=sexo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));f.querySelectorAll('.pal').forEach(b=>b.querySelector('svg').outerHTML=pal({face:+b.dataset.v,sexo:v},!b.disabled))},
   perso(v){
     if(W){W.m.face=+v;if(mod(W.m.cor,CREW.length)===W.f0)W.m.cor=freeCor(+v);return closet()}
@@ -769,6 +850,8 @@ const A={
   bicho(){dlg.innerHTML=`<h1>Trocar o bicho</h1>${couples().some(c=>c.a===W.id||c.b===W.id)?'<p class="dim small">Como é casal, muda nos dois.</p>':''}${chooser(W.m.face)}<div class="acts"><button data-a="voltaroupa">Voltar</button></div>`;dlg.scrollTop=0},
   voltaroupa(){closet()},
   vestir(){const p={},c=couples().find(c=>c.a===W.id||c.b===W.id);for(const k of lookKeys)if(W.m[k]!==undefined)p[`members.${W.id}.${k}`]=W.m[k];if(c&&W.m.face!==face(W.id))p[`members.${c.a===W.id?c.b:c.a}.face`]=W.m.face;dlg.close();patch(p)},
+  acertar(v){const[f,t,c]=v.split('|'),x={from:f,to:t};if(S.items.some(i=>same(i,x)))return toast('Esse pagamento está esperando confirmação.');
+    open(`<h1>${esc(who(f))}${tagC(f)} ${cp(f)?'devem':'deve'} ${brl(+c)} ${esc(to(t))}${tagC(t)}</h1>${cp(f)||cp(t)?`<p class="dim">É ${brl(+c)} no total, não para cada. ${cp(t)?'Pode mandar o Pix para qualquer um dos dois.':'Qualquer um dos dois pode pagar.'}</p>`:''}<div class="wear" style="gap:8px;margin-top:14px">${isMe(f)?`<button class="main" data-a="pagar" data-v="${v}">Já paguei</button>`:`<button class="main" data-a="cobrar" data-v="${v}">Cobrar no WhatsApp</button><button data-a="pagar" data-v="${v}">Já recebi</button>`}<button data-a="fechar">Voltar</button></div>`)},
   cobrartodos(v){const l=debts().filter(x=>x.to===v);wa(`Oi, turma! No grupo ${S.group.name} ficou assim: ${l.map(x=>`${nm(x.from)} ${brl(x.cents)}`).join(', ')}. É para pagar ${cp(v)?nm(v):'para mim'}.`+(online?` Dá para conferir aqui: ${link()}`:''))},
   encerrar(){sure('Encerrar o rolê?','Trava os gastos de todo mundo. Os acertos continuam, e dá para reabrir nas configurações.','Encerrar',()=>{S.tab='gastos';patch({closed:{ts:Date.now(),by:mine()}});scrollTo(0,0);A.resumo()})},
   reabrir(){dlg.close();patch({closed:null})},
@@ -823,10 +906,18 @@ const forms={
   comanda(d){
     const items={};let bad=false;B.items.forEach((i,o)=>{if(!(i.n||'').trim()&&!i.v)return;const c=toCents(i.v||''),q=Math.round(num(i.q??1));if(!(c>0)||!(q>=1&&q<=99)||!(i.n||'').trim())bad=true;else items[i.id||'i'+uid(8)]={n:i.n.trim(),q,c,o}});
     if(bad)return toast('Tem item sem nome, valor ou quantidade certa.');if(!Object.keys(items).length)return toast('Coloca pelo menos um item.');if(Object.keys(items).length>100)return toast('No máximo 100 itens por comanda.');
-    const id=B.id,ed=B.edit;dlg.close();
+    const id=B.id,ed=B.edit,bs=Object.values(items).reduce((a,i)=>a+i.c,0),tx=B.tax&&B.tax<bs*.3?B.tax/bs*100:0;dlg.close();
     if(ed){const b=bill(),p={name:d.n.trim()};for(const k in b.items)if(!items[k]){p[`items.${k}`]=null;p[`takes.${k}`]=null}for(const k in items){p[`items.${k}`]=items[k];for(const m in b.takes?.[k]||{})if(b.takes[k][m].q>items[k].q)p[`takes.${k}.${m}.q`]=items[k].q}billPatch(p)}
-    else{S.bill=id;S.as=null;S.billPaid=null;save(store.bill(S.gid,id,{name:d.n.trim(),date:today(),by:mine(),items,takes:{},service:10,status:'open',ts:Date.now()}));scrollTo(0,0)}
+    else{S.bill=id;S.as=null;S.billPaid=null;save(store.bill(S.gid,id,{name:d.n.trim(),date:today(),by:mine(),items,takes:{},service:tx,status:'open',ts:Date.now()}));scrollTo(0,0)}
   },
+  vaca(d){
+    const each=toCents(d.each),goal=d.goal?toCents(d.goal):0,on=[...dlg.querySelectorAll('[data-a=navaca][aria-pressed=true]')].map(b=>b.dataset.v);
+    if(!(each>0&&each<1e9)||!(goal>=0&&goal<1e10))return toast('Confere os valores.');if(!on.length)return toast('Marca quem participa.');
+    dlg.close();const old=S.pots.find(p=>p.id===d.id);
+    if(!old)return save(store.pot(S.gid,uid(20),{name:d.n.trim(),kind:d.kind,start:ym(),each,goal,keeper:d.keeper,who:Object.fromEntries(on.map(i=>[i,true])),pays:{},outs:{},status:'open',by:mine(),ts:Date.now()}));
+    const p={name:d.n.trim(),each,goal,keeper:d.keeper};for(const i in old.who)if(!on.includes(i))p[`who.${i}`]=null;for(const i of on)if(!old.who[i])p[`who.${i}`]=ym();potPatch(d.id,p);
+  },
+  saida(d){const c=toCents(d.val),p=S.pots.find(p=>p.id===d.id),l=potSum(p).left;if(!(c>0))return toast('Confere o valor.');if(c>l)return toast(`Só tem ${brl(l)} em caixa.`);dlg.close();potPatch(d.id,{[`outs.${uid(8)}`]:{desc:d.n.trim(),c,date:today(),by:mine(),ts:Date.now()}})},
   ask(d){if(ask.fn(d.n.trim())!==false)dlg.close()},
   gasto(d){
     const r=calc();if(r.err)return $('#sum').scrollIntoView({block:'center'});
@@ -857,7 +948,7 @@ document.addEventListener('change',e=>{
 function route(){
   stop();stop=()=>{};if(dlg.open)dlg.close();
   const m=location.hash.match(/^#g=([a-z0-9]{20,})$/);
-  Object.assign(S,{gid:m?.[1]||null,group:undefined,items:null,bills:[],bill:null,as:null,err:''});P={n:'',face:null,sexo:null};render();scrollTo(0,0);
+  Object.assign(S,{gid:m?.[1]||null,group:undefined,items:null,bills:[],pots:[],potM:{},bill:null,as:null,err:''});P={n:'',face:null,sexo:null};render();scrollTo(0,0);
   if(S.gid)stop=store.watch(S.gid,d=>{
     Object.assign(S,d);const a=document.activeElement;
     if(app.contains(a)&&a.matches('input:not([type=checkbox]),select')&&(a.value||a.matches('select'))){a.addEventListener('blur',()=>setTimeout(render,200),{once:true});return}

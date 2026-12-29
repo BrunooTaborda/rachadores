@@ -28,6 +28,23 @@ service cloud.firestore {
         allow update: if okBill() && resource.data.status == 'open';
       }
 
+      // Vaquinha: caixa em comum, com o que entrou e o que saiu.
+      match /pots/{id} {
+        function okPot() {
+          let d = request.resource.data;
+          return d.name is string && d.name.size() <= 60
+            && d.each is int && d.each > 0
+            && d.keeper is string
+            && d.who is map && d.who.size() <= 50
+            && d.pays is map && d.outs is map
+            && d.status in ['open', 'closed'];
+        }
+        allow read: if gid.size() >= 20;
+        allow delete: if false;
+        allow create: if exists(/databases/$(database)/documents/groups/$(gid)) && okPot();
+        allow update: if okPot() && resource.data.status == 'open';
+      }
+
       match /items/{id} {
         function valid() {
           let d = request.resource.data;
