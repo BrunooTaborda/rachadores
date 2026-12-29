@@ -1,6 +1,6 @@
 # Rachadores
 
-Site para dividir gastos com amigos, sem limite de lançamentos. A página fica no GitHub Pages e os dados no Firestore (Firebase).
+Site para dividir gastos com amigos, sem limite de lançamentos. A página fica no Cloudflare Pages e os dados no Firestore (Firebase).
 
 ## Ligar o banco
 
@@ -12,9 +12,13 @@ Site para dividir gastos com amigos, sem limite de lançamentos. A página fica 
 
 A `apiKey` do Firebase para a Web não é senha e pode ficar pública. O que protege os dados são as regras e o código do link do grupo.
 
+## Avisos no celular
+
+O código em `avisos/worker.js` roda em um Worker gratuito do Cloudflare, com um KV ligado no nome `CHAVES`. A chave que assina os avisos nasce dentro do KV e não passa por este repositório. O endereço do Worker vai em `avisosUrl`, no `config.js`.
+
 ## Hospedar
 
-Em Settings > Pages, escolha Deploy from a branch, `main`, `/ (root)`.
+O site fica no Cloudflare Pages (projeto `rachadores-app`), enviado direto pelo painel: `index.html`, `config.js`, `sw.js`, `manifest.json` e `icon.png`.
 
 ## Cuidados
 

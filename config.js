@@ -7,3 +7,6 @@ const firebaseConfig = {
   messagingSenderId: "212069487097",
   appId: "1:212069487097:web:ea7a1ddca72b544c292d28"
 };
+
+// Servidor de avisos no Cloudflare (codigo em avisos/worker.js). Vazio = sem avisos.
+const avisosUrl = 'https://rachadores-avisos.rachadores.workers.dev';

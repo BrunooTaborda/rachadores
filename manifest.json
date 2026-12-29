@@ -1,0 +1,9 @@
+{
+  "name": "Rachadores",
+  "short_name": "Rachadores",
+  "lang": "pt-BR",
+  "display": "standalone",
+  "background_color": "#1e1628",
+  "theme_color": "#1e1628",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
