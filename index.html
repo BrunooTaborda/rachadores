@@ -227,13 +227,17 @@ function share(cents,w){
 }
 const live=()=>S.items.filter(i=>!i.deleted&&!i.pending);
 // Saldo de um lancamento por conta. Em gasto por casal, o que um dos dois pagou conta para o casal.
+// Casal desfeito: o que estava na conta dos dois volta metade para cada um.
+function parts(o){
+  const n={};for(const k in o){const c=S.group.couples?.[k],l=c?.off?share(o[k],{[c.a]:1,[c.b]:1}):{[k]:o[k]};for(const p in l)n[p]=(n[p]||0)+l[p]}return n;
+}
 function net(i){
-  const n={},add=(k,v)=>n[k]=(n[k]||0)+v;
-  for(const p in i.paid){
-    const c=i.type==='expense'&&i.mode==='casal'?Object.keys(i.split).find(k=>{const q=S.group.couples?.[k];return q&&(q.a===p||q.b===p)}):null;
-    add(c||p,i.paid[p]);
+  const n={},add=(k,v)=>n[k]=(n[k]||0)+v,paid=parts(i.paid),split=parts(i.split);
+  for(const p in paid){
+    const c=i.type==='expense'&&i.mode==='casal'?Object.keys(split).find(k=>{const q=S.group.couples?.[k];return q&&(q.a===p||q.b===p)}):null;
+    add(c||p,paid[p]);
   }
-  for(const k in i.split)add(k,-i.split[k]);
+  for(const k in split)add(k,-split[k]);
   return n;
 }
 function balances(items){const b={};for(const i of items){const n=net(i);for(const k in n)b[k]=(b[k]||0)+n[k]}return b}
@@ -490,7 +494,7 @@ function view(id){
   open(`<h1>${esc(pay?'Acerto':i.desc)}</h1><p><b>${brl(i.cents)}</b>${i.cur!=='BRL'?` <span class="dim">(${esc(money(i.amount,i.cur))} a ${esc(String(+i.rate.toPrecision(6)).replace('.',','))})</span>`:''}<br><span class="dim">${dm(i.date)}, ${esc(payer(i))}</span></p>
   ${i.deleted?'<div class="note">Este lançamento foi apagado e não conta nos saldos.</div>':i.pending?'<div class="note">Esperando quem recebe confirmar.</div>':''}
   ${pay||i.deleted?'':`<div class="moods">${MOODS.map(([k,t])=>`<button data-a="reage" data-v="${id}|${k}" aria-pressed="${S.group.reacts?.[id]?.[mine()]===k}" style="--c:${col(mine())[1]};--i:${col(mine())[2]}">${pal({...mem1(mine()),mood:k})}${t}</button>`).join('')}</div>${reacts(id).length?`<p class="small dim">${reacts(id).map(([p,m])=>`${esc(who(p))}: ${MOODS.find(x=>x[0]===m)[1]}`).join(', ')}</p>`:''}`}
-  <h2>${pay?'Quem recebeu':'Parte de cada um'}</h2>${Object.keys(i.split).map(k=>`<div class="row">${av(k)}<b class="grow">${esc(who(k))}</b><span class="val">${brl(i.split[k])}</span></div>`).join('')}
+  <h2>${pay?'Quem recebeu':'Parte de cada um'}</h2>${Object.entries(pay?i.split:parts(i.split)).map(([k,v])=>`<div class="row">${av(k)}<b class="grow">${esc(who(k))}${tagC(k)}</b><span class="val">${brl(v)}</span></div>`).join('')}
   ${Object.keys(i.paid).length>1?`<h2>Quem pagou</h2>${Object.keys(i.paid).map(k=>`<div class="row">${av(k)}<b class="grow">${esc(who(k))}</b><span class="val">${brl(i.paid[k])}</span></div>`).join('')}`:''}
   <div class="acts">${i.deleted&&!pay&&S.group.closed?'':i.deleted?`<button class="main" data-a="recuperar" data-v="${id}">Recuperar</button>`:`${pay||S.group.closed?'':`<button class="main" data-a="editar" data-v="${id}">Editar</button>`}${!pay&&S.group.closed?'':`<button data-a="apagar" data-v="${id}">${pay?'Desfazer acerto':'Apagar'}</button>`}`}<button data-a="fechar">Fechar</button></div>
   <h2>Histórico</h2>${[...(i.log||[])].reverse().map((e,n)=>`<div class="log"><b>${esc(who(e.by))}</b> ${ACT[e.act]||''} <span class="dim small">${when(e.ts)}</span>${e.why?`<br>Motivo: ${esc(e.why)}`:''}${(e.diff||[]).map(d=>`<br><span class="small dim">${esc(d)}</span>`).join('')}${e.act==='mudou'&&e.old&&!i.deleted&&!S.group.closed?`<br><button class="link" style="padding-left:0" data-a="versao" data-v="${id}|${i.log.length-1-n}">Voltar para antes desta mudança</button>`:''}</div>`).join('')}`);
@@ -502,6 +506,8 @@ const MODES=[['igual','Pessoas'],['casal','Casais'],['cotas','Cotas'],['valor','
 const open=h=>{F=null;W=null;B=null;if(dlg.open)dlg.close();dlg.innerHTML=h;dlg.showModal();dlg.scrollTop=0};
 function form(it){
   const ps=people();
+  // Gasto por casal que ja foi desfeito abre como divisao por pessoa.
+  if(it?.mode==='casal'&&Object.keys(it.split).some(k=>cp(k)?.off))it={...it,mode:'igual',split:parts(it.split)};
   open('');F={id:it?.id||uid(20),old:it,logn:it?.log.length||0,mode:it?.mode||'igual',on:{},u:{},v:{cotas:{},valor:{},pct:{}},paid:{...it?.paidInput},rate:it?.rate||1,cents:it?.cents||0,cur:it?.cur||'BRL'};
   for(const p of ps)F.on[p.id]=it&&it.mode!=='casal'?!!it.split[p.id]:true;
   const paired=new Set(couples().flatMap(c=>[c.a,c.b]));
