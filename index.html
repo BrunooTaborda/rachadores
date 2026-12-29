@@ -40,8 +40,8 @@ label{display:block;margin:14px 0}label>span:first-child{display:block;font-size
 .val{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
 .ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none}.ic svg{width:24px;height:24px}
 .av{border-radius:50%;flex:none;display:block;width:46px;height:46px;overflow:hidden}.av svg{display:block;width:100%;height:100%;min-width:0}
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:20px 0}.donut{position:relative;width:160px;height:160px;flex:none}.donut>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}
-.leg{flex:1 1 150px;display:grid;gap:8px}.leg .row{padding:0;gap:10px;line-height:1.2}.leg .av{width:42px;height:42px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:20px 0}.donut{position:relative;width:140px;height:140px;flex:none}.donut>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}
+.leg{flex:1 1 180px;display:grid;gap:8px}.leg .row{padding:0;gap:10px;line-height:1.2}.leg .av{width:42px;height:42px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acts button{flex:1}
 .note{background:var(--yel);color:#3b1a55;border-radius:18px;padding:10px 16px;margin:0 0 16px;font-size:15px}
 .dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:10px 18px calc(12px + env(safe-area-inset-bottom))}.dock>div{max-width:564px;margin:auto}
@@ -54,6 +54,7 @@ dialog{width:min(560px,100%);max-width:100%;max-height:100dvh;margin:auto;backgr
 .pal{position:relative;border-radius:22px;padding:8px 4px 10px;text-align:center;font-weight:600;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);overflow-wrap:anywhere;min-width:0}
 .pal svg{width:78px;height:86px;transition:transform .2s,opacity .2s}.pal .duo{display:flex}.pal .duo svg{width:60px;height:70px;margin:0 -7px}
 .pal[aria-pressed=false] svg{transform:scale(.8);opacity:.55}.pal[aria-pressed=true]{background:var(--c);color:var(--i)}
+.pal:disabled{cursor:default;opacity:.6}.person .acts{margin-top:10px}.person button{padding:8px 12px;min-height:44px;font-size:15px}
 .pal small{font-weight:500;font-size:14px;min-height:18px}.pal input{background:var(--bg);color:var(--txt);min-height:44px;padding:6px;text-align:center;border-radius:14px;width:calc(100% - 8px)}
 .pal.pop svg{animation:pop .5s}@keyframes pop{30%{transform:translateY(-16px) scale(1.08,1.08)}60%{transform:translateY(0) scale(1.12,.86)}100%{transform:none}}
 .parade{display:flex;justify-content:center;margin:14px 0 4px}.parade svg{width:19%;max-width:84px;animation:pop .6s backwards}
@@ -83,43 +84,45 @@ function toast(t){const e=$('#toast');(dlg.open?dlg:document.body).append(e);e.t
 
 /* ---------- bonequinhos ---------- */
 const CREW=[
- ['Pizza','#d9126f','#fff'],['Coco gelado','#1a74b5','#fff'],['Cuia','#fbc02d','#3b1a55'],['Moeda','#7a44a3','#fff'],
- ['Espetinho','#17805a','#fff'],['Cooler','#f28c28','#2c1540'],['Boia','#5cc4c0','#2c1540'],['Notinha','#b5392c','#fff']];
-const K='#2c1540';
-const BODY=[
- // pizza
- '<path d="M50 90 16 28q34-20 68 0Z" fill="#ffd36b"/><path d="M12 30q38-24 76 0l-4-11Q50-1 16 19Z" fill="#c9772f"/><circle cx="33" cy="35" r="5.500" fill="#d8432f"/><circle cx="66" cy="34" r="5.500" fill="#d8432f"/><circle cx="50" cy="77" r="4.500" fill="#d8432f"/>',
- // coco
- '<path d="M62 24 74 2l9 3" fill="none" stroke="#f2508f" stroke-width="5" stroke-linecap="round"/><path d="M14 52c0-22 14-34 36-34s36 12 36 34-14 38-36 38-36-16-36-38Z" fill="#4db35e"/><ellipse cx="50" cy="24" rx="24" ry="8" fill="#fbf7ea"/>',
- // cuia
- '<path d="M66 26 80 4" stroke="#c4c9d1" stroke-width="5" stroke-linecap="round"/><path d="M26 26h48c-4 14 12 22 12 40 0 16-16 25-36 25s-36-9-36-25c0-18 16-26 12-40Z" fill="#8a4b2a"/><path d="M25 26q25-18 50 0Z" fill="#6fae3f"/><rect x="22" y="23" width="56" height="8" rx="4" fill="#d9dde3"/>',
- // moeda
- '<circle cx="50" cy="52" r="38" fill="#d9901a"/><circle cx="50" cy="50" r="36" fill="#ffd04a"/><circle cx="50" cy="50" r="29" fill="none" stroke="#d9901a" stroke-width="3" stroke-dasharray="5 5"/>',
- // espetinho
- '<path d="M50 2v96" stroke="#d9b27a" stroke-width="5" stroke-linecap="round"/><rect x="27" y="12" width="46" height="18" rx="9" fill="#e0483a"/><rect x="21" y="32" width="58" height="36" rx="14" fill="#a5552f"/><rect x="29" y="70" width="42" height="18" rx="9" fill="#f2c14b"/>',
- // cooler
- '<path d="M24 26V12h52v14" fill="none" stroke="#e8edf2" stroke-width="6" stroke-linejoin="round"/><rect x="14" y="34" width="72" height="55" rx="9" fill="#2f86c9"/><rect x="10" y="22" width="80" height="17" rx="7" fill="#f4f7fa"/>',
- // boia
- '<circle cx="50" cy="51" r="39" fill="#fff"/><path d="M50 12a39 39 0 0 1 33.800 19.500L50 51ZM89 51a39 39 0 0 1-19.500 33.800L50 51ZM50 90a39 39 0 0 1-33.800-19.500L50 51ZM11 51a39 39 0 0 1 19.500-33.800L50 51Z" fill="#e8434f"/><circle cx="50" cy="51" r="25" fill="#ffe7c2"/>',
- // notinha
- '<path d="M20 10h60v78l-10-7-10 7-10-7-10 7-10-7-10 7Z" fill="#fff"/><path d="M30 21h40M30 29h24" stroke="#b9b2c2" stroke-width="4" stroke-linecap="round"/><path d="M30 72h16M60 72h10" stroke="#b9b2c2" stroke-width="4" stroke-linecap="round"/>'];
-const EYE=[50,50,56,47,46,57,46,46];
-// Cada boneco tem um corpo, um jeito de olhar e uma boca. Dormindo, fecha os olhos.
+ ['Capivara','#1a74b5','#fff','#a9703f','#c99463'],['Tucano','#fbc02d','#3b1a55','#2a2733','#fff'],['Onça','#7a44a3','#fff','#f5b53d','#fff1d2'],
+ ['Preguiça','#17805a','#fff','#b39a7c','#dcc7a6'],['Arara','#5cc4c0','#2c1540','#e23d42','#f7c531'],['Tatu','#3b4f9c','#fff','#d39c86','#f3cdbb'],
+ ['Mico-leão','#d9126f','#fff','#f08a24','#f9b45c'],['Jacaré','#f28c28','#2c1540','#4a9e4f','#c3e08a'],['Boto','#20758c','#fff','#f39bb8','#fdd3df'],['Coruja','#b5392c','#fff','#8a5a3c','#f0d3a8']];
+const K='#2b1a2e';
+// Bichos brasileiros. Cada um tem a sua cabeca; corpo, bracos e patas sao comuns.
+const HEAD=[
+ // capivara, com a laranja na cabeca
+ '<circle cx="30" cy="30" r="9" fill="#a9703f"/><circle cx="90" cy="30" r="9" fill="#a9703f"/><circle cx="30" cy="31" r="4.500" fill="#7d4d28"/><circle cx="90" cy="31" r="4.500" fill="#7d4d28"/><rect x="21" y="23" width="78" height="66" rx="29" fill="#a9703f"/><circle cx="60" cy="15" r="11.500" fill="#ff9a2e"/><path d="M60 6q8-7 15-2-5 7-15 2Z" fill="#4a9e4f"/><rect x="36" y="53" width="48" height="33" rx="15" fill="#7d4d28"/><ellipse cx="51" cy="62" rx="3.500" ry="4.500" fill="#2b1a2e"/><ellipse cx="69" cy="62" rx="3.500" ry="4.500" fill="#2b1a2e"/>',
+ // tucano
+ '<rect x="22" y="12" width="70" height="76" rx="34" fill="#2a2733"/><path d="M30 60c0-20 10-27 26-27s28 8 28 27-10 28-27 28-27-9-27-28Z" fill="#fff"/><circle cx="43" cy="44" r="12" fill="#3fa7e0"/><circle cx="72" cy="44" r="12" fill="#3fa7e0"/><path d="M42 60c2-10 18-13 38-10 20 3 32 13 32 27-14-6-30-5-46-4-16 0-26-3-24-13Z" fill="#ff9420"/><path d="M98 57c9 5 14 12 14 20-6-3-12-4-19-4Z" fill="#2b1a2e"/><path d="M44 64c18 4 40 0 64 8" stroke="#d96c0c" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ // onca
+ '<circle cx="29" cy="25" r="14" fill="#f5b53d"/><circle cx="91" cy="25" r="14" fill="#f5b53d"/><circle cx="29" cy="26" r="7" fill="#7a4a1e"/><circle cx="91" cy="26" r="7" fill="#7a4a1e"/><rect x="17" y="17" width="86" height="71" rx="34" fill="#f5b53d"/><g fill="none" stroke="#7a4a1e" stroke-width="4.500" stroke-linecap="round"><path d="M46 26q3 6-1 9M60 21v10M74 26q-3 6 1 9M23 44q6 0 8 5M97 44q-6 0-8 5M23 62q5-3 9 0M97 62q-5-3-9 0"/></g><ellipse cx="50" cy="69" rx="14" ry="12" fill="#fff1d2"/><ellipse cx="70" cy="69" rx="14" ry="12" fill="#fff1d2"/><path d="M52 57h16q0 9-8 10-8-1-8-10Z" fill="#c4476a"/>',
+ // preguica
+ '<rect x="18" y="14" width="84" height="74" rx="37" fill="#b39a7c"/><path d="M44 17q6-11 13-3 6-10 12-1" fill="none" stroke="#b39a7c" stroke-width="8" stroke-linecap="round"/><rect x="26" y="28" width="68" height="54" rx="27" fill="#f4e6cd"/><path d="M52 44c0 10-12 19-21 17-5-9 3-24 13-25 5 0 8 3 8 8ZM68 44c0 10 12 19 21 17 5-9-3-24-13-25-5 0-8 3-8 8Z" fill="#7a624a"/><ellipse cx="60" cy="59" rx="8" ry="5.500" fill="#2b1a2e"/>',
+ // arara
+ '<path d="M50 16Q44 2 56 5q3-8 9 0 12-3 5 11Z" fill="#2f78c8"/><rect x="20" y="13" width="80" height="75" rx="37" fill="#e23d42"/><ellipse cx="38" cy="50" rx="15" ry="18" fill="#fff"/><ellipse cx="82" cy="50" rx="15" ry="18" fill="#fff"/><path d="M28 60h14M30 65h12M92 60H78M90 65H78" stroke="#e23d42" stroke-width="2"/><path d="M42 53q2-16 18-16t18 16q0 14-10 20-3 11-8 11t-8-11q-10-6-10-20Z" fill="#f4ead6"/><path d="M50 69q10 6 20 0l-3 9q-3 8-7 8t-7-8Z" fill="#2b1a2e"/>',
+ // tatu
+ '<path d="M33 34 27 4q17 2 21 24ZM87 34l6-30Q76 6 72 28Z" fill="#d39c86"/><path d="M36 28l-3-16q8 4 9 15ZM84 28l3-16q-8 4-9 15Z" fill="#f3cdbb"/><rect x="20" y="21" width="80" height="67" rx="33" fill="#f3cdbb"/><path d="M20 53c0-22 16-35 40-35s40 13 40 35c-10-9-25-13-40-13s-30 4-40 13Z" fill="#a66d5c"/><path d="M31 37q29-14 58 0M40 27q20-8 40 0" fill="none" stroke="#d39c86" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="70" rx="16" ry="12" fill="#e3ab97"/><ellipse cx="60" cy="64" rx="7" ry="5" fill="#2b1a2e"/>',
+ // mico-leao-dourado
+ '<path d="M60 4l10 8 13-4 4 13 14 4-2 14 11 10-9 11 4 14-14 4-5 12-14-3-12 6-12-6-14 3-5-12-14-4 4-14-9-11 11-10-2-14 14-4 4-13 13 4Z" fill="#f08a24" stroke="#f08a24" stroke-width="6" stroke-linejoin="round"/><path d="M60 31c5-9 27-6 27 14 0 8-3 12-5 17-3 12-11 19-22 19s-19-7-22-19c-2-5-5-9-5-17 0-20 22-23 27-14Z" fill="#8c4a3a"/><ellipse cx="60" cy="67" rx="16" ry="11" fill="#d08a70"/><path d="M56 61v3M64 61v3" stroke="#2b1a2e" stroke-width="3.500" stroke-linecap="round"/>',
+ // jacare
+ '<circle cx="37" cy="24" r="16" fill="#4a9e4f"/><circle cx="83" cy="24" r="16" fill="#4a9e4f"/><circle cx="37" cy="24" r="10.500" fill="#fffbe0"/><circle cx="83" cy="24" r="10.500" fill="#fffbe0"/><path d="M26 32h68q4 12 10 24c6 16-8 32-44 32S10 72 16 56q6-12 10-24Z" fill="#4a9e4f"/><path d="M15 63c10 9 24 11 45 11s35-2 45-11c1 16-15 25-45 25S14 79 15 63Z" fill="#c3e08a"/><path d="M27 69l5 9 5-7ZM83 71l5 7 5-9ZM49 74l5 8 5-8ZM61 74l5 8 5-8Z" fill="#fff"/><ellipse cx="50" cy="48" rx="3.500" ry="4.500" fill="#2f6e36"/><ellipse cx="70" cy="48" rx="3.500" ry="4.500" fill="#2f6e36"/>',
+ // boto
+ '<path d="M50 22Q56 2 78 3q-8 9-4 21Z" fill="#dd7096"/><rect x="18" y="15" width="84" height="73" rx="36" fill="#f39bb8"/><rect x="33" y="55" width="54" height="29" rx="14.500" fill="#fdd3df"/><path d="M34 42q-6-1-8 3M86 42q6-1 8 3" stroke="#dd7096" stroke-width="3.500" fill="none" stroke-linecap="round"/>',
+ // coruja
+ '<path d="M22 44 19 9q16 1 26 13h30Q85 10 101 9l-3 35Z" fill="#8a5a3c" stroke="#8a5a3c" stroke-width="5" stroke-linejoin="round"/><rect x="18" y="18" width="84" height="70" rx="34" fill="#8a5a3c"/><circle cx="41" cy="48" r="21" fill="#f0d3a8"/><circle cx="79" cy="48" r="21" fill="#f0d3a8"/><circle cx="41" cy="48" r="13.500" fill="#fff"/><circle cx="79" cy="48" r="13.500" fill="#fff"/><path d="M52 57q8-7 16 0l-8 16Z" fill="#ff9f2e"/>'];
+// olhos [distancia do centro, altura, raio] e boca [altura, largura]
+const LOOK=[[19,46,5.5,75,9],[14.5,44,6,0,0],[18,47,6.5,71,8],[16,49,5,71,9],[21,47,5.5,0,0],[19,54,5.5,75,7],[14,47,6,71,8],[23,24,6.5,0,0],[23,48,5.5,68,14],[19,48,8.5,0,0]];
 function pal(i,awake=true){
-  i=((i|0)%8+8)%8;const y=EYE[i],dark=i===2||i===4||i===1||i===5;
-  const ink=dark?'#fff':K,hand=dark&&i!==1?'#f1e6d6':K;
-  const eyes=!awake?`<path d="M34 ${y}q5 5 10 0M56 ${y}q5 5 10 0" fill="none" stroke="${ink}" stroke-width="3.500" stroke-linecap="round"/>`
-   :i===3?`<rect x="29" y="${y-8}" width="19" height="14" rx="5" fill="${K}"/><rect x="52" y="${y-8}" width="19" height="14" rx="5" fill="${K}"/><path d="M46 ${y-4}h8M33 ${y-4}l5 0" stroke="${K}" stroke-width="3"/><path d="M33 ${y-4}h5M56 ${y-4}h5" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>`
-   :i===6?`<path d="M35 ${y}q5-8 10 0" fill="none" stroke="${ink}" stroke-width="3.500" stroke-linecap="round"/><ellipse cx="60" cy="${y-1}" rx="3.500" ry="5" fill="${ink}"/>`
-   :`<ellipse cx="40" cy="${y}" rx="${i%2?4.5:3.5}" ry="5" fill="${ink}"/><ellipse cx="60" cy="${y}" rx="${i%2?4.5:3.5}" ry="5" fill="${ink}"/>`;
-  const m=y+11,mouth=!awake?`<ellipse cx="50" cy="${m}" rx="2.500" ry="2" fill="${ink}"/>`
-   :[`<path d="M43 ${m-1}q7 9 14 0Z" fill="${ink}"/>`,`<path d="M44 ${m}q6 6 12 0" fill="none" stroke="${ink}" stroke-width="3.500" stroke-linecap="round"/>`,`<path d="M42 ${m}q9 3 15-3" fill="none" stroke="${ink}" stroke-width="3.500" stroke-linecap="round"/>`,`<rect x="42" y="${m-1}" width="16" height="7" rx="3.500" fill="${K}"/><path d="M45 ${m+1}h10" stroke="#fff" stroke-width="2.500"/>`][i%4];
-  const arms=awake?'M17 56Q5 48 5 34M83 56q12-8 12-22':'M17 58Q7 66 8 77M83 58q10 8 9 19';
-  return`<svg viewBox="0 0 100 112" aria-hidden="true"><g fill="none" stroke="var(--limb,${K})" stroke-width="4.500" stroke-linecap="round"><path d="${arms}"/><path d="M40 86v19h-8M60 86v19h8"/></g>${BODY[i]}${eyes}${mouth}</svg>`;
+  i=((i|0)%CREW.length+CREW.length)%CREW.length;const [,,,C,L]=CREW[i],[d,y,r,m,w]=LOOK[i],dk=i===3||i===6?'#fff':K;
+  const eye=x=>awake?`<circle cx="${x}" cy="${y}" r="${r}" fill="${i===3||i===6?'#fff':K}"/>${i===3||i===6?`<circle cx="${x}" cy="${y+.5}" r="${r*.68}" fill="${K}"/>`:''}<circle cx="${x+r*.3}" cy="${y-r*.35}" r="${r*.32}" fill="#fff"/>`:`<path d="M${x-r-1} ${y}q${r+1} ${r+1} ${2*r+2} 0" fill="none" stroke="${dk}" stroke-width="3.500" stroke-linecap="round"/>`;
+  const cx=i===1?57.5:60,mouth=!m?'':awake?`<path d="M${60-w} ${m}q${w} ${w*.9} ${2*w} 0" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`:`<path d="M${60-w*.5} ${m+1}h${w}" stroke="${K}" stroke-width="3.500" stroke-linecap="round"/>`;
+  const arm=awake?'M34 101Q15 99 11 80M86 101q19-2 23-21':'M35 98q-10 8-9 20M85 98q10 8 9 20',wing=i===4?'#2f78c8':i===8?'#dd7096':C;
+  return`<svg viewBox="0 0 120 140" aria-hidden="true"><path d="${arm}" fill="none" stroke="${wing}" stroke-width="15" stroke-linecap="round"/><rect x="34" y="118" width="23" height="19" rx="9" fill="${i===1||i===4||i===9?'#ff9f2e':C}"/><rect x="63" y="118" width="23" height="19" rx="9" fill="${i===1||i===4||i===9?'#ff9f2e':C}"/><rect x="28" y="74" width="64" height="57" rx="28" fill="${C}"/><ellipse cx="60" cy="108" rx="20" ry="18" fill="${L}"/>${HEAD[i]}${eye(cx-d)}${eye(cx+d)}${mouth}</svg>`;
 }
-const face=id=>{const m=S.group.members[id];return((m?.face??0)%8+8)%8};
-const av=id=>{const c=S.group.couples?.[id];if(c)return`<span class="av" style="background:linear-gradient(90deg,${CREW[face(c.a)][1]} 50%,${CREW[face(c.b)][1]} 50%);--limb:#fff;display:flex;align-items:center">${pal(face(c.a))}${pal(face(c.b))}</span>`;const f=face(id);return`<span class="av" style="background:${CREW[f][1]};--limb:${CREW[f][2]}">${pal(f)}</span>`};
-const freeFace=()=>{const n=Array(8).fill(0);for(const m of Object.values(S.group.members))n[((m.face|0)%8+8)%8]++;return n.indexOf(Math.min(...n))};
+const face=id=>{const m=S.group.members[id];const n=CREW.length;return((m?.face|0)%n+n)%n};
+const head=i=>pal(i).replace('0 0 120 140','6 -5 108 108');
+const av=id=>{const c=S.group.couples?.[id];if(c)return`<span class="av" style="background:linear-gradient(90deg,${CREW[face(c.a)][1]} 50%,${CREW[face(c.b)][1]} 50%);display:flex;align-items:center">${head(face(c.a))}${head(face(c.b))}</span>`;return`<span class="av" style="background:${CREW[face(id)][1]}">${head(face(id))}</span>`};
+const freeFace=()=>{const n=CREW.map(()=>0);for(const k in S.group.members)n[face(k)]++;return n.indexOf(Math.min(...n))};
 
 /* ---------- contas ---------- */
 function num(s){
@@ -249,8 +252,11 @@ const cp=id=>S.group.couples?.[id];
 const nm=id=>cp(id)?`${nm(cp(id).a)} e ${nm(cp(id).b)}`:S.group.members[id]?.name||'Alguém';
 const isMe=id=>id===mine()||!!cp(id)&&(cp(id).a===mine()||cp(id).b===mine());
 const who=id=>id===mine()?'Tu':cp(id)&&isMe(id)?`Tu e ${nm(cp(id).a===mine()?cp(id).b:cp(id).a)}`:nm(id);
-const pays=id=>who(id)+(cp(id)?' pagam':' paga');
-const to=id=>id===mine()?'para ti':'para '+(cp(id)&&isMe(id)?`ti e ${nm(cp(id).a===mine()?cp(id).b:cp(id).a)}`:nm(id));
+const pays=id=>who(id)+(cp(id)?' devem':' deve');
+const from=id=>id===mine()?'de ti':'de '+(cp(id)&&isMe(id)?`ti e ${nm(cp(id).a===mine()?cp(id).b:cp(id).a)}`:nm(id));
+// Ex.: "deve R$ 10,00 para Bianca", uma linha por divida.
+const owes=(id,d,short)=>{const l=d.filter(x=>x.from===id||x.to===id);if(short&&l.length>1&&l[0].to===id&&l.every(x=>x.to===id))return`<span class="pos">${cp(id)?'recebem':'recebe'} ${brl(l.reduce((a,x)=>a+x.cents,0))} no total</span>`;return l.length?l.map(x=>x.from===id?`<span class="neg">${cp(id)?'devem':'deve'} ${brl(x.cents)} ${esc(to(x.to))}</span>`:`<span class="pos">${cp(id)?'recebem':'recebe'} ${brl(x.cents)} ${esc(from(x.from))}</span>`).join('<br>'):'<span class="dim">em dia</span>'};
+const to=id=>id===mine()?'para\u00a0ti':'para '+(cp(id)&&isMe(id)?`ti e ${nm(cp(id).a===mine()?cp(id).b:cp(id).a)}`:nm(id));
 const people=()=>Object.entries(S.group.members).map(([id,m])=>({id,...m})).sort((a,b)=>a.ts-b.ts||a.name.localeCompare(b.name));
 const couples=()=>Object.entries(S.group.couples||{}).filter(([,c])=>!c.off&&S.group.members[c.a]&&S.group.members[c.b]).map(([id,c])=>({id,...c}));
 const payer=i=>{const k=Object.keys(i.paid);return k.length>1?k.map(x=>x===mine()?'tu':nm(x)).join(' e ')+' pagaram':who(k[0])+' pagou'};
@@ -265,7 +271,6 @@ const MOON=svg('M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z'),
 const isDark=()=>document.documentElement.dataset.theme==='dark';
 const moon=()=>`<button class="sq" data-a="tema" aria-label="${isDark()?'Usar tema claro':'Usar tema escuro'}">${isDark()?SUN:MOON}</button>`;
 const banner=()=>(online?'':'<div class="note">Modo teste: os dados ficam só neste aparelho.</div>')+(S.err?`<div class="note" role="alert">${esc(S.err)}</div>`:'');
-const val=v=>`<span class="val small ${v>0?'pos':v<0?'neg':'dim'}">${v?(v>0?'a receber':'a pagar')+'<br>'+brl(Math.abs(v)):'em dia'}</span>`;
 
 /* ---------- telas ---------- */
 function render(){
@@ -283,22 +288,31 @@ function render(){
 function home(){
   document.title='Rachadores';const g=Object.entries(ls.get('grupos',{}));
   app.innerHTML=banner()+`<div class="top"><div class="grow">${heading('Rachadores')}</div>${moon()}</div><p class="dim">Divide os gastos da turma sem limite de lançamentos.</p>
-  <div class="parade" style="--limb:var(--txt)">${[0,1,2,4,5].map((i,n)=>pal(i).replace('<svg',`<svg style="animation-delay:${n*.12}s"`)).join('')}</div>
+  <div class="parade" >${[0,1,2,7,3].map((i,n)=>pal(i).replace('<svg',`<svg style="animation-delay:${n*.12}s"`)).join('')}</div>
   ${g.length?`<h2>Meus grupos</h2><div class="card">${g.map(([id,n])=>`<button class="row" style="background:none" data-a="abrir" data-v="${esc(id)}"><b class="grow">${esc(n)}</b></button>`).join('')}</div>`:''}
   <h2>Criar grupo</h2><form class="card" data-f="criar"><label style="margin-top:0"><span>Nome do grupo</span><input name="g" required maxlength="60" placeholder="Praia"></label>
-  <label><span>Teu nome</span><input name="eu" required maxlength="30"></label><label><span>Nome dos outros, separados por vírgula</span><input name="o" placeholder="Herick, Bianca"></label><button class="main">Criar grupo</button></form>
+  <p class="small dim">Depois é só mandar o link. Cada um faz o próprio perfil.</p><button class="main">Criar grupo</button></form>
   <h2>Entrar com um link</h2><form class="card" data-f="entrar"><label style="margin-top:0"><span>Link que te mandaram</span><input name="l" required></label><button>Entrar</button></form>`;
 }
+// Escolha de personagem. O que ja tem dono fica travado enquanto houver livre.
+let P={n:'',face:null};
+function chooser(cur){
+  const own={};for(const p of people())own[face(p.id)]??=p.name;
+  const full=CREW.every((c,i)=>own[i]);
+  return`<div class="crew">${CREW.map((c,i)=>{const no=own[i]&&!full&&i!==cur;return`<button type="button" class="pal" data-a="perso" data-v="${i}" aria-pressed="${i===cur}" ${no?'disabled':''} style="--c:${c[1]};--i:${c[2]}">${pal(i,!no)}${c[0]}<small>${own[i]&&i!==cur?'de '+esc(own[i]):''}</small></button>`}).join('')}</div>`;
+}
+const profile=(btn)=>`<form data-f="perfil"><label><span>Nome</span><input name="n" required maxlength="30" value="${esc(P.n)}" autocomplete="off"></label><h2>Escolhe o personagem</h2>${chooser(P.face)}<div class="acts"><button class="main">${btn}</button></div></form>`;
 function pick(){
-  app.innerHTML=banner()+`<div class="top"><div class="grow">${heading(S.group.name)}</div>${moon()}</div><h2>Quem é tu?</h2><div class="crew">${people().map(p=>`<button class="pal" aria-pressed="true" style="--c:${CREW[face(p.id)][1]};--i:${CREW[face(p.id)][2]};--limb:${CREW[face(p.id)][2]}" data-a="sou" data-v="${p.id}">${pal(face(p.id))}${esc(p.name)}</button>`).join('')}</div>
-  <h2>Não está na lista?</h2><form class="card" data-f="novoeu"><label style="margin-top:0"><span>Teu nome</span><input name="n" required maxlength="30"></label><button class="main">Entrar no grupo</button></form>`;
+  P.manual=false;const ps=people();
+  app.innerHTML=banner()+`<div class="top"><div class="grow">${heading(S.group.name)}</div>${moon()}<button data-a="home">Grupos</button></div><h2>Cria teu perfil</h2>${profile('Entrar no grupo')}
+  ${ps.length?`<h2>Já estou no grupo</h2><p class="dim small">Trocou de celular ou alguém te incluiu? Toca no teu nome.</p>${ps.map(p=>`<button class="row" data-a="sou" data-v="${p.id}">${av(p.id)}<b class="grow">${esc(p.name)}</b></button>`).join('')}`:''}`;
 }
 const month=d=>{const s=new Date(d+'T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return s[0].toUpperCase()+s.slice(1)};
 const same=(i,x)=>i.type==='payment'&&i.pending&&!i.deleted&&i.paid[x.from]&&i.split[x.to];
 function pendCard(i){
   const f=Object.keys(i.paid)[0],t=Object.keys(i.split)[0];
   return isMe(t)?`<div class="card hot"><b>${esc(nm(f))} te pagou ${brl(i.cents)}?</b><div class="acts"><button data-a="confirmar" data-v="${i.id}">Sim, recebi</button><button data-a="negar" data-v="${i.id}">Não recebi</button></div></div>`
-  :`<div class="card"><b>${esc(pays(f))} ${brl(i.cents)} ${esc(to(t))}</b><p class="small dim">Esperando ${esc(nm(t))} confirmar que recebeu.</p><button class="link" data-a="negar" data-v="${i.id}">Cancelar</button></div>`;
+  :`<div class="card"><b>${esc(who(f))} ${cp(f)?'pagaram':'pagou'} ${brl(i.cents)} ${esc(to(t))}</b><p class="small dim">Esperando ${esc(nm(t))} confirmar que recebeu.</p><button class="link" data-a="negar" data-v="${i.id}">Cancelar</button></div>`;
 }
 function debtCard(x,hot){
   const wait=S.items.some(i=>same(i,x)),k=`${x.from}|${x.to}|${x.cents}`,own=inner(x.from,x.to);
@@ -311,10 +325,10 @@ function tGastos(){
   const T=sum(tot),n=Object.keys(tot).length;let off=25;
   const ring=T?people().filter(p=>tot[p.id]).map(p=>{const l=tot[p.id]/T*100,g=n>1?Math.min(1.5,l/2):0,r=`<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${CREW[face(p.id)][1]}" stroke-width="6.500" stroke-dasharray="${l-g} ${100-l+g}" stroke-dashoffset="${off}"/>`;off-=l;return r}).join(''):'<circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--card)" stroke-width="6.500"/>';
   const leg=[...people().map(p=>p.id),...Object.keys(S.group.couples||{}).filter(c=>b[c])];
-  const mineD=debts().filter(x=>(isMe(x.from)||isMe(x.to))&&!S.items.some(i=>same(i,x))).sort((x,y)=>y.cents-x.cents),by={};
+  const all=debts(),mineD=all.filter(x=>(isMe(x.from)||isMe(x.to))&&!S.items.some(i=>same(i,x))).sort((x,y)=>y.cents-x.cents),by={};
   for(const i of S.items.filter(i=>!i.deleted&&!i.pending).sort((x,y)=>y.date.localeCompare(x.date)||y.ts-x.ts))(by[i.date.slice(0,7)]??=[]).push(i);
-  return`<div class="hero"><div class="donut"><svg viewBox="0 0 42 42" width="160" height="160" role="img" aria-label="Quanto cada um pagou">${ring}</svg><div><span class="small dim">Total</span><b style="font-size:${brl(T).length>9?16:19}px">${T>=1e7?'R$ '+Math.round(T/100).toLocaleString('pt-BR'):brl(T)}</b></div></div>
-  <div class="leg">${leg.map(id=>{const v=b[id]||0;return`<div class="row">${av(id)}<span class="grow"><b>${esc(who(id))}</b><br><span class="small ${v>0?'pos':v<0?'neg':'dim'}">${v?(v>0?'recebe ':'deve ')+brl(Math.abs(v)):'em dia'}</span></span></div>`}).join('')}</div></div>`
+  return (people().length===1?`<div class="card hot" style="margin-top:20px"><b>Agora chama a turma</b><p>Quem abrir o link faz o perfil e já aparece aqui.</p><div class="acts"><button data-a="convidar">Mandar no WhatsApp</button><button data-a="copiar">Copiar link</button></div></div>`:'')+`<div class="hero"><div class="donut"><svg viewBox="0 0 42 42" width="140" height="140" role="img" aria-label="Quanto cada um pagou">${ring}</svg><div><span class="small dim">Total</span><b style="font-size:${brl(T).length>9?15:17}px">${T>=1e7?'R$ '+Math.round(T/100).toLocaleString('pt-BR'):brl(T)}</b></div></div>
+  <div class="leg">${leg.map(id=>`<div class="row">${av(id)}<span class="grow"><b>${esc(who(id))}</b><br><span class="small">${owes(id,all,true)}</span></span></div>`).join('')}</div></div>`
   +myPend().map(pendCard).join('')+(mineD[0]?`<div style="margin-top:12px">${debtCard(mineD[0],true)}</div>`:'')+(mineD.length>1?`<button class="link" data-a="tab" data-v="acertos">Ver mais ${mineD.length-1} ${mineD.length>2?'acertos teus':'acerto teu'}</button>`:'')
   +(Object.keys(by).length?Object.values(by).map(l=>`<h2>${esc(month(l[0].date))}</h2>${l.map(line).join('')}`).join(''):'<p class="dim" style="text-align:center;margin-top:24px">Nenhum gasto ainda. Lança o primeiro no botão amarelo.</p>');
 }
@@ -329,8 +343,8 @@ function tAcertos(){
   const pend=S.items.filter(i=>i.pending&&!i.deleted);
   return`<label class="card top" style="margin-top:20px"><span class="grow" style="margin:0;color:var(--txt);font-size:17px"><b>Simplificar dívidas</b><br><span class="dim small">${simp?'Se tu deve ao Herick e ele deve à Bianca, tu paga direto a Bianca.':'Cada um paga quem bancou o gasto.'} Vale para o grupo todo.</span></span><input type="checkbox" data-c="simp" ${simp?'checked':''}></label>
   ${pend.length?`<h2>Esperando confirmação</h2>${pend.map(pendCard).join('')}`:''}
-  <h2>Quem paga quem</h2>${d.length?d.map(x=>debtCard(x,false)).join(''):'<p class="dim">Tudo acertado, ninguém deve nada.</p>'}
-  <h2>Saldo de cada um</h2>${[...people().map(p=>p.id),...Object.keys(S.group.couples||{}).filter(c=>b[c])].map(id=>`<div class="row">${av(id)}<b class="grow">${esc(who(id))}</b>${val(b[id]||0)}</div>`).join('')}`;
+  <h2>Quem deve para quem</h2>${d.length?d.map(x=>debtCard(x,false)).join(''):'<p class="dim">Tudo acertado, ninguém deve nada.</p>'}
+  <h2>Saldo de cada um</h2>${[...people().map(p=>p.id),...Object.keys(S.group.couples||{}).filter(c=>b[c])].map(id=>`<div class="row">${av(id)}<span class="grow"><b>${esc(who(id))}</b><br><span class="small">${owes(id,d)}</span></span></div>`).join('')}`;
 }
 const ACT={criou:'lançou',mudou:'mudou',apagou:'apagou',voltou:'recuperou',reverteu:'voltou a versão de',confirmou:'confirmou'};
 const when=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -341,12 +355,11 @@ function tHist(){
 }
 function tGrupo(){
   const used=new Set([...S.items.flatMap(i=>[...Object.keys(i.paid),...Object.keys(i.split),...(i.log||[]).map(e=>e.by)]),...Object.values(S.group.couples||{}).flatMap(c=>[c.a,c.b])]);
-  const ps=people(),cs=couples(),busy=new Set(cs.flatMap(c=>[c.a,c.b])),free=ps.filter(p=>!busy.has(p.id)),op=free.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
-  return`<div class="card" style="margin-top:20px"><b>Chamar os amigos</b><p class="dim small">Quem tiver o link vê e edita o grupo. Manda só para a turma.</p><div class="acts"><button data-a="convidar">Mandar no WhatsApp</button><button data-a="copiar">Copiar link</button></div></div>
-  <h2>Pessoas</h2>${ps.map(p=>`<div class="row">${av(p.id)}<b class="grow">${esc(p.name)}${p.id===mine()?' <span class="dim">(tu)</span>':''}</b><button class="link" data-a="boneco" data-v="${p.id}">Boneco</button><button class="link" data-a="renomear" data-v="${p.id}">Nome</button>${used.has(p.id)||p.id===mine()?'':`<button class="link" data-a="tirar" data-v="${p.id}">Tirar</button>`}</div>`).join('')}
-  <form class="card" data-f="pessoa"><label style="margin-top:0"><span>Adicionar pessoa</span><input name="n" required maxlength="30"></label><button>Adicionar</button></form>
-  <h2>Casais</h2><p class="dim small">No gasto dividido por casal, os dois têm uma conta só e valem 2 partes.</p>${cs.map(c=>`<div class="row">${av(c.id)}<b class="grow">${esc(nm(c.id))}</b><button class="link" data-a="descasar" data-v="${c.id}">Desfazer</button></div>`).join('')}
-  ${free.length>1?`<form class="card" data-f="casal"><div class="top"><select name="a" aria-label="Primeira pessoa">${op}</select> e <select name="b" aria-label="Segunda pessoa">${free.slice(1).concat(free[0]).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div><div class="acts"><button>Formar casal</button></div></form>`:''}
+  const ps=people(),cs=couples(),busy=new Set(cs.flatMap(c=>[c.a,c.b]));
+  return`<div class="card" style="margin-top:20px"><b>Chamar os amigos</b><p class="dim small">Quem abrir o link faz o perfil e entra. Manda só para a turma, porque quem tem o link vê e edita tudo.</p><div class="acts"><button data-a="convidar">Mandar no WhatsApp</button><button data-a="copiar">Copiar link</button></div></div>
+  <h2>Pessoas</h2>${ps.map(p=>`<div class="card person"><div class="row" style="padding:0">${av(p.id)}<b class="grow">${esc(p.name)}${p.id===mine()?' <span class="dim">(tu)</span>':''}</b></div><div class="acts">${busy.has(p.id)||ps.length<2?'':`<button data-a="casar" data-v="${p.id}">Formar casal</button>`}<button data-a="boneco" data-v="${p.id}">Personagem</button><button data-a="renomear" data-v="${p.id}">Nome</button>${used.has(p.id)||p.id===mine()?'':`<button data-a="tirar" data-v="${p.id}">Tirar</button>`}</div></div>`).join('')}
+  <div class="acts"><button data-a="incluir">Incluir alguém manualmente</button></div>
+  ${cs.length?`<h2>Casais</h2><p class="dim small">No gasto dividido por casal, os dois têm uma conta só e valem 2 partes.</p>${cs.map(c=>`<div class="row">${av(c.id)}<b class="grow">${esc(nm(c.id))}</b><button class="link" data-a="descasar" data-v="${c.id}">Desfazer</button></div>`).join('')}`:''}
   <div class="acts"><button data-a="nomegrupo">Mudar nome do grupo</button><button data-a="trocar">Não sou ${esc(nm(mine()))}</button><button data-a="csv">Baixar planilha</button></div>`;
 }
 function view(id){
@@ -403,7 +416,7 @@ async function fx(){
 const fromRate=()=>{const a=toCents(fld('val').value);F.cents=Math.round(a*F.rate);fld('brl').value=F.cents>0?plain(F.cents):''};
 function splitUI(){
   dlg.querySelectorAll('[data-a=modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.mode));
-  $('#hint').textContent={igual:'Toca em cada um para acordar ou pôr para dormir. Quem está acordado racha igual.',casal:couples().length?'Cada casal vale 2 partes e fica com uma conta só.':'Nenhum casal formado ainda. Forma na aba Grupo.',cotas:'Quem tem 2 cotas paga o dobro de quem tem 1. Com 0, fica de fora.',valor:'Digita quanto é de cada um.',pct:'A soma precisa dar 100%.'}[F.mode];
+  $('#hint').textContent={igual:'Toca em cada um para acordar ou pôr para dormir. Quem está acordado racha igual.',casal:couples().length?'Cada casal vale 2 partes e fica com uma conta só.':'Nenhum casal ainda. Na aba Grupo, toca em Formar casal.',cotas:'Quem tem 2 cotas paga o dobro de quem tem 1. Com 0, fica de fora.',valor:'Digita quanto é de cada um.',pct:'A soma precisa dar 100%.'}[F.mode];
   const st=id=>{const c=CREW[face(cp(id)?cp(id).a:id)];return`--c:${c[1]};--i:${c[2]}`};
   const units=F.mode==='casal'?F.units:people().map(p=>p.id),tap=F.mode==='igual'||F.mode==='casal';
   $('#sp').innerHTML=`<div class="crew">${units.map(id=>{
@@ -416,9 +429,9 @@ function splitUI(){
 function wake(id,on,first){
   const e=dlg.querySelector(`[data-u="${id}"]`);if(!e||e.dataset.on===String(on))return;
   e.dataset.on=on;if(e.tagName==='BUTTON')e.setAttribute('aria-pressed',on);else{e.style.background=on?'var(--c)':'';e.style.color=on?'var(--i)':''}
-  const c=cp(id);e.style.setProperty('--limb',on?'var(--i)':'var(--txt)');
+  const c=cp(id);
   const box=e.querySelector('.duo');box.className=c?'duo':'duo solo';box.innerHTML=(c?[c.a,c.b]:[id]).map(x=>pal(face(x),on)).join('');
-  if(!c)box.firstChild.style.cssText='width:78px;height:86px;margin:0';
+  if(!c)box.firstChild.style.cssText='width:78px;height:88px;margin:0';
   if(on&&!first){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
 }
 function calc(first){
@@ -458,7 +471,6 @@ function ask(title,val,fn,o={}){
 const reason=(title,txt,btn,fn)=>ask(title,'',fn,{txt,btn,label:'Motivo (obrigatório)',min:3,max:200});
 
 /* ---------- acoes ---------- */
-const member=n=>({name:n,ts:Date.now(),face:freeFace()});
 const setMe=id=>{const e=ls.get('eu',{});if(id)e[S.gid]=id;else delete e[S.gid];ls.set('eu',e)};
 const find=id=>S.items.find(i=>i.id===id);
 const patch=p=>save(store.patch(S.gid,p));
@@ -479,8 +491,17 @@ const A={
   cobrar(v){const[f,t,c]=v.split('|');wa(`Oi, ${nm(f)}! No grupo ${S.group.name} ficou ${brl(+c)} para ${cp(f)?'vocês pagarem':'tu pagar'} ${isMe(t)?(cp(t)?'para a gente':'para mim'):'direto para '+nm(t)}.`+(online?` Dá para conferir aqui: ${link()}`:''))},
   convidar(){if(!online)return toast('No modo teste o link não funciona em outros aparelhos.');wa(`Entra no grupo ${S.group.name} para a gente rachar os gastos: ${link()}`)},
   async copiar(){if(!online)return toast('No modo teste o link não funciona em outros aparelhos.');try{await navigator.clipboard.writeText(link());toast('Link copiado.')}catch{ask('Copia o link',link(),()=>{},{label:'Link',max:500,btn:'Pronto'})}},
-  boneco(v){open(`<h1>Boneco de ${esc(nm(v))}</h1><div class="crew">${CREW.map((c,i)=>`<button class="pal" aria-pressed="${i===face(v)}" style="--c:${c[1]};--i:${c[2]};--limb:${i===face(v)?c[2]:'var(--txt)'}" data-a="usar" data-v="${v}|${i}">${pal(i)}${c[0]}</button>`).join('')}</div><div class="acts"><button data-a="fechar">Fechar</button></div>`)},
-  usar(v){const[m,i]=v.split('|');dlg.close();patch({[`members.${m}.face`]:+i})},
+  perso(v){
+    if(P.edit){const m=P.edit;P.edit=null;dlg.close();return patch({[`members.${m}.face`]:+v})}
+    P.face=+v;const f=document.querySelector('[data-f=perfil]');f.querySelectorAll('.pal').forEach(e=>{const on=e.dataset.v===v;e.setAttribute('aria-pressed',on);e.classList.toggle('pop',on)});
+  },
+  boneco(v){open(`<h1>Personagem de ${esc(nm(v))}</h1>${chooser(face(v))}<div class="acts"><button data-a="fechar">Fechar</button></div>`);P={n:'',face:null,edit:v}},
+  incluir(){P={n:'',face:freeFace(),manual:true};open(`<h1>Incluir alguém</h1><p class="dim small">Se a pessoa abrir o link depois, ela toca em "Já estou no grupo" e assume esse perfil.</p>${profile('Incluir')}<button class="link" data-a="fechar">Cancelar</button>`)},
+  casar(v){
+    const busy=new Set(couples().flatMap(c=>[c.a,c.b])),l=people().filter(p=>p.id!==v&&!busy.has(p.id));
+    open(`<h1>Quem é o par de ${esc(nm(v))}?</h1><p class="dim small">Só muda os gastos divididos por casal. Dá para desfazer depois.</p>${l.length?`<div class="crew">${l.map(p=>{const c=CREW[face(p.id)];return`<button class="pal" aria-pressed="true" style="--c:${c[1]};--i:${c[2]}" data-a="par" data-v="${v}|${p.id}">${pal(face(p.id))}${esc(p.name)}</button>`}).join('')}</div>`:'<p>Todo mundo já tem par.</p>'}<div class="acts"><button data-a="fechar">Cancelar</button></div>`);
+  },
+  par(v){const[a,b]=v.split('|'),old=Object.entries(S.group.couples||{}).find(([,c])=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a));dlg.close();patch({[`couples.${old?old[0]:'c'+uid(8)}`]:{a,b}});toast(`${nm(a)} e ${nm(b)} agora são um casal.`)},
   renomear(v){ask('Mudar nome',nm(v),n=>patch({[`members.${v}.name`]:n}),{max:30})},
   nomegrupo(){ask('Nome do grupo',S.group.name,n=>patch({name:n}))},
   tirar(v){patch({[`members.${v}`]:null})},
@@ -492,15 +513,13 @@ const A={
   }
 };
 const forms={
-  criar(d){
-    const l=[d.eu,...d.o.split(',')].map(s=>s.trim().slice(0,30)).filter(Boolean),m={};let me;
-    l.slice(0,50).forEach((n,i)=>{const id=uid(8);me??=id;m[id]={name:n,ts:Date.now()+i,face:i%8}});
-    const g=uid(24),e=ls.get('eu',{});e[g]=me;ls.set('eu',e);S.tab='gastos';save(store.create(g,{name:d.g.trim(),members:m,couples:{},simplify:true,ts:Date.now()}));location.hash='g='+g;
-  },
+  criar(d){const g=uid(24);S.tab='gastos';save(store.create(g,{name:d.g.trim(),members:{},couples:{},simplify:true,ts:Date.now()}));location.hash='g='+g},
   entrar(d){const m=d.l.match(/#g=([a-z0-9]{20,})/);m?location.hash='g='+m[1]:toast('Esse link não parece ser de um grupo.')},
-  novoeu(d){const id=uid(8);setMe(id);patch({[`members.${id}`]:member(d.n.trim())})},
-  pessoa(d,f){f.reset();document.activeElement.blur();patch({[`members.${uid(8)}`]:member(d.n.trim())})},
-  casal(d){if(d.a===d.b)return toast('Escolhe duas pessoas diferentes.');const old=Object.entries(S.group.couples||{}).find(([,c])=>(c.a===d.a&&c.b===d.b)||(c.a===d.b&&c.b===d.a));document.activeElement.blur();patch({[`couples.${old?old[0]:'c'+uid(8)}`]:{a:d.a,b:d.b}})},
+  perfil(d){
+    if(P.face===null)return toast('Escolhe um personagem.');
+    const id=uid(8),m={name:d.n.trim(),ts:Date.now(),face:P.face};if(P.manual)dlg.close();else setMe(id);
+    P={n:'',face:null};document.activeElement?.blur();patch({[`members.${id}`]:m});if(!dlg.open)scrollTo(0,0);
+  },
   ask(d){if(ask.fn(d.n.trim())!==false)dlg.close()},
   gasto(d){
     const r=calc();if(r.err)return $('#sum').scrollIntoView({block:'center'});
@@ -510,9 +529,9 @@ const forms={
   }
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
-document.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));for(const k of ['g','eu','n','desc','why'])if(k in d&&d[k].trim().length<(k==='why'||(k==='n'&&e.target.querySelector('[minlength]'))?3:1))return toast('Preenche esse campo direitinho.');forms[e.target.dataset.f](d,e.target)});
+document.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));for(const k of ['g','n','desc','why'])if(k in d&&d[k].trim().length<(k==='why'||(k==='n'&&e.target.querySelector('[minlength]'))?3:1))return toast('Preenche esse campo direitinho.');forms[e.target.dataset.f](d,e.target)});
 document.addEventListener('input',e=>{
-  const t=e.target;if(!F||!dlg.contains(t))return;
+  const t=e.target;if(t.form?.dataset.f==='perfil')P.n=t.value;if(!F||!dlg.contains(t))return;
   if(t.dataset.in)F.v[F.mode][t.dataset.in]=t.value;if(t.dataset.paid)F.paid[t.dataset.paid]=t.value;
   if(t.name==='rate'){F.rate=rateNum(t.value);fromRate()}
   if(t.name==='brl'){F.cents=toCents(t.value);const a=toCents(fld('val').value);F.rate=F.cents/a;fld('rate').value=a>0&&F.cents>0?rtxt(F.rate):''}
@@ -528,7 +547,7 @@ document.addEventListener('change',e=>{
 function route(){
   stop();stop=()=>{};if(dlg.open)dlg.close();
   const m=location.hash.match(/^#g=([a-z0-9]{20,})$/);
-  Object.assign(S,{gid:m?.[1]||null,group:undefined,items:null,err:''});render();scrollTo(0,0);
+  Object.assign(S,{gid:m?.[1]||null,group:undefined,items:null,err:''});P={n:'',face:null};render();scrollTo(0,0);
   if(S.gid)stop=store.watch(S.gid,d=>{
     Object.assign(S,d);const a=document.activeElement;
     if(app.contains(a)&&a.matches('input:not([type=checkbox])')&&a.value){a.addEventListener('blur',()=>setTimeout(render,200),{once:true});return}
