@@ -431,16 +431,16 @@ function pendCard(i){
   :`<div class="card"><b>${esc(who(f))} ${cp(f)?'pagaram':'pagou'} ${brl(i.cents)} ${esc(to(t))}</b><p class="small dim">Esperando ${esc(nm(t))} confirmar que recebeu.</p><button class="link" data-a="negar" data-v="${i.id}">Cancelar</button></div>`;
 }
 const myPend=()=>S.items.filter(i=>i.pending&&!i.deleted&&isMe(Object.keys(i.split)[0]));
-// A situacao de quem esta olhando: uma linha por pessoa, dizendo quem deve para quem.
+// Quem eu devo e quem me deve, direto, sem a simplificacao (ela fica na aba Acertos).
 function myCard(){
-  const d=debts().filter(x=>isMe(x.from)!==isMe(x.to)),me=mine(),t=l=>brl(l.reduce((a,x)=>a+x.cents,0));
-  if(!d.length)return`<div class="card owes"><div class="owe">${av(me)}<b class="grow">Tu está em dia</b></div></div>`;
-  const inn=d.filter(x=>isMe(x.to)),out=d.filter(x=>isMe(x.from));
-  const row=x=>{const got=isMe(x.to),o=got?x.from:x.to,my=got?x.to:x.from,wait=S.items.some(i=>same(i,x)),n=esc(nm(o));
-    const txt=got?`${n} ${cp(o)?'devem':'deve'} para ${cp(my)?'vocês':'ti'}`:`${cp(my)?'Vocês devem':'Tu deve'} para ${n}`;
-    return`<div class="owe">${av(o)}<span class="grow"><span>${txt}</span><b class="${got?'pos':'neg'}">${brl(x.cents)}${cp(my)||cp(o)?' <small class="cz dim">(casal)</small>':''}</b></span><button data-a="acertar" data-v="${x.from}|${x.to}|${x.cents}">${wait?'Aguardando':got?'Cobrar':'Pagar'}</button></div>`};
-  const sums=[inn.length>1?`<span class="pos">${t(inn)} a receber</span>`:'',out.length>1?`<span class="neg">${t(out)} a pagar</span>`:''].filter(Boolean).join(' e ');
-  return`<div class="card owes">${sums?`<div class="small">No total: <b>${sums}</b></div>`:''}${[...out,...inn].map(row).join('')}</div>`;
+  const d=original(live()).filter(x=>isMe(x.from)!==isMe(x.to)),me=mine(),t=l=>brl(l.reduce((a,x)=>a+x.cents,0));
+  const pend=S.items.filter(i=>i.pending&&!i.deleted&&isMe(Object.keys(i.paid)[0]));
+  const wait=pend.map(i=>`<p class="small dim" style="margin:6px 2px">Tu marcou ${brl(i.cents)} como pago para ${esc(nm(Object.keys(i.split)[0]))}. Falta confirmar, por isso ainda não descontou.</p>`).join('');
+  if(!d.length)return`<div class="card owes"><div class="owe">${av(me)}<b class="grow">Tu está em dia</b></div>${wait}</div>`;
+  const box=(l,h,cls,b)=>l.length?`<div class="card owes"><div class="top"><b>${h}</b>${l.length>1?`<b class="${cls}">${t(l)}</b>`:''}</div>${l.sort((x,y)=>y.cents-x.cents).map(x=>{const got=cls==='pos',o=got?x.from:x.to,my=got?x.to:x.from,w=S.items.some(i=>same(i,x));
+    return`<div class="owe">${av(o)}<span class="grow">${esc(nm(o))}${cp(my)||cp(o)?' <small class="cz dim">(casal)</small>':''}<b class="${cls}">${brl(x.cents)}</b></span><button data-a="acertar" data-v="${x.from}|${x.to}|${x.cents}">${w?'Aguardando':b}</button></div>`}).join('')}${cls==='neg'?wait:''}</div>`:'';
+  const out=d.filter(x=>isMe(x.from));
+  return box(out,'Tu deve','neg','Pagar')+(out.length?'':wait)+box(d.filter(x=>isMe(x.to)),'Te devem','pos','Cobrar');
 }
 function tGastos(){
   const ex=live().filter(i=>i.type==='expense'),tot={},T=ex.reduce((a,i)=>a+i.cents,0),by={};
