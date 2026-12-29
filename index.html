@@ -392,7 +392,7 @@ function render(){
 // Guarda um retrato do grupo neste aparelho para montar a tela inicial.
 function remember(){
   const b=balances(live()),me=mine(),i=ls.get('info',{});let v=b[me]||0;
-  for(const c in S.group.couples||{})if(isMe(c))v+=Math.round((b[c]||0)/2);
+  for(const c in S.group.couples||{})if(isMe(c))v+=b[c]||0;
   const l=S.items.flatMap(x=>(x.log||[]).map(e=>({x,e}))).sort((p,q)=>q.e.ts-p.e.ts)[0];
   i[S.gid]={v,me:mini(mem1(me)),zoo:people().slice(0,4).map(mini),last:S.group.closed?'Rolê encerrado':l?`${who(l.e.by)} ${ACT[l.e.act]} ${label(l.x)}`:'Nenhum gasto ainda',ts:Date.now()};ls.set('info',i);
 }
