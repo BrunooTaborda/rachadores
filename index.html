@@ -21,7 +21,7 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dar
 [data-theme=dark]{--bg:#1e1628;--card:#34283f;--line:#4d3f5b;--txt:#fff;--dim:#c6bcd1;--field:#1e1628;--vio:#7a44a3;--t1:#ff6fae;--t2:#62b8ee;--t3:#fbc02d;--pos:#7ddcb2;--neg:#ff9cc7;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.4 Fredoka,system-ui,sans-serif}
-main{max-width:600px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(120px + env(safe-area-inset-bottom))}
+main{max-width:600px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(150px + env(safe-area-inset-bottom))}
 h1{font-size:38px;font-weight:700;line-height:1.05;margin:0;overflow-wrap:anywhere}
 h1 span:nth-child(3n+1){color:var(--t1)}h1 span:nth-child(3n+2){color:var(--t2)}h1 span:nth-child(3n){color:var(--t3)}
 h2{font-size:18px;font-weight:600;margin:26px 0 10px}dialog h1{font-size:28px;margin-bottom:8px}
@@ -69,7 +69,7 @@ svg{overflow:visible}.av svg{overflow:hidden}
 .item{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border-radius:20px;margin-top:8px;padding:10px 14px;font-weight:500;flex-wrap:wrap}.item[aria-pressed=true]{background:var(--c);color:var(--i)}.item .av{width:34px;height:34px;margin-left:-8px;box-shadow:0 0 0 2px var(--bg)}.item .said{flex-basis:100%;font-size:15px}
 .sum{width:100%;border-radius:20px;display:block}
 .it .sq{width:42px;flex:none}.file{position:relative;display:block;text-align:center;background:var(--pink);color:#fff;border-radius:28px;padding:16px;font-weight:600;cursor:pointer}.file input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}.file:focus-within{outline:3px solid var(--t2);outline-offset:2px}
-.tabs.five{grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center}.tabs .plus{width:60px;height:60px;margin:-22px auto 0;background:var(--yel);color:#3b1a55;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 6px var(--bg)}.plus svg{width:28px;height:28px;stroke-width:3}.tabs button{font-size:15px}.note2{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:6px}.note2 svg{width:24px;height:24px}
+.dock .two{display:grid;grid-template-columns:1fr 60px;gap:8px;margin-bottom:6px}.dock .two button{min-height:40px;height:40px;padding:0;margin:0;font-size:17px;border-radius:20px}.dock .cam{background:var(--pink);color:#fff;display:grid;place-items:center}.dock .cam svg{width:23px;height:23px}
 .rx{display:flex;margin-top:4px}.rx .av{width:34px;height:34px;margin-right:-5px;box-shadow:0 0 0 2px var(--bg);animation:pop .5s}
 .moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}.moods button{padding:8px 0;font-size:14px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}.moods svg{width:52px;height:60px}.moods [aria-pressed=true]{background:var(--c);color:var(--i)}
 .bar{height:14px;border-radius:7px;background:#00000030;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--yel);border-radius:7px}
@@ -390,7 +390,7 @@ function render(){
   app.innerHTML=banner()+`<div class="top">${back}<div class="grow">${heading(S.group.name)}</div>${moon()}<button class="sq" data-a="config" aria-label="Configurações do grupo">${GEAR}</button></div>`
   +(done?`<div class="card hot" style="margin-top:18px"><b>Rolê encerrado</b><p class="small">Os gastos estão travados. Os acertos continuam valendo.</p><div class="acts"><button data-a="resumo">Ver o resumo do rolê</button></div></div>`:'')
   +({gastos:tGastos,acertos:tAcertos,hist:tHist,vaca:tVaca,grupo:tGrupo})[S.tab]()
-  +`<div class="dock"><div><nav class="tabs ${done?'':'five'}">${[['gastos','Gastos'],['acertos','Acertos'],0,['vaca','Vaquinha'],['grupo','Grupo']].map(x=>x?`<button ${S.tab===x[0]?'aria-current="page"':''} data-a="tab" data-v="${x[0]}">${x[1]}</button>`:done?'':`<button class="plus" data-a="novo" aria-label="Novo gasto">${svg('M12 5v14M5 12h14')}</button>`).join('')}</nav></div></div>`;
+  +`<div class="dock"><div>${done?'':`<div class="two"><button class="main" data-a="novo">Novo gasto</button><button class="cam" data-a="comanda" aria-label="Dividir pela foto da notinha">${CAM}</button></div>`}<nav class="tabs">${[['gastos','Gastos'],['acertos','Acertos'],['vaca','Vaquinha'],['grupo','Grupo']].map(([k,t])=>`<button ${S.tab===k?'aria-current="page"':''} data-a="tab" data-v="${k}">${t}</button>`).join('')}</nav></div></div>`;
 }
 // Guarda um retrato do grupo neste aparelho para montar a tela inicial.
 function remember(){
@@ -448,7 +448,7 @@ function tGastos(){
   for(const i of S.items.filter(i=>!i.deleted&&!i.pending).sort((x,y)=>y.date.localeCompare(x.date)||y.ts-x.ts))(by[i.date.slice(0,7)]??=[]).push(i);
   return (people().length===1?`<div class="card hot" style="margin-top:20px"><b>Agora chama a turma</b><p>Quem abrir o link faz o perfil e já aparece aqui.</p><div class="acts"><button data-a="convidar">Mandar no WhatsApp</button><button data-a="copiar">Copiar link</button></div></div>`:'')+myCard()
   +S.bills.filter(x=>x.status==='open').map(x=>`<button class="card hot top" style="width:100%;text-align:left;margin-top:12px" data-a="abrecomanda" data-v="${x.id}"><span class="grow"><b>${esc(x.name)}</b><br><span style="font-weight:500">Toca aqui e marca o que tu consumiu</span></span>${CAM.replace('<svg','<svg width="30"')}</button>`).join('')+S.pots.filter(p=>p.status==='open'&&potDue(p,mine()).length).map(p=>`<button class="card top" style="width:100%;text-align:left;margin-top:12px" data-a="tab" data-v="vaca"><span class="grow"><b>Vaquinha ${esc(p.name)}</b><br><span class="small" style="font-weight:500">Falta a tua parte: ${brl(potDue(p,mine()).length*p.each)}</span></span>${avM(mem1(mine()),col(mine())[1])}</button>`).join('')+myPend().map(pendCard).join('')+(T?`<details class="card" style="margin-top:12px"><summary><span class="grow">A turma já gastou <b>${brl(T)}</b></span><span class="small dim">Ver quem pagou</span></summary>${people().filter(p=>tot[p.id]).sort((a,b)=>tot[b.id]-tot[a.id]).map(p=>`<div class="row">${av(p.id)}<span class="grow">${esc(who(p.id))}<span class="bar" style="display:block;margin-top:4px;background:var(--line)"><i style="width:${tot[p.id]/T*100}%;background:${col(p.id)[1]}"></i></span></span><span class="val">${brl(tot[p.id])}</span></div>`).join('')}</details>`:'')
-  +(Object.keys(by).length?Object.values(by).map(l=>`<h2>${esc(month(l[0].date))}</h2>${l.map(line).join('')}`).join('')+'<div class="acts" style="margin-top:20px"><button data-a="verhist">Ver o histórico</button></div>':'<p class="dim" style="text-align:center;margin-top:24px">Nenhum gasto ainda. Toca no + amarelo para lançar o primeiro.</p>');
+  +(Object.keys(by).length?Object.values(by).map(l=>`<h2>${esc(month(l[0].date))}</h2>${l.map(line).join('')}`).join('')+'<div class="acts" style="margin-top:20px"><button data-a="verhist">Ver o histórico</button></div>':'<p class="dim" style="text-align:center;margin-top:24px">Nenhum gasto ainda. Lança o primeiro no botão amarelo.</p>');
 }
 function line(i){
   const f=Object.keys(i.paid)[0],t=Object.keys(i.split)[0];
@@ -517,7 +517,7 @@ function form(it){
   for(const k of F.units)F.u[k]=it?.mode==='casal'?!!it.split[k]:true;
   if(it&&F.v[it.mode])F.v[it.mode]={...it.input};
   const one=it?Object.keys(it.paid):[mine()],multi=one.length>1;
-  dlg.innerHTML=`<form data-f="gasto"><h1>${it?'Editar gasto':'Novo gasto'}</h1>${it?'':`<button type="button" class="note2" data-a="comanda">${CAM} Dividir pela notinha</button>`}
+  dlg.innerHTML=`<form data-f="gasto"><h1>${it?'Editar gasto':'Novo gasto'}</h1>
   <label><span>O que foi</span><input name="desc" required maxlength="80" value="${esc(it?.desc)}" placeholder="Mercado"></label>
   <div class="top" style="align-items:end"><label class="grow" style="margin:0"><span>Valor total</span><input name="val" required inputmode="decimal" value="${it?plain(it.amount):''}" placeholder="0,00"></label><label class="grow" style="margin:0"><span>Moeda</span><select name="cur">${Object.entries(CUR).map(([k,t])=>`<option value="${k}" ${k===F.cur?'selected':''}>${t}</option>`).join('')}</select></label></div>
   <div id="fx" class="card" style="margin-top:12px" hidden><div class="top"><label class="grow" style="margin:0"><span>Cotação em reais</span><input name="rate" inputmode="decimal"></label><label class="grow" style="margin:0"><span>Deu em reais</span><input name="brl" inputmode="decimal"></label></div><p class="small dim" id="fxmsg" role="status"></p></div>
