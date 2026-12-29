@@ -60,7 +60,6 @@ svg{overflow:visible}.av svg{overflow:hidden}
 .av2{display:flex;flex:none}.av2 .av+.av{margin-left:-14px}
 .total{background:var(--vio);color:#fff;border-radius:28px;padding:16px 0 0 20px;min-height:118px;display:flex;justify-content:space-between;overflow:hidden;margin:18px 0 12px}.total b{font-size:36px;line-height:1.1;display:block}.total svg{width:104px;height:121px;margin:0 10px -34px 0;flex:none}
 .poster{border-radius:28px;padding:14px 0 0 18px;min-height:146px;width:100%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;text-align:left;margin-bottom:12px}.poster .top{padding-right:18px;align-items:flex-start}.poster b{font-size:23px;font-weight:700;line-height:1.1;display:block}.poster .top>span:last-child{font-size:18px;font-weight:700;white-space:nowrap}.poster .zoo{align-self:flex-end;display:flex;padding-right:10px;margin-bottom:-26px}.poster .zoo svg{width:72px;height:84px;margin-left:-12px}.poster small{font-size:15px;font-weight:500}
-.who{border-radius:28px;padding:16px 18px;margin-top:34px;position:relative}.who>.zoo{position:absolute;right:14px;top:-26px;display:flex}.who>.zoo svg{width:72px;height:84px;margin-left:-14px}.who h3{font-size:24px;font-weight:700;line-height:1.1;margin:0;padding-right:120px;overflow-wrap:anywhere}.who .sub{padding-right:120px;min-height:26px}.who .row .av{width:38px;height:38px}.who .acts{margin-top:8px}.who button{background:#fff;color:#2c1540}.who button.alt{background:#00000038;color:#fff}.who.ink button.alt{background:#2c1540}
 .duo2{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}.duo2 svg{width:92px;height:107px}.duo2 button{width:100%;margin-top:6px;padding:8px}
 .stage{border-radius:28px;position:relative;margin:12px 0;padding:44px 0 14px;text-align:center}.stage>svg{width:210px;height:245px}.stage button{position:absolute;background:#fff;color:#2c1540;width:52px;height:52px;padding:0;display:grid;place-items:center}.stage button svg{width:26px;height:26px}
 .stage button:active{transform:scale(.92)}.wear{display:grid;gap:2px;margin:8px 0}.dots{display:flex;flex-wrap:wrap;gap:8px}.dots button{width:44px;height:44px;min-height:0;padding:0;border-radius:50%}.dots [aria-pressed=true]{outline:4px solid var(--txt);outline-offset:2px}
@@ -73,6 +72,7 @@ svg{overflow:visible}.av svg{overflow:hidden}
 .rx{display:flex;margin-top:4px}.rx .av{width:34px;height:34px;margin-right:-5px;box-shadow:0 0 0 2px var(--bg);animation:pop .5s}
 .moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}.moods button{padding:8px 0;font-size:14px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}.moods svg{width:52px;height:60px}.moods [aria-pressed=true]{background:var(--c);color:var(--i)}
 .bar{height:14px;border-radius:7px;background:#00000030;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--yel);border-radius:7px}
+.card .sett{background:none;padding:10px 0;border-radius:0;font-weight:400}.sett+.sett{border-top:2px solid var(--line)}
 .owes{margin-top:16px;padding:10px 14px}.owes>.small{padding:4px 2px}.owe{display:flex;align-items:center;gap:12px;padding:6px 0;line-height:1.25}.owe .grow b{display:block;font-size:21px}.owe .grow b.pos{color:var(--pos)}.owe button{padding:8px 16px;min-height:44px}
 summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:30px;flex-wrap:wrap}summary::-webkit-details-marker{display:none}summary .small{text-decoration:underline;text-underline-offset:3px}
 .cz{font-size:14px;font-weight:500}
@@ -457,22 +457,8 @@ function line(i){
   return`<button class="row" data-a="ver" data-v="${i.id}"><span class="ic" style="background:${c[1]};color:${c[2]}">${icon(i.desc)}</span><span class="grow"><b>${esc(i.desc)}</b><br><span class="dim small">${dm(i.date)}, ${esc(payer(i))}</span>${reactRow(i.id)}</span><span class="val">${brl(i.cents)}${i.cur!=='BRL'?`<br><span class="dim small">${esc(money(i.amount,i.cur))}</span>`:''}</span></button>`;
 }
 function tAcertos(){
-  const d=debts(),pend=S.items.filter(i=>i.pending&&!i.deleted),me=mine();
-  const ids=[...people().map(p=>p.id),...Object.keys(S.group.couples||{}).filter(c=>d.some(x=>x.from===c||x.to===c))];
-  const busy=id=>d.some(x=>x.from===id||x.to===id),calm=people().map(p=>p.id).filter(id=>!busy(id)&&!ids.some(k=>cp(k)&&(cp(k).a===id||cp(k).b===id)));
-  const w=id=>id===me?0:isMe(id)?1:d.some(x=>x.from===id||x.to===id)?2:3;ids.sort((a,b)=>w(a)-w(b));
-  return`${pend.length?`<h2>Esperando confirmação</h2>${pend.map(pendCard).join('')}`:''}<h2>Quem deve para quem</h2>${d.length?'':'<p class="dim">Tudo acertado, ninguém deve nada.</p>'}${ids.filter(busy).map(id=>whoCard(id,d)).join('')}${calm.length&&d.length?`<h2>Em dia</h2>${calm.map(id=>`<div class="row">${av(id)}<b class="grow">${esc(who(id))}</b></div>`).join('')}`:''}`;
-}
-function whoCard(id,d){
-  const c=cp(id),k=col(c?c.a:id),out=d.filter(x=>x.from===id),inn=d.filter(x=>x.to===id),t=l=>l.reduce((a,x)=>a+x.cents,0),pl=!!c;
-  const sub=[inn.length?`${pl?'recebem':'recebe'} ${brl(t(inn))}`:'',out.length?`${pl?'devem':'deve'} ${brl(t(out))}`:''].filter(Boolean).join(' e ')||'tudo em dia';
-  const btn=x=>{const v=`${x.from}|${x.to}|${x.cents}`;if(S.items.some(i=>same(i,x)))return'<p class="small">Pagamento esperando confirmação.</p>';
-    return`<div class="acts">${isMe(x.from)?'':`<button data-a="cobrar" data-v="${v}">Cobrar</button>`}<button class="${isMe(x.from)?'':'alt'}" data-a="pagar" data-v="${v}">${isMe(x.from)?'Já paguei':isMe(x.to)?'Já recebi':'Já foi pago'}</button></div>`};
-  const mineIn=isMe(id)&&inn.length;
-  return`<section class="who ${k[2]==='#fff'?'':'ink'}" style="background:${k[1]};color:${k[2]}"><div class="zoo">${(c?[c.a,c.b]:[id]).map(x=>pal(mem1(x),inn.length>0||!out.length)).join('')}</div><h3>${esc(who(id))}${tagC(id)}</h3><div class="sub">${sub}</div>
-  ${inn.map(x=>`<div class="row">${av(x.from)}<span class="grow">${esc(from(x.from))}</span><span class="val">${brl(x.cents)}</span></div>`).join('')}
-  ${out.map(x=>`<div class="row">${av(x.to)}<span class="grow">${esc(to(x.to))}${tagC(x.to)}${once(x.from,x.to)}</span><span class="val">${brl(x.cents)}</span></div>${btn(x)}`).join('')}
-  ${mineIn>1?`<div class="acts"><button data-a="cobrartodos" data-v="${id}">Cobrar ${mineIn>2?'todos':'os dois'}</button></div>`:''}</section>`;
+  const d=debts().sort((a,b)=>(isMe(b.from)||isMe(b.to))-(isMe(a.from)||isMe(a.to))||b.cents-a.cents),pend=S.items.filter(i=>i.pending&&!i.deleted);
+  return`<h2>Quem deve para quem</h2>${d.length?`<div class="card" style="padding:6px 16px">${d.map((x,k)=>`<button class="row sett" data-a="acertar" data-v="${x.from}|${x.to}|${x.cents}">${av(x.from)}<span class="grow"><b>${esc(who(x.from))}</b> ${cp(x.from)?'devem':'deve'} ${esc(to(x.to))}${tagC(x.to)||tagC(x.from)}</span><span class="val">${brl(x.cents)}</span></button>`).join('')}</div><p class="dim small" style="text-align:center">Toca em uma linha para cobrar ou marcar como pago.</p>`:'<p class="dim">Tudo acertado, ninguém deve nada.</p>'}${pend.length?`<h2>Esperando confirmação</h2><div class="card" style="padding:6px 16px">${pend.map(i=>{const f=Object.keys(i.paid)[0],t=Object.keys(i.split)[0];return`<button class="row sett" data-a="ver" data-v="${i.id}">${av(f)}<span class="grow"><b>${esc(who(f))}</b> ${cp(f)?'pagaram':'pagou'} ${esc(to(t))}</span><span class="val">${brl(i.cents)}</span></button>`}).join('')}</div>`:''}`;
 }
 const ACT={criou:'lançou',mudou:'mudou',apagou:'apagou',voltou:'recuperou',reverteu:'voltou a versão de',confirmou:'confirmou'};
 const when=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -497,7 +483,7 @@ function view(id){
   ${pay||i.deleted?'':`<div class="moods">${MOODS.map(([k,t])=>`<button data-a="reage" data-v="${id}|${k}" aria-pressed="${S.group.reacts?.[id]?.[mine()]===k}" style="--c:${col(mine())[1]};--i:${col(mine())[2]}">${pal({...mem1(mine()),mood:k})}${t}</button>`).join('')}</div>${reacts(id).length?`<p class="small dim">${reacts(id).map(([p,m])=>`${esc(who(p))}: ${MOODS.find(x=>x[0]===m)[1]}`).join(', ')}</p>`:''}`}
   <h2>${pay?'Quem recebeu':'Parte de cada um'}</h2>${Object.entries(pay?i.split:parts(i.split)).map(([k,v])=>`<div class="row">${av(k)}<b class="grow">${esc(who(k))}${tagC(k)}</b><span class="val">${brl(v)}</span></div>`).join('')}
   ${Object.keys(i.paid).length>1?`<h2>Quem pagou</h2>${Object.keys(i.paid).map(k=>`<div class="row">${av(k)}<b class="grow">${esc(who(k))}</b><span class="val">${brl(i.paid[k])}</span></div>`).join('')}`:''}
-  <div class="acts">${i.deleted&&!pay&&S.group.closed?'':i.deleted?`<button class="main" data-a="recuperar" data-v="${id}">Recuperar</button>`:`${pay||S.group.closed?'':`<button class="main" data-a="editar" data-v="${id}">Editar</button>`}${!pay&&S.group.closed?'':`<button data-a="apagar" data-v="${id}">${pay?'Desfazer acerto':'Apagar'}</button>`}`}<button data-a="fechar">Fechar</button></div>
+  <div class="acts">${i.pending&&!i.deleted&&isMe(Object.keys(i.split)[0])?`<button class="main" data-a="confirmar" data-v="${id}">Sim, recebi</button>`:''}${i.deleted&&!pay&&S.group.closed?'':i.deleted?`<button class="main" data-a="recuperar" data-v="${id}">Recuperar</button>`:`${pay||S.group.closed?'':`<button class="main" data-a="editar" data-v="${id}">Editar</button>`}${!pay&&S.group.closed?'':`<button data-a="apagar" data-v="${id}">${i.pending?'Cancelar pagamento':pay?'Desfazer acerto':'Apagar'}</button>`}`}<button data-a="fechar">Fechar</button></div>
   <h2>Histórico</h2>${[...(i.log||[])].reverse().map((e,n)=>`<div class="log"><b>${esc(who(e.by))}</b> ${ACT[e.act]||''} <span class="dim small">${when(e.ts)}</span>${e.why?`<br>Motivo: ${esc(e.why)}`:''}${(e.diff||[]).map(d=>`<br><span class="small dim">${esc(d)}</span>`).join('')}${e.act==='mudou'&&e.old&&!i.deleted&&!S.group.closed?`<br><button class="link" style="padding-left:0" data-a="versao" data-v="${id}|${i.log.length-1-n}">Voltar para antes desta mudança</button>`:''}</div>`).join('')}`);
 }
 
@@ -829,7 +815,7 @@ const A={
   versao(v){const[id,n]=v.split('|'),o=JSON.parse(find(id).log[n].old);reason('Voltar versão',`Volta para ${o.desc}, ${brl(o.cents)}.`,'Voltar',w=>write(id,o,'reverteu',w))},
   negar(v){reason('Cancelar pagamento','A dívida continua aberta.','Cancelar pagamento',w=>write(v,{...find(v),deleted:true},'apagou',w))},
   reage(v){const[i,m]=v.split('|'),me=mine();patch({[`reacts.${i}.${me}`]:S.group.reacts?.[i]?.[me]===m?null:m});if(dlg.open)dlg.close()},
-  confirmar(v){write(v,{...find(v),pending:false},'confirmou','Recebimento confirmado')},
+  confirmar(v){if(dlg.open)dlg.close();write(v,{...find(v),pending:false},'confirmou','Recebimento confirmado')},
   pagar(v){const[f,t,c]=v.split('|'),id=uid(20),got=isMe(t);
     ask(got?'Já recebeu?':'Já foi pago?',plain(+c),x=>{const n=toCents(x);if(!(n>0&&n<=+c)){toast(`Digita um valor até ${brl(+c)}.`);return false}
       write(id,{type:'payment',desc:'Acerto',cur:'BRL',amount:n,rate:1,cents:n,paid:{[f]:n},split:{[t]:n},date:today(),pending:!got},'criou')},
@@ -858,8 +844,7 @@ const A={
   voltaroupa(){closet()},
   vestir(){const p={},c=couples().find(c=>c.a===W.id||c.b===W.id);for(const k of lookKeys)if(W.m[k]!==undefined)p[`members.${W.id}.${k}`]=W.m[k];if(c&&W.m.face!==face(W.id))p[`members.${c.a===W.id?c.b:c.a}.face`]=W.m.face;dlg.close();patch(p)},
   acertar(v){const[f,t,c]=v.split('|'),x={from:f,to:t};if(S.items.some(i=>same(i,x)))return toast('Esse pagamento está esperando confirmação.');
-    open(`<h1>${esc(who(f))}${tagC(f)} ${cp(f)?'devem':'deve'} ${brl(+c)} ${esc(to(t))}${tagC(t)}</h1>${cp(f)||cp(t)?`<p class="dim">É ${brl(+c)} no total, não para cada. ${cp(t)?'Pode mandar o Pix para qualquer um dos dois.':'Qualquer um dos dois pode pagar.'}</p>`:''}<div class="wear" style="gap:8px;margin-top:14px">${isMe(f)?`<button class="main" data-a="pagar" data-v="${v}">Já paguei</button>`:`<button class="main" data-a="cobrar" data-v="${v}">Cobrar no WhatsApp</button><button data-a="pagar" data-v="${v}">Já recebi</button>`}<button data-a="fechar">Voltar</button></div>`)},
-  cobrartodos(v){const l=debts().filter(x=>x.to===v);wa(`Oi, turma! No grupo ${S.group.name} ficou assim: ${l.map(x=>`${nm(x.from)} ${brl(x.cents)}`).join(', ')}. É para pagar ${cp(v)?nm(v):'para mim'}.`+(online?` Dá para conferir aqui: ${link()}`:''))},
+    open(`<h1>${esc(who(f))}${tagC(f)} ${cp(f)?'devem':'deve'} ${brl(+c)} ${esc(to(t))}${tagC(t)}</h1>${cp(f)||cp(t)?`<p class="dim">É ${brl(+c)} no total, não para cada. ${cp(t)?'Pode mandar o Pix para qualquer um dos dois.':'Qualquer um dos dois pode pagar.'}</p>`:''}<div class="wear" style="gap:8px;margin-top:14px">${isMe(f)?`<button class="main" data-a="pagar" data-v="${v}">Já paguei</button>`:`<button class="main" data-a="cobrar" data-v="${v}">Cobrar no WhatsApp</button><button data-a="pagar" data-v="${v}">${isMe(t)?'Já recebi':'Já foi pago'}</button>`}<button data-a="fechar">Voltar</button></div>`)},
   encerrar(){sure('Encerrar o rolê?','Trava os gastos de todo mundo. Os acertos continuam, e dá para reabrir nas configurações.','Encerrar',()=>{S.tab='gastos';patch({closed:{ts:Date.now(),by:mine()}});scrollTo(0,0);A.resumo()})},
   reabrir(){dlg.close();patch({closed:null})},
   resumo(){recap()},
